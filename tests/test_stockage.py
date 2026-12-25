@@ -40,10 +40,18 @@ def test_cycle_complet(base, consultation):
 def test_suppression_definitive(base, consultation, maison):
     i = base.ajouter(consultation)
     page = base.ecrire_journal("Titre", "Texte", consultation=i)
-    assert "très privée".encode() in (maison / NOM_BASE).read_bytes()
+
+
+    def traces():  # la base et son journal
+        return any("très privée".encode() in f.read_bytes() for f in maison.glob(NOM_BASE + "*"))
+    assert traces()
     base.supprimer(i)
     assert base.lire(i) is None
-    assert "très privée".encode() not in (maison / NOM_BASE).read_bytes()
+    assert not traces()
+    qui = base.enregistrer_personne({"nom": "très privée", "naissance": "1985-07-14", "pays": "Maroc"})
+    assert traces()
+    base.supprimer_personne(qui, True)
+    assert not traces()
     assert base.lire_journal()[0]["id"] == page and base.lire_journal()[0]["consultation"] is None
 
 
@@ -135,6 +143,7 @@ def test_texte_exporte_et_html(consultation, base):
 def test_base_trop_recente(maison, base, tmp_path):
     base.cx.execute("PRAGMA user_version = 99")
     base.cx.commit()
+    base.fermer()  # range le journal dans la base
     copie = tmp_path / "copie.sqlite3"
     shutil.copy(maison / NOM_BASE, copie)
     with pytest.raises(RuntimeError, match="plus récente"):

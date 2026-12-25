@@ -80,6 +80,11 @@ class Base:
         self.cx.execute(f"ALTER TABLE {table} ADD COLUMN {nom} {genre}")
         return True
 
+    def _effacer_traces(self) -> None:
+        """Après une suppression : compacte la base et vide le journal, où l'ancien texte resterait lisible."""
+        self.cx.execute("VACUUM")
+        self.cx.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+
     def fermer(self) -> None:
         self.cx.close()
 
@@ -137,12 +142,12 @@ class Base:
         with self.cx:
             self.cx.execute("UPDATE consultations SET suite_de = NULL WHERE suite_de = ?", (identifiant,))
             self.cx.execute("DELETE FROM consultations WHERE id = ?", (identifiant,))
-        self.cx.execute("VACUUM")
+        self._effacer_traces()
 
     def tout_supprimer(self) -> None:
         with self.cx:
             self.cx.execute("DELETE FROM consultations")
-        self.cx.execute("VACUUM")
+        self._effacer_traces()
 
     # Personnes qui consultent
     def personnes(self) -> list[dict]:
@@ -170,7 +175,7 @@ class Base:
             self.cx.execute("UPDATE consultations SET personne_id = NULL WHERE personne_id = ?", (identifiant,))
             self.cx.execute("DELETE FROM cartes_du_jour WHERE personne = ?", (identifiant,))
             self.cx.execute("DELETE FROM personnes WHERE id = ?", (identifiant,))
-        self.cx.execute("VACUUM")
+        self._effacer_traces()
 
     def analyses_de(self, personne: int, limite: int = 12, sauf: int = 0) -> list[dict]:
         """Analyses les plus récentes d'une personne, de la plus récente à la plus ancienne."""
@@ -220,7 +225,7 @@ class Base:
     def supprimer_journal(self, identifiant: int) -> None:
         with self.cx:
             self.cx.execute("DELETE FROM journal WHERE id = ?", (identifiant,))
-        self.cx.execute("VACUUM")
+        self._effacer_traces()
 
     # Notes personnelles sur les cartes
     def note_carte(self, jeu: str, numero: int) -> str:

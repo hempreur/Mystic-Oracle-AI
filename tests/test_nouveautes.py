@@ -144,6 +144,20 @@ def test_base_1_1_mise_a_niveau_sans_perte(tmp_path):
     base.fermer()
 
 
+def test_ecriture_sans_attendre_le_disque_et_restauration(tmp_path):
+    from mystic_oracle.stockage.sauvegarde import NOM_BASE, restaurer, sauvegarder
+    base = Base(tmp_path / NOM_BASE)
+    assert base.cx.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
+    base.enregistrer_personne({"nom": "Nora", "naissance": "1985-07-14", "pays": "Maroc"})
+    sauvegarder(tmp_path, tmp_path / "s.zip")  # base ouverte : la sauvegarde contient aussi le journal en attente
+    base.enregistrer_personne({"nom": "Paul", "naissance": "1985-07-14", "pays": "Maroc"})
+    base.fermer()
+    restaurer(tmp_path / "s.zip", tmp_path)
+    base = Base(tmp_path / NOM_BASE)
+    assert [p["nom"] for p in base.personnes()] == ["Nora"]
+    base.fermer()
+
+
 def test_mise_a_jour(monkeypatch):
     import io
     import urllib.error

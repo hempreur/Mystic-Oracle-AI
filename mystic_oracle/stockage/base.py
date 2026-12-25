@@ -54,6 +54,9 @@ class Base:
         self.chemin = Path(chemin)
         self.cx = sqlite3.connect(self.chemin)
         self.cx.row_factory = sqlite3.Row
+        # Journal séparé : l'enregistrement n'attend plus le disque, l'interface ne se fige pas quand l'IA sature l'ordinateur.
+        self.cx.execute("PRAGMA journal_mode = WAL")
+        self.cx.execute("PRAGMA synchronous = NORMAL")
         version = self.cx.execute("PRAGMA user_version").fetchone()[0]
         if version > VERSION:
             self.cx.close()

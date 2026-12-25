@@ -73,6 +73,8 @@ def restaurer(archive: Path, dossier: Path) -> None:
         except (zipfile.BadZipFile, KeyError, OSError, sqlite3.Error, json.JSONDecodeError) as err:
             raise ErreurSauvegarde("Cette archive est illisible ou incomplète.") from err
         shutil.copy2(temp / NOM_BASE, dossier / (NOM_BASE + ".nouveau"))
+        for suite in ("-wal", "-shm"):  # un journal de l'ancienne base ne doit pas s'appliquer à la nouvelle
+            (dossier / (NOM_BASE + suite)).unlink(missing_ok=True)
         (dossier / (NOM_BASE + ".nouveau")).replace(dossier / NOM_BASE)
         for nom in FICHIERS:
             (dossier / nom).unlink(missing_ok=True)

@@ -66,6 +66,8 @@ def _personne(analyse: dict) -> list[str]:
     if s:
         lignes += ["", f"SUIVI : même question posée auparavant ; nouveau tirage {s['delai']}. {s['phrase']}"]
         lignes += [f"- {c['nom']} revient ({c['avant']} avant, {c['apres']} maintenant)" for c in s["communes"]]
+        if not s["communes"]:
+            lignes.append("- AUCUNE carte n'est commune aux deux tirages : n'écris pas qu'une carte revient ou insiste.")
         if s.get("synthese"):
             lignes.append(f"- Synthèse de la lecture précédente : {s['synthese']}")
     for r in analyse.get("retours", [])[:3]:

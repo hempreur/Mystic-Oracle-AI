@@ -272,6 +272,12 @@ def test_parcours_dans_les_ponts(maison, monkeypatch):
     nom = d.jeu.carte(min(anciennes))["nom"]
     texte, alertes = c._controler(f"## Synthèse finale\n{nom} vous aide. Avancez.\n\n## Depuis votre dernier tirage\n{nom} a disparu.")
     assert texte.count(nom) == 1 and f"{nom} a disparu" in texte and len(alertes) == 1
+    # L'IA ne peut pas faire revenir une carte qui n'est pas commune aux deux tirages.
+    c.analyse["suivi"]["communes"], c._moteur = [], "IA"
+    presente = d.jeu.carte(c.session.tirees[0].numero)["nom"]
+    texte, alertes = c._controler(f"## Depuis votre dernier tirage\n{presente} revient avec force. {presente} apparaît. Le ton change.")
+    assert "revient avec force" not in texte and f"{presente} apparaît. Le ton change." in texte and "deux tirages : aucune" in texte
+    assert any("récurrente" in a for a in alertes)
     # Tirage à deux
     c.nouveau()
     c.choisirMethode("lien")

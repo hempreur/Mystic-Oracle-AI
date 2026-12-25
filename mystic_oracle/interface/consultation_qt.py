@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import re
+import time
 
 from PySide6.QtCore import Property, QObject, QTimer, Signal, Slot
 
@@ -14,7 +15,7 @@ from ..coeur.suivi import comparer, recurrences
 from ..coeur.tirages import STATUTS, ErreurTirage, nommer, preparer
 from ..ia.consignes import LONGUEURS, STYLES, messages_discussion, messages_interpretation
 from ..ia.ollama import Annulee, ErreurIA
-from ..ia.verification import adresser, corriger
+from ..ia.verification import adresser, corriger, verifier_retours
 from ..stockage.base import maintenant
 from ..stockage.export import date_lisible
 from .lecture import ModeleLecture, decouper, riche, uniformiser
@@ -320,7 +321,13 @@ class Consultation(QObject):
             return corriger(texte, jeu, larges if discussion else presentes)
         morceaux, alertes = [], []
         for bloc in re.split(r"(?m)^(?=## )", texte):
-            propre, a = corriger(bloc, jeu, larges if bloc.startswith(f"## {TITRES['suivi']}") else presentes)
+            compare = bloc.startswith(f"## {TITRES['suivi']}")
+            propre, a = corriger(bloc, jeu, larges if compare else presentes)
+            if compare and self._moteur != SANS_IA:
+                communes = self.analyse["suivi"]["communes"]
+                propre, b = verifier_retours(propre, jeu, {c["numero"] for c in (*communes, *self.analyse.get("retours", []))})
+                a += b
+                propre += "\n\n*Cartes présentes dans les deux tirages : " + (", ".join(c["nom"] for c in communes) or "aucune") + ".*"
             morceaux.append(propre)
             alertes += [x for x in a if x not in alertes]
         return "\n\n".join(m for m in morceaux if m), alertes
@@ -386,7 +393,10 @@ class Consultation(QObject):
 
     def _rafraichir(self) -> None:
         if self.analyse and self._etat == "interpretation":
+            debut = time.monotonic()
             self.lignes.remplacer(decouper(self._texte, self.analyse["cartes"]))
+            # Ordinateur très sollicité par l'IA : l'affichage s'espace au lieu de ralentir l'interface.
+            self._tampon.setInterval(int(min(900, max(90, 5000 * (time.monotonic() - debut)))))
 
     def _terminee(self, numero: int, texte: str) -> None:
         if numero != self._numero or self._etat != "interpretation":

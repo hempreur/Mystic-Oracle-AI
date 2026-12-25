@@ -51,6 +51,7 @@ tests/                        tests automatisés
 - **Fluidité** : réseau et IA s'exécutent dans des fils séparés. Le contrôle automatique mesure les blocages de l'interface.
 - **Transparence** : fenêtre sans bordure avec canal alpha. L'opacité se règle de 55 à 100 %.
 - **Instance unique** : un second lancement ou le rappel envoie la page voulue à la fenêtre ouverte (canal local QLocalServer).
-- **Suivi** : l'IA peut citer une carte du tirage précédent uniquement dans la rubrique de comparaison ; ailleurs, elle est retirée.
+- **Suivi** : l'IA peut citer une carte du tirage précédent uniquement dans la rubrique de comparaison. Elle ne peut pas y faire
+  revenir une carte absente de l'un des deux tirages, et la liste exacte des cartes communes est ajoutée par le programme.
 - **Sons** : fichiers WAV synthétisés par `outils/sons.py`, lus par QSoundEffect. FFmpeg n'est pas livré.
 - **Mises à jour** : les données personnelles sont séparées du programme, et la base porte un numéro de version.

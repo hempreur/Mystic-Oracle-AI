@@ -52,6 +52,26 @@ def adresser(texte: str, nom: str) -> str:
     return "\n".join(lignes)
 
 
+_RETOUR = re.compile(r"\b(revien\w*|reven\w*|réappar\w*|de retour|insist\w*|de nouveau|à nouveau|encore présent\w*|reste présent\w*)\b", re.I)
+
+
+def verifier_retours(texte: str, jeu: JeuDeCartes, communes: set[int]) -> tuple[str, list[str]]:
+    """Dans la comparaison de deux tirages, retire les phrases qui font revenir une carte qui ne revient pas."""
+    faux = cartes_absentes(texte, jeu, communes)
+    lignes, retirees = [], 0
+    for ligne in texte.split("\n"):
+        if ligne.startswith("## ") or not _RETOUR.search(ligne):
+            lignes.append(ligne)
+            continue
+        phrases = _PHRASE.split(ligne)
+        gardees = [p for p in phrases if not (_RETOUR.search(p) and any(m.search(p) for m in faux.values()))]
+        retirees += len(phrases) - len(gardees)
+        if " ".join(gardees).strip(" -*"):
+            lignes.append(" ".join(gardees))
+    alerte = "L'IA avait présenté comme récurrente une carte qui ne l'est pas : le passage a été retiré."
+    return "\n".join(lignes), [alerte] if retirees else []
+
+
 def corriger(texte: str, jeu: JeuDeCartes, presentes: set[int]) -> tuple[str, list[str]]:
     """Retire les phrases qui citent une carte absente et signale chaque correction."""
     alertes = []

@@ -6,7 +6,7 @@ jobs:
   essai:
     runs-on: windows-latest
     timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {code: [ancien, nouveau], n: [1, 2, 3]}}
+    strategy: {fail-fast: false, matrix: {code: [ancien], n: [1, 2, 3]}}
     env: {PYTHONUTF8: "1", QT_QPA_PLATFORM: offscreen, PYTHONPATH: ., PYTHONFAULTHANDLER: "1"}
     steps:
       - uses: actions/checkout@v5
@@ -16,5 +16,9 @@ jobs:
       - shell: pwsh
         run: |
           if ("${{ matrix.code }}" -eq "nouveau") { copy outils_nouveau.py mystic_oracle\interface\outils_qt.py }
-          1..16 | % { python -m pytest -q -x -s --deselect tests/test_application.py::test_parcours_complet *> s.txt; $c = $LASTEXITCODE; "suite $_ code $c"; if ($c) { Get-Content s.txt | Select-Object -First 40 } }
+          $env:QT_FORCE_STDERR_LOGGING = "1"
+          $P = "tests/test_nouveautes.py::test_parcours_dans_les_ponts"
+          $jeux = @{ "1" = "tests/test_application.py::test_consultation_hors_connexion $P"; "2" = "tests/test_ia.py $P"; "3" = "tests/test_stockage.py tests/test_personne.py tests/test_interpretation.py $P" }
+          $a = $jeux["${{ matrix.n }}"].Split(" ")
+          1..25 | % { python -X dev -X faulthandler -m pytest -q -x -s @a *> s.txt; $c = $LASTEXITCODE; "suite $_ code $c"; if ($c) { Get-Content s.txt | Select-Object -First 30 } }
           exit 0

@@ -10,6 +10,7 @@ from PySide6.QtCore import QAbstractListModel, QByteArray, QModelIndex, Qt
 from ..coeur.contexte import normaliser
 from ..coeur.regles import TITRES
 
+_TITRES = {normaliser(v): v for v in TITRES.values()}
 _CLES = {normaliser(v): k for k, v in TITRES.items()}
 
 
@@ -37,8 +38,11 @@ def uniformiser(texte: str) -> str:
         if re.fullmatch(r"\s*([-*_])(\s*\1){2,}\s*", ligne):
             continue
         nu = ligne.strip().strip("#*_: ")
-        if normaliser(nu) in _CLES and ligne.strip()[0] in "#*_":
-            ligne = f"## {nu}"
+        if ligne.strip()[:1] in ("#", "*", "_"):
+            # « ## Réponse à votre question, Camille » reste la rubrique « Réponse à votre question ».
+            connu = next((t for cle, t in _TITRES.items() if re.fullmatch(rf"{re.escape(cle)}(\s*[,:(].{{0,60}})?", normaliser(nu))), None)
+            if connu and (len(nu) == len(connu) or ligne.strip().startswith("#")):
+                ligne = f"## {connu}"
         lignes.append(ligne)
     return "\n".join(lignes)
 

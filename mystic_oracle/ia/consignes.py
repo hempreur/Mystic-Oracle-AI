@@ -34,8 +34,9 @@ def _personne(analyse: dict) -> list[str]:
     lignes = ["PERSONNE QUI CONSULTE :", f"- Nom à employer : {p['nom']}",
               f"- Âge : {p['age_texte']} ; étape de vie : {p['etape_nom']} (enjeu fréquent : {p['enjeu']})",
               f"- Pays de naissance : {p['pays']} (origine seulement : la personne peut vivre ailleurs)",
-              f"- Repères symboliques de naissance, extérieurs à l'oracle : signe {p['signe']}, né(e) {p['saison']}, chemin de vie "
-              f"{p['chemin_de_vie']}, année personnelle {p['annee']} ({p['annee_theme']})",
+              # Aucun nombre ici : lors des essais, les modèles leur inventaient une signification.
+              f"- Repère symbolique de naissance, extérieur à l'oracle, à citer une seule fois au plus et seulement dans la rubrique "
+              f"du profil : pour elle, l'année {p['annee_civile']} invite à {p['annee_theme']}",
               f"- Question de réflexion adaptée : {analyse['reflexion']}"]
     if analyse["resonances"]:
         lignes.append("- Liens entre ce profil et les cartes tirées : " + " ; ".join(f"{r['nom']} {r['texte']}" for r in analyse["resonances"][:6]))
@@ -94,10 +95,12 @@ def messages_interpretation(analyse: dict, niveau: str) -> list[dict]:
         "temporalite": "uniquement à partir des repères fournis", "conseils": "2 à 4 pistes concrètes et réalistes",
         "synthese": "conclusion naturelle en 2 ou 3 phrases",
     }
+    rappel = ("Vouvoie la personne du début à la fin. Emploie des tournures qui conviennent à une femme comme à un homme (« vous avez envie » "
+              "plutôt que « vous êtes attiré »). Ne suppose ni couple ni partenaire si la question n'en parle pas. ") if analyse.get("personne") else ""
     plan = "\n".join(f"## {TITRES[s]}\n({aide[s]})" for s in sections)
     return [
         {"role": "system", "content": SYSTEME},
-        {"role": "user", "content": f"{faits(analyse, niveau)}\n\nRédige l'interprétation, {LONGUEURS[niveau][1]} : ne dépasse pas cette longueur. "
+        {"role": "user", "content": f"{faits(analyse, niveau)}\n\nRédige l'interprétation, {LONGUEURS[niveau][1]} : ne dépasse pas cette longueur. {rappel}"
          f"Reprends exactement ces titres, dans cet ordre, sans recopier les consignes entre parenthèses :\n\n{plan}"},
     ]
 

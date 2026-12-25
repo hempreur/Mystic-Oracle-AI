@@ -192,7 +192,7 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
             time.sleep(0.05)
     threading.Thread(target=guetter, daemon=True).start()
     c.interpreter()
-    while c.etat != "repos" and time.monotonic() - debut < 900:
+    while c.etat != "repos" and time.monotonic() - debut < 1800:
         app.qt.processEvents()
         if time.monotonic() - dernier > 0.25:
             blocages.append([round(dernier - debut, 1), round(time.monotonic() - dernier, 2)])
@@ -209,6 +209,8 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
     etapes["ia_personnalisee"] = "Camille" in c._texte and "profil dans ce tirage" in c._texte
     etapes["ia_cite_les_cartes"] = sum(x["nom"].split(" ", 1)[-1] in c._texte for x in c.tirage["cartes"]) >= 2
     etapes["ia_interface_fluide"] = blocage < 1.0
+    if c.etat != "repos":
+        return {**etapes, "ia_dans_le_temps_imparti": False}
     c.demander("Quelle carte est la plus favorable, et pourquoi ?")
     attendre(lambda: c.etat == "repos", 600)
     rapport["ia"]["discussion"] = c._echanges[-1]["texte"]

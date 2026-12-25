@@ -7,7 +7,7 @@
   "ram_go": 4,
   "vram_go": 2,
   "licence": "Apache 2.0",
-  "note": "Pour les ordinateurs modestes ; interprétations plus courtes et moins fines."
+  "note": "Pour les ordinateurs modestes ; français parfois maladroit, lectures moins fines."
  },
  {
   "nom": "qwen3:4b-instruct",

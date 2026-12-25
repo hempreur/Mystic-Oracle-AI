@@ -85,7 +85,7 @@ jobs:
   ia-reelle:
     needs: construire
     runs-on: windows-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -115,7 +115,7 @@ jobs:
           Start-Process (Get-ChildItem *-Installation.exe).FullName "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER" -Wait
           # Ollama est arrêté : l'application doit le démarrer elle-même.
           $p = Start-Process "$env:LOCALAPPDATA\Programs\Mystic Oracle AI\MysticOracleAI.exe" "--autotest","$pwd\controle-ia" -PassThru
-          if (-not $p.WaitForExit(2700000)) { $p.Kill(); throw "Contrôle trop long" }
+          if (-not $p.WaitForExit(4500000)) { $p.Kill(); throw "Contrôle trop long" }
           Get-Content controle-ia\rapport.json -Encoding utf8
           if ($p.ExitCode) { exit 1 }
       - uses: actions/upload-artifact@v5

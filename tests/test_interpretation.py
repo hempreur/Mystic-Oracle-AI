@@ -142,6 +142,8 @@ def test_mises_en_forme_des_modeles(lire_tirage):
     """Formats réellement produits par Ministral 3 et Qwen 3."""
     from mystic_oracle.interface.lecture import decouper
     _, a = lire_tirage("trois_cartes", numeros=[27, 40, 26])
+    # Titre personnalisé par Llama 3.1, et phrase en gras qui n'est pas un titre.
+    assert [x["cle"] for x in decouper("## Réponse à votre question, Camille\nOui.\n**Synthèse finale, en un mot** : oui.", a["cartes"])] == ["reponse"]
     texte = ("**Réponse à votre question**\n\nUn parcours.\n\n---\n\n**Analyse individuelle**\n**L’Oiseau** (Passé) : un message.\n\n"
              "**Les Papiers** (Présent) : des démarches.\nSuite.\n\n*Le Désert* : un creux.\n\n---\n**Synthèse finale**\nFin.")
     lignes = decouper(texte, a["cartes"])

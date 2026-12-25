@@ -79,7 +79,8 @@ def test_consigne_personnalisee(lire_tirage, jeu):
     systeme, demande = (m["content"] for m in messages_interpretation(a, "standard"))
     for attendu in ("Camille", "41 ans", "France", "## Votre profil dans ce tirage"):
         assert attendu in demande
-    assert "ni son genre" in systeme
+    assert "chemin de vie" not in demande.replace("celui de votre chemin de vie", "")  # pas de nombre à interpréter librement
+    assert "Vouvoie" in demande and "ni son genre" in systeme
     assert "Camille" in messages_discussion(a, "x", [], "Et pour moi ?", "standard")[0]["content"]
     assert "41 ans" in repondre(a, "Et par rapport à mon âge ?")
     assert not cartes_absentes(demande, jeu, {c.numero for c in s.tirees})

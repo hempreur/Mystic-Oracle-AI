@@ -265,7 +265,7 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
     etapes["ia_rubriques"] = c._texte.count("## ") >= 4 and "Synthèse" in c._texte
     etapes["ia_aucune_carte_inventee"] = not cartes_absentes(c._texte, d.jeu, presentes)
     etapes["ia_personnalisee"] = "Camille" in c._texte and "profil dans ce tirage" in c._texte
-    etapes["ia_cite_les_cartes"] = sum(x["nom"].split(" ", 1)[-1] in c._texte for x in c.tirage["cartes"]) >= 2
+    etapes["ia_cite_les_cartes"] = sum(x["nom"].split(" ", 1)[-1] in c._texte.replace("’", "'") for x in c.tirage["cartes"]) >= 2
     etapes["ia_interface_fluide"] = blocage < 1.0
     if c.etat != "repos":
         return {**etapes, "ia_dans_le_temps_imparti": False}

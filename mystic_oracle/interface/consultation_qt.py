@@ -10,7 +10,7 @@ from ..coeur.session import CarteTiree, SessionTirage
 from ..coeur.tirages import STATUTS, ErreurTirage, preparer
 from ..ia.consignes import LONGUEURS, messages_discussion, messages_interpretation
 from ..ia.ollama import Annulee, ErreurIA
-from ..ia.verification import corriger
+from ..ia.verification import adresser, corriger
 from .lecture import ModeleLecture, decouper, riche, uniformiser
 from .outils_qt import url
 
@@ -31,12 +31,14 @@ class Consultation(QObject):
     discussionChange = Signal()
     remise = Signal()  # nouveau paquet : l'interface vide le plateau
     message = Signal(str, str)
+    personneRequise = Signal()  # il faut savoir pour qui l'on tire les cartes
 
     def __init__(self, donnees, ia, parent=None):
         super().__init__(parent)
         self.donnees, self.ia = donnees, ia
         self.lignes = ModeleLecture(self)
         self._question, self._contexte = "", analyser_question("")
+        self._personne: dict = {}
         self._methode_id, self._parametre, self._mode = "croix", "", "main"
         self.session: SessionTirage | None = None
         self.analyse: dict | None = None
@@ -52,6 +54,7 @@ class Consultation(QObject):
         self._a_reveler, self._numero = "", 0
         donnees.jeuxChange.connect(self._jeu_modifie)
         donnees.remplacees.connect(self.nouveau)
+        donnees.personneChange.connect(self._personne_modifiee)
         donnees.methodesChange.connect(self._methodes_modifiees)
         self.nouveau()
 
@@ -73,11 +76,40 @@ class Consultation(QObject):
     @Slot(str)
     def choisirMethode(self, identifiant: str) -> None:
         if identifiant != self._methode_id:
-            self._methode_id, self._parametre = identifiant, ""
-            if self.donnees.tirages.obtenir(identifiant)["variable"] == "libre":
-                self._parametre = "5"
+            self._methode_id = identifiant
+            self._parametre = self._parametre_propose()
             self.nouveau()
         self.methodeChange.emit()
+
+    def _parametre_propose(self) -> str:
+        """Le profil évite de saisir deux fois la date de naissance ou le nom."""
+        p = self.donnees.personne_active()
+        return {"libre": "5", "chemin_de_vie": p.get("date", ""), "chiffre_cosmique": p.get("nom", ""),
+                "prenom": p.get("nom", "").split(" ")[0]}.get(self.donnees.tirages.obtenir(self._methode_id)["variable"], "")
+
+    def _personne_modifiee(self) -> None:
+        self.arreter()
+        ancienne, nouvelle = self._personne, self.donnees.personne_active()
+        self._parametre = self._parametre_propose()
+        entamee = bool(self.session and self.session.principales)
+        if entamee and (not ancienne or ancienne["id"] == nouvelle.get("id")) and nouvelle:
+            # Même personne corrigée, ou ancienne consultation sans profil : les cartes restent, la lecture est à refaire.
+            change = {k: v for k, v in ancienne.items() if k != "id"} != {k: v for k, v in nouvelle.items() if k != "id"}
+            self._personne = nouvelle
+            if self.session.complet:
+                self._analyser()
+            self._perimee = self._perimee or change and bool(self._texte)
+            self.tirageChange.emit()
+            self.lectureChange.emit()
+        else:
+            self.nouveau()
+        self.contexteChange.emit()
+
+    def _sans_personne(self) -> bool:
+        if self._personne:
+            return False
+        self.personneRequise.emit()
+        return True
 
     @Slot(str)
     def definirParametre(self, texte: str) -> None:
@@ -99,6 +131,7 @@ class Consultation(QObject):
     def nouveau(self) -> None:
         """Prépare un paquet mélangé. Le mélange ne dépend ni de la question ni de l'IA."""
         self.arreter()
+        self._personne = self.donnees.personne_active()
         self.session, self.analyse = None, None
         self._texte, self._moteur, self._alertes, self._echanges = "", "", [], []
         self._identifiant, self._perimee, self._erreur_parametre = 0, False, ""
@@ -113,7 +146,7 @@ class Consultation(QObject):
         except ErreurTirage as err:
             self._erreur_parametre = str(err)
         self.lignes.remplacer([])
-        for signal in (self.remise, self.methodeChange, self.tirageChange, self.lectureChange, self.discussionChange):
+        for signal in (self.contexteChange, self.remise, self.methodeChange, self.tirageChange, self.lectureChange, self.discussionChange):
             signal.emit()
 
     def _jeu_modifie(self) -> None:
@@ -155,16 +188,16 @@ class Consultation(QObject):
 
     @Slot(int, result=bool)
     def choisir(self, rang: int) -> bool:
-        return self._essayer(lambda: self.session.choisir(rang)) is not None
+        return not self._sans_personne() and self._essayer(lambda: self.session.choisir(rang)) is not None
 
     @Slot(result=bool)
     def choisirAuHasard(self) -> bool:
         s = self.session
-        return self._essayer(lambda: s.choisir(s.hasard.randrange(s.restantes))) is not None
+        return not self._sans_personne() and self._essayer(lambda: s.choisir(s.hasard.randrange(s.restantes))) is not None
 
     @Slot(int, bool, result=bool)
     def saisir(self, numero: int, envers: bool) -> bool:
-        return self._essayer(lambda: self.session.saisir(numero, envers)) is not None
+        return not self._sans_personne() and self._essayer(lambda: self.session.saisir(numero, envers)) is not None
 
     @Slot()
     def annulerSaisie(self) -> None:
@@ -192,12 +225,12 @@ class Consultation(QObject):
         return True
 
     def _analyser(self) -> None:
-        self.analyse = analyser(self.session.jeu, self.session.methode, self.session.tirees, self._contexte)
+        self.analyse = analyser(self.session.jeu, self.session.methode, self.session.tirees, self._contexte, self._personne)
 
     # --- interprétation
     @Slot()
     def interpreter(self) -> None:
-        if not self.session or not self.session.complet or self._etat != "repos":
+        if not self.session or not self.session.complet or self._etat != "repos" or self._sans_personne():
             return
         self._analyser()
         self._numero += 1
@@ -258,6 +291,7 @@ class Consultation(QObject):
             return
         self._tampon.stop()
         self._texte, self._alertes = corriger(uniformiser(texte), self.session.jeu, {c.numero for c in self.session.tirees})
+        self._texte = adresser(self._texte, self._personne.get("nom", ""))
         self._etat, self._jeton = "repos", None
         self.lignes.remplacer(decouper(self._texte, self.analyse["cartes"]))
         self._enregistrer()
@@ -392,6 +426,7 @@ class Consultation(QObject):
         connue = c["methode_id"] in {t["id"] for t in self.donnees.tirages.tous()}
         self._methode_id = c["methode_id"] if connue else "croix"
         self._mode = c["mode"]
+        self._personne = c["analyse"].get("personne") or {}
         self.session = SessionTirage(jeu, c["methode"], self.donnees.valeur("orientation"))
         self.session.tirees = [CarteTiree(**x) for x in c["tirees"]]
         self.session.carte_theme = next((x.numero for x in self.session.tirees if x.nature == "theme"), None)
@@ -446,8 +481,10 @@ class Consultation(QObject):
             return {}
         a = self.analyse
         return {"associations": a["associations"], "tensions": a["tensions"], "tons": a["tons"], "temporalite": a["temporalite"],
+                "resonances": a.get("resonances", []), "reflexion": a.get("reflexion", ""),
                 "dominants": a["dominants"], "tendance": a["tendance"], "oui_non": a["oui_non"] or {}, "domaine": a["domaine_nom"]}
 
+    personne = Property("QVariantMap", lambda self: self._personne, notify=contexteChange)
     question = Property(str, lambda self: self._question, notify=contexteChange)
     contexte = Property("QVariantMap", _contexte_qml, notify=contexteChange)
     methode = Property("QVariantMap", _methode_qml, notify=methodeChange)

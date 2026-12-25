@@ -14,6 +14,7 @@ import tempfile
 import threading
 import time
 import traceback
+from datetime import date
 from pathlib import Path
 
 
@@ -82,6 +83,15 @@ def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
 
     d.regler("utiliser_ia", False)
     fenetre.setProperty("pageActive", "tirage")
+    demandes = []
+    c.personneRequise.connect(lambda: demandes.append(1))
+    etapes["profil_exige_avant_le_tirage"] = not c.choisir(0) and bool(demandes) and not c.tirage["cartes"]
+    capturer("02-profil")
+    annee = date.today().year - 34
+    etapes["profil_enregistre"] = d.enregistrerPersonne(0, "Camille", f"01/01/{annee % 100:02d}", "France", True)
+    etapes["age_calcule"] = d.personne["age"] == 34
+    trouver("PageTirage")  # la page est prête ; on referme le formulaire ouvert par la demande
+    _fermer_popups(fenetre)
     c.poserQuestion("Comment pourrait évoluer ma situation professionnelle dans les prochains mois ?")
     etapes["domaine_reconnu"] = c.contexte["domaine"] == "Travail"
     capturer("02-eventail")
@@ -97,6 +107,7 @@ def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
     etapes["cartes_retournees"] = attendre(lambda: plateau.property("toutesVisibles"))
     c.interpreter()
     etapes["lecture_locale"] = attendre(lambda: c.etat == "repos" and c.aUneLecture) and c.moteur == SANS_IA
+    etapes["lecture_personnalisee"] = "Camille, à 34 ans" in c._texte and "## Votre profil dans ce tirage" in c._texte
     etapes["aucune_carte_inventee"] = not cartes_absentes(c._texte, d.jeu, set(numeros))
     capturer("03-lecture")
     c.ajouterCarte(3, "complementaire", 0, False)
@@ -132,6 +143,13 @@ def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
     app.donnees.base.fermer()
     app.moteur.deleteLater()
     app.qt.processEvents()
+
+
+def _fermer_popups(fenetre) -> None:
+    from PySide6.QtCore import QMetaObject, QObject
+    for objet in fenetre.findChildren(QObject):
+        if objet.metaObject().className().startswith("FormulairePersonne"):
+            QMetaObject.invokeMethod(objet, "close")
 
 
 def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
@@ -188,6 +206,7 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
     etapes["ia_lecture"] = "locale" in c.moteur and "règles" not in c.moteur and len(c._texte) > 400
     etapes["ia_rubriques"] = c._texte.count("## ") >= 4 and "Synthèse" in c._texte
     etapes["ia_aucune_carte_inventee"] = not cartes_absentes(c._texte, d.jeu, presentes)
+    etapes["ia_personnalisee"] = "Camille" in c._texte and "profil dans ce tirage" in c._texte
     etapes["ia_cite_les_cartes"] = sum(x["nom"].split(" ", 1)[-1] in c._texte for x in c.tirage["cartes"]) >= 2
     etapes["ia_interface_fluide"] = blocage < 1.0
     c.demander("Quelle carte est la plus favorable, et pourquoi ?")

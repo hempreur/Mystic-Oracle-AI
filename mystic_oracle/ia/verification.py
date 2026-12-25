@@ -39,6 +39,19 @@ def cartes_absentes(texte: str, jeu: JeuDeCartes, presentes: set[int]) -> dict[i
     return trouvees
 
 
+def adresser(texte: str, nom: str) -> str:
+    """S'assure que la réponse s'adresse bien à la personne, même si le modèle a oublié de la nommer."""
+    if not nom or nom.lower() in texte.lower():
+        return texte
+    lignes = texte.split("\n")
+    for i, ligne in enumerate(lignes):
+        if ligne[:1].isalpha():
+            debut = ligne if ligne[:2].isupper() else ligne[0].lower() + ligne[1:]
+            lignes[i] = f"{nom}, {debut}"
+            break
+    return "\n".join(lignes)
+
+
 def corriger(texte: str, jeu: JeuDeCartes, presentes: set[int]) -> tuple[str, list[str]]:
     """Retire les phrases qui citent une carte absente et signale chaque correction."""
     alertes = []

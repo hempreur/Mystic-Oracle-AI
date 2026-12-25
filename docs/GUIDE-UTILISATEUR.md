@@ -1,5 +1,19 @@
 # Guide utilisateur
 
+## Se présenter
+
+Avant la première question, le logiciel demande votre **nom ou prénom**, votre **date de naissance** et votre **pays de
+naissance**. L'âge se calcule tout seul et reste à jour.
+
+- La date s'écrit `JJ/MM/AA` ou `JJ/MM/AAAA`. Avec deux chiffres, l'année retenue est la plus récente possible : `01/01/26`
+  donne 2026. Écrivez `01/01/1926` pour une personne née en 1926. La date comprise et l'âge s'affichent aussitôt.
+- Le bouton à gauche de la question indique pour qui vous tirez les cartes. Cliquez dessus pour changer de personne.
+- Désactivez *Me reconnaître la prochaine fois* pour que le profil soit oublié à la fermeture.
+
+La lecture s'adresse à vous par votre nom, tient compte de votre âge et de votre étape de vie, et relie votre profil aux cartes
+tirées dans la rubrique **Votre profil dans ce tirage**. Le profil n'influence jamais le hasard du tirage. Pour une personne
+mineure, la lecture évite les thèmes amoureux et sexuels.
+
 ## Faire un tirage
 
 1. Dans **Nouveau tirage**, écrivez votre question. Le logiciel reconnaît le domaine et propose une méthode.
@@ -11,7 +25,7 @@
 5. **Retournez** les cartes, puis cliquez sur **Interpréter**. Le bouton devient **Arrêter** pendant la rédaction.
 
 Certaines méthodes demandent une information : date de naissance (numérologique), prénom et nom (chiffre cosmique),
-prénom, ou nombre de cartes (tirage libre). Dans la méthode des six, la carte placée au centre dépend du domaine.
+prénom, ou nombre de cartes (tirage libre). Le champ est déjà rempli d'après votre profil. Dans la méthode des six, la carte placée au centre dépend du domaine.
 
 ### Avec un vrai jeu de cartes
 
@@ -48,6 +62,9 @@ malgré tout se tromper : ses textes restent des pistes de réflexion.
 Elles se trouvent dans `%LOCALAPPDATA%\MysticOracleAI`. **Paramètres > Données et vie privée** permet de désactiver
 l'historique, de sauvegarder, de restaurer ou de tout supprimer. Les fichiers ne sont pas chiffrés : toute personne ayant
 accès à votre session Windows peut les lire. La désinstallation demande si vous souhaitez aussi les effacer.
+
+Les profils et les consultations contiennent votre date et votre pays de naissance. Les exports PDF et texte n'indiquent que
+le nom et l'âge. Supprimer un profil n'efface pas les consultations déjà enregistrées.
 
 ## Personnaliser
 

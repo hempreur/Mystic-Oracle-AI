@@ -15,7 +15,7 @@ Item {
     readonly property bool pretALire: tirage.complet && plateau.toutesVisibles
 
     function commencer(question, methode) {
-        if (question !== undefined) { champQuestion.text = question; consultation.poserQuestion(question) }
+        if (question !== undefined) { champQuestion.text = question; champQuestion.cursorPosition = 0; consultation.poserQuestion(question) }
         if (methode) consultation.choisirMethode(methode)
         consultation.nouveau()
         onglet = "lecture"; listeOuverte = !methode
@@ -60,22 +60,28 @@ Item {
             id: entete
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
             spacing: 9
-            Champ {
-                id: champQuestion
-                Layout.fillWidth: true
-                implicitHeight: 42
-                leftPadding: 42; rightPadding: 40
-                font.pixelSize: Theme.grand
-                maximumLength: 1000
-                placeholderText: "Votre question, par exemple : comment va évoluer ma vie professionnelle ?"
-                onTextChanged: attente.restart()
-                onEditingFinished: consultation.poserQuestion(text)
-                Timer { id: attente; interval: 350; onTriggered: consultation.poserQuestion(champQuestion.text) }
-                Icone { nom: "message-circle"; x: 13; anchors.verticalCenter: parent.verticalCenter }
-                BoutonIcone {
-                    icone: "x"; claire: true; aide: "Effacer la question"; visible: champQuestion.text !== ""
-                    anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-                    onClicked: { champQuestion.clear(); champQuestion.forceActiveFocus() }
+            RowLayout {
+                spacing: 9
+                PastillePersonne { Layout.preferredWidth: centre.width < 620 ? 130 : 190; personne: consultation.personne; onClicked: formulaire.ouvrir() }
+                Champ {
+                    id: champQuestion
+                    readOnly: !consultation.personne.nom
+                    onActiveFocusChanged: if (activeFocus && readOnly) formulaire.ouvrir(() => champQuestion.forceActiveFocus()); else if (!activeFocus) cursorPosition = 0  // montre le début de la question
+                    Layout.fillWidth: true
+                    implicitHeight: 42
+                    leftPadding: 42; rightPadding: 40
+                    font.pixelSize: Theme.grand
+                    maximumLength: 1000
+                    placeholderText: readOnly ? "Présentez-vous d'abord, puis posez votre question" : "Votre question, par exemple : comment va évoluer ma vie professionnelle ?"
+                    onTextChanged: attente.restart()
+                    onEditingFinished: consultation.poserQuestion(text)
+                    Timer { id: attente; interval: 350; onTriggered: consultation.poserQuestion(champQuestion.text) }
+                    Icone { nom: "message-circle"; x: 13; anchors.verticalCenter: parent.verticalCenter }
+                    BoutonIcone {
+                        icone: "x"; claire: true; aide: "Effacer la question"; visible: champQuestion.text !== ""
+                        anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                        onClicked: { champQuestion.clear(); champQuestion.forceActiveFocus() }
+                    }
                 }
             }
             RowLayout {
@@ -313,7 +319,7 @@ Item {
                     Texte { text: "Niveau"; color: Theme.texteDoux; font.pixelSize: Theme.petit }
                     Onglets { Layout.fillWidth: true; hauteur: 30; valeur: donnees.reglages.niveau; model: donnees.niveaux; onChoisi: (n) => donnees.regler("niveau", n) }
                 }
-                Texte { visible: consultation.perimee; Layout.fillWidth: true; color: Theme.champagne; font.pixelSize: Theme.petit; text: "Une carte s'est ajoutée depuis cette lecture. Actualisez-la pour en tenir compte." }
+                Texte { visible: consultation.perimee; Layout.fillWidth: true; color: Theme.champagne; font.pixelSize: Theme.petit; text: "Le tirage ou le profil a changé depuis cette lecture. Actualisez-la pour en tenir compte." }
                 Repeater { model: consultation.alertes; Texte { required property string modelData; Layout.fillWidth: true; text: modelData; color: Theme.difficile; font.pixelSize: Theme.petit } }
                 Item {
                     Layout.fillWidth: true; Layout.fillHeight: true
@@ -379,6 +385,10 @@ Item {
                         Texte { visible: !!(det.d.oui_non && det.d.oui_non.reponse); width: parent.width; font.weight: Font.Bold; color: Theme.champagne; text: visible ? det.d.oui_non.reponse + " : " + det.d.oui_non.detail + "." : "" }
                         Texte { visible: !!(det.d.dominants && det.d.dominants.length); width: parent.width; text: visible ? "Thèmes récurrents : " + det.d.dominants.join(", ") : "" }
                         Repeater { model: det.d.temporalite ?? []; Texte { required property string modelData; width: det.width; text: modelData; color: Theme.champagne } }
+                        Titre { visible: !!consultation.personne.nom; text: "Votre profil"; topPadding: 6 }
+                        Texte { visible: !!consultation.personne.nom; width: parent.width; text: visible ? consultation.personne.age_texte + ", " + consultation.personne.etape_nom + ". Signe " + consultation.personne.signe + ", chemin de vie " + consultation.personne.chemin_de_vie + ", année personnelle " + consultation.personne.annee + "." : "" }
+                        Repeater { model: det.d.resonances ?? []; Texte { required property var modelData; width: det.width; text: "• " + modelData.nom + " " + modelData.texte + "." } }
+                        Texte { visible: !!consultation.personne.nom; width: parent.width; font.pixelSize: Theme.petit; color: Theme.violetClair; text: "Repères personnalisés, extérieurs aux sources sur l'Oracle Gé. Ils n'ont pas influencé le tirage." }
                         Titre { text: "Associations"; topPadding: 6 }
                         Texte { visible: !(det.d.associations && det.d.associations.length); width: parent.width; color: Theme.texteDoux; text: "Aucune association répertoriée entre ces cartes." }
                         Repeater {

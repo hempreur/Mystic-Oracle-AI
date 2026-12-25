@@ -184,7 +184,11 @@ Item {
                         Texte { Layout.fillWidth: true; text: "Vos questions, lectures et notes restent sur cet ordinateur. L'application n'envoie aucune statistique et ne contacte que l'IA installée localement." }
                         Interrupteur { text: "Enregistrer mes consultations dans l'historique"; checked: page.r.historique; onToggled: donnees.regler("historique", checked) }
                         Ligne {
-                            nom: "Sauvegarde complète"; aide: "Consultations, journal, notes, méthodes, jeux importés et réglages dans un seul fichier. Ce fichier n'est pas chiffré : conservez-le en lieu sûr."
+                            nom: "Personnes qui consultent"; aide: donnees.personnes.length ? donnees.personnes.map(p => p.nom).join(", ") : "Aucun profil enregistré."
+                            Bouton { icone: "users"; text: "Gérer les profils"; onClicked: formulaire.ouvrir() }
+                        }
+                        Ligne {
+                            nom: "Sauvegarde complète"; aide: "Profils, consultations, journal, notes, méthodes, jeux importés et réglages dans un seul fichier. Ce fichier n'est pas chiffré : conservez-le en lieu sûr."
                             Bouton { icone: "save"; text: "Sauvegarder"; onClicked: fs.open() }
                             Bouton { icone: "folder-open"; text: "Restaurer"; onClicked: fr.open() }
                         }

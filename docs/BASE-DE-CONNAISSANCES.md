@@ -18,6 +18,13 @@ les conseils sont des **rédactions originales** construites à partir de ces mo
 | Recouvrement | Aucune règle complète trouvée : possibilité proposée comme personnalisée. |
 | Associations | 41 documentées ; 32 créées pour le logiciel, signalées une à une. |
 
+## Profil de la personne
+
+Les liens entre le profil et les cartes sont des règles **créées pour ce logiciel**, absentes des sources : lame portant le
+numéro du chemin de vie, saison de naissance (hémisphère Nord), tranche d'âge des lames 45 à 52, thèmes d'origine (lames 4, 5,
+10, 51, 52, 54 et 61). Le signe solaire suit les dates usuelles, qui varient d'un jour selon les années. L'année personnelle
+suit la réduction numérologique courante. Le pays sert seulement à évoquer les origines : aucun trait n'en est déduit.
+
 ## Désaccords entre les sources
 
 Ils figurent sur la fiche de chaque carte concernée. Les principaux : « Route » ou « Roue » (16), « Hôpital » ou « Clé du

@@ -16,7 +16,7 @@ Flickable {
     Connections { target: consultation; function onLectureChange() { if (consultation.etat === "repos" && f.suivre && f.contentY > 0) { f.suivre = false; retour.restart() } } }
     NumberAnimation { id: retour; target: f; property: "contentY"; to: 0; duration: Theme.duree(600); easing.type: Easing.InOutCubic }
     onContentHeightChanged: if (suivre && consultation.etat === "interpretation") contentY = Math.max(0, contentHeight - height)
-    readonly property var icones: ({ reponse: "sparkles", cartes: "layers", associations: "link", situation: "compass", favorables: "check",
+    readonly property var icones: ({ reponse: "sparkles", cartes: "layers", personnel: "users", associations: "link", situation: "compass", favorables: "check",
         vigilance: "triangle-alert", evolution: "arrow-right", temporalite: "history", conseils: "lightbulb", synthese: "star", soutien: "heart", autre: "sparkles" })
     function illustration(numero) {
         var l = consultation.tirage.cartes

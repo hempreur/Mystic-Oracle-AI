@@ -41,10 +41,33 @@ def test_consultation_hors_connexion(maison, monkeypatch):
     ia = GestionIA(donnees)
     c = Consultation(donnees, ia)
     ia.actualiser()
+    demandes = []
+    c.personneRequise.connect(lambda: demandes.append(1))
+    c.session.completer()
+    c.interpreter()
+    assert demandes and not c.aUneLecture  # pas de lecture sans profil
+    assert not donnees.enregistrerPersonne(0, "", "01/01/90", "France", True)
+    assert donnees.enregistrerPersonne(0, "Marie Curie", "07/11/67", "Pologne", True)
     c.poserQuestion("Mon travail va-t-il évoluer ?")
     c.session.completer()
     c.interpreter()
     assert c.aUneLecture and c.identifiant
+    assert c._texte.count("Marie Curie") and c.analyse["personne"]["pays"] == "Pologne"
+    # Corriger le profil garde les cartes ; changer de personne prépare un nouveau tirage.
+    cartes = [x.numero for x in c.session.tirees]
+    assert donnees.enregistrerPersonne(donnees.personne["id"], "Marie", "07/11/67", "Pologne", True)
+    assert [x.numero for x in c.session.tirees] == cartes and c.perimee and c.analyse["personne"]["nom"] == "Marie"
+    assert donnees.enregistrerPersonne(0, "Paul", "02/03/2001", "France", False) and not c.session.tirees
+    assert [p["nom"] for p in donnees.personnes] == ["Marie"]  # Paul n'est pas mémorisé
+    for methode, parametre in (("numerologique", "02/03/2001"), ("prenom", "Paul"), ("croix", "")):
+        c.choisirMethode(methode)
+        assert c.methode["parametre"] == parametre
+    assert c.rouvrir(1) and c.personne["nom"] == "Marie Curie"
+    c.nouveau()
+    assert c.personne["nom"] == "Paul"
+    donnees.choisirPersonne(1)
+    c.poserQuestion("Mon travail va-t-il changer ?")
+    c.session.completer()
     # Un modèle déclaré prêt mais injoignable : la lecture se rabat sur les règles locales.
     ia._etat = {"disponible": True, "installe": True, "version": "x", "modeles": [{"nom": "m"}], "verification": False}
     donnees.regler("modele", "m")
@@ -69,7 +92,7 @@ def test_consultation_hors_connexion(maison, monkeypatch):
     c.poserQuestion("Et mes finances ?")
     c.session.completer()
     c.interpreter()
-    assert c.aUneLecture and c.identifiant == 0 and len(donnees.consultations("", False)) == 1
+    assert c.aUneLecture and c.identifiant == 0 and len(donnees.consultations("", False)) == 2
     ia.fermer()
     QTest.qWait(100)
     donnees.base.fermer()

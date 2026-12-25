@@ -34,7 +34,7 @@ Item {
                             id: cl
                             width: parent.width - 30; spacing: 4
                             Texte { width: parent.width; maximumLineCount: 2; elide: Text.ElideRight; font.weight: Font.DemiBold; text: l.modelData.question || "Sans question précise" }
-                            Texte { width: parent.width; font.pixelSize: Theme.petit; color: Theme.or; text: l.modelData.methode_nom + " · " + l.modelData.domaine }
+                            Texte { width: parent.width; font.pixelSize: Theme.petit; color: Theme.or; text: (l.modelData.personne ? l.modelData.personne + " · " : "") + l.modelData.methode_nom + " · " + l.modelData.domaine }
                             Texte { width: parent.width; maximumLineCount: 1; elide: Text.ElideRight; font.pixelSize: Theme.petit; color: Theme.texteDoux; text: l.modelData.date + " · " + l.modelData.cartes }
                         }
                         Icone { visible: l.modelData.favori; nom: "star"; taille: 17; anchors.right: parent.right }
@@ -57,7 +57,7 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true; spacing: 3
                         Titre { Layout.fillWidth: true; text: page.c.question || "Sans question précise"; font.pixelSize: 22 * Theme.echelle }
-                        Texte { Layout.fillWidth: true; color: Theme.texteDoux; text: (page.c.date ?? "") + " · " + (page.c.methode ?? "") }
+                        Texte { Layout.fillWidth: true; color: Theme.texteDoux; text: (page.c.personne ? "Pour " + page.c.personne + " · " : "") + (page.c.date ?? "") + " · " + (page.c.methode ?? "") }
                     }
                     BoutonIcone { icone: "star"; aide: page.c.favori ? "Retirer des favoris" : "Ajouter aux favoris"; actif: page.c.favori === true; onClicked: donnees.mettreEnFavori(page.c.id, !page.c.favori) }
                     BoutonIcone { icone: "trash-2"; aide: "Supprimer définitivement"; onClicked: { page.asupprimer = page.c.id; confirmation.open() } }

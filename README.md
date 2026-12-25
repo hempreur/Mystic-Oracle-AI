@@ -11,7 +11,7 @@ Sans abonnement, sans compte et sans envoi de données.
 
 ## Installer
 
-1. Téléchargez `MysticOracleAI-1.0.0-Installation.exe` (page *Releases*, ou onglet *Actions*, dernière exécution réussie,
+1. Téléchargez `MysticOracleAI-1.1.0-Installation.exe` (page *Releases*, ou onglet *Actions*, dernière exécution réussie,
    fichier `MysticOracleAI-Installation`).
 2. Lancez-le. Aucun droit d'administrateur n'est nécessaire. Le fichier n'est pas signé : Windows peut afficher
    « Windows a protégé votre ordinateur ». Choisissez alors *Informations complémentaires*, puis *Exécuter quand même*.
@@ -25,6 +25,7 @@ Configuration : Windows 10 (1809 ou plus récent) ou Windows 11, 64 bits. Consei
 ## Fonctions
 
 - 61 lames illustrées, 32 méthodes de tirage, et un éditeur pour créer les vôtres.
+- Lecture personnalisée selon le nom, l'âge (calculé automatiquement) et le pays de naissance de la personne.
 - Tirage dans un éventail face cachée, tirage automatique, ou saisie des cartes d'un jeu réel.
 - Lecture en quatre niveaux, discussion sur le tirage, cartes complémentaires et recouvrement.
 - Bibliothèque modifiable, import et export de jeux, historique, favoris, journal, statistiques, export PDF et texte.
@@ -51,4 +52,4 @@ La création de l'installateur demande [Inno Setup 6](https://jrsoftware.org/isd
 
 À chaque envoi sur `main`, GitHub Actions compile l'installateur sur une machine Windows, l'installe, pilote l'application
 installée, mesure la transparence de la fenêtre, la désinstalle, puis vérifie une lecture produite par une vraie IA locale
-(tous les modèles proposés jusqu'à 8B lors d'un lancement manuel). Un tag `v1.0.0` publie une version.
+(tous les modèles proposés jusqu'à 8B lors d'un lancement manuel). Un tag `v1.1.0` publie une version.

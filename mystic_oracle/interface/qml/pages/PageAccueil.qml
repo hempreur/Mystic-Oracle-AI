@@ -25,11 +25,16 @@ Item {
                 }
                 RowLayout {
                     Layout.fillWidth: true; spacing: 10
-                    Champ { id: q; Layout.fillWidth: true; implicitHeight: 50; font.pixelSize: Theme.grand; maximumLength: 1000; placeholderText: "Votre question"; onAccepted: go.clicked() }
+                    PastillePersonne { Layout.preferredWidth: 210; implicitHeight: 50; personne: donnees.personne; onClicked: formulaire.ouvrir() }
+                    Champ {
+                        id: q
+                        readOnly: !donnees.personne.nom
+                        onActiveFocusChanged: if (activeFocus && readOnly) formulaire.ouvrir(() => q.forceActiveFocus())
+                        Layout.fillWidth: true; implicitHeight: 50; font.pixelSize: Theme.grand; maximumLength: 1000; placeholderText: readOnly ? "Présentez-vous d'abord, puis posez votre question" : "Votre question"; onAccepted: go.clicked() }
                     Bouton {
                         id: go
                         implicitHeight: 50; principal: true; icone: "cartes"; text: "Commencer"
-                        onClicked: { consultation.poserQuestion(q.text); racine.nouveauTirage(q.text, q.text.trim() ? consultation.contexte.recommandations[0].id : ""); q.clear() }
+                        onClicked: racine.avecPersonne(() => { consultation.poserQuestion(q.text); racine.nouveauTirage(q.text, q.text.trim() ? consultation.contexte.recommandations[0].id : ""); q.clear() })
                     }
                 }
                 GridLayout {
@@ -81,7 +86,7 @@ Item {
                             onClicked: racine.rouvrir(modelData.id)
                             contentItem: RowLayout {
                                 spacing: 14
-                                Texte { Layout.fillWidth: true; Layout.leftMargin: 8; elide: Text.ElideRight; wrapMode: Text.NoWrap; text: rec.modelData.question || "Sans question précise" }
+                                Texte { Layout.fillWidth: true; Layout.leftMargin: 8; elide: Text.ElideRight; wrapMode: Text.NoWrap; text: (rec.modelData.personne ? rec.modelData.personne + " · " : "") + (rec.modelData.question || "Sans question précise") }
                                 Texte { text: rec.modelData.methode_nom; color: Theme.or; font.pixelSize: Theme.petit; wrapMode: Text.NoWrap }
                                 Texte { text: rec.modelData.date; color: Theme.texteDoux; font.pixelSize: Theme.petit; wrapMode: Text.NoWrap; Layout.rightMargin: 8 }
                             }

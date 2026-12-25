@@ -14,6 +14,12 @@ def date_lisible(iso: str) -> str:
     return datetime.fromisoformat(iso).strftime("%d/%m/%Y à %H:%M")
 
 
+def _personne(c: dict) -> str:
+    """L'export peut être partagé : il indique le nom et l'âge, pas la date de naissance."""
+    p = c["analyse"].get("personne")
+    return f"{p['nom']}, {p['age_texte']}" if p else ""
+
+
 def _cartes(c: dict) -> list[str]:
     return [f"{x['titre']} : {x['nom']} (n° {x['numero']}{', à l’envers' if x['envers'] else ''})"
             for x in c["analyse"]["cartes"]]
@@ -23,6 +29,7 @@ def en_texte(c: dict) -> str:
     propre = re.sub(r"^## (.+)$", lambda m: m[1].upper(), c["interpretation"], flags=re.M)
     propre = re.sub(r"\*{1,2}([^*\n]+)\*{1,2}", r"\1", propre)
     blocs = ["MYSTIC ORACLE AI", f"Consultation du {date_lisible(c['cree_le'])}",
+             *([f"Pour : {_personne(c)}"] if _personne(c) else []),
              f"Question : {c['question'] or '(sans question)'}", f"Méthode : {c['methode_nom']}",
              "CARTES\n" + "\n".join(f"- {x}" for x in _cartes(c)), propre or "(aucune interprétation)"]
     if c["echanges"]:
@@ -77,7 +84,7 @@ def en_pdf(c: dict, destination: Path, images: dict[int, Path] | None = None) ->
             balise = f'<img src="carte{i}" width="70"><br>'
         cellules.append(f'<td align="center" valign="top" width="16%">{balise}<b>{e(x["nom"])}</b><br>{e(x["titre"])}</td>')
     rangees = "".join(f"<tr>{''.join(cellules[i:i + 6])}</tr>" for i in range(0, len(cellules), 6))
-    corps = [f"<h1>Mystic Oracle AI</h1><p class='g'>Consultation du {date_lisible(c['cree_le'])}<br>{e(c['methode_nom'])}</p>",
+    corps = [f"<h1>Mystic Oracle AI</h1><p class='g'>Consultation du {date_lisible(c['cree_le'])}<br>{e(c['methode_nom'])}{'<br>Pour ' + e(_personne(c)) if _personne(c) else ''}</p>",
              f"<p><b>{e(c['question'] or 'Consultation sans question précise')}</b></p>", f"<table width='100%'>{rangees}</table>",
              markdown_en_html(c["interpretation"])]
     if c["echanges"]:

@@ -28,7 +28,9 @@ ApplicationWindow {
         x = z.x + (z.largeur - width) / 2; y = z.y + (z.hauteur - height) / 2
     }
     function aller(page, rubrique) { pageActive = page; if (rubrique) parametres.rubrique = rubrique }
-    function nouveauTirage(question, methode) { tirage.commencer(question, methode); pageActive = "tirage" }
+    // Aucun tirage ne commence sans savoir pour qui : le formulaire s'ouvre, puis l'action reprend.
+    function avecPersonne(action) { if (donnees.personne.nom) action(); else formulaire.ouvrir(action) }
+    function nouveauTirage(question, methode) { avecPersonne(() => { tirage.commencer(question, methode); pageActive = "tirage" }) }
     function rouvrir(id) { if (consultation.rouvrir(id)) { tirage.onglet = "lecture"; tirage.listeOuverte = false; pageActive = "tirage" } }
     function ouvrirCarte(n) { bibliotheque.ouvrir(n); pageActive = "bibliotheque" }
     function ecrireSur(id, question) { pageActive = "journal"; journal.nouvelle(id, question) }
@@ -155,6 +157,9 @@ ApplicationWindow {
         PageStatistiques { anchors.fill: parent; visible: racine.pageActive === "statistiques" }
         PageParametres { id: parametres; anchors.fill: parent; visible: racine.pageActive === "parametres" }
     }
+
+    FormulairePersonne { id: formulaire }
+    Connections { target: consultation; function onPersonneRequise() { formulaire.ouvrir() } }
 
     // ------------------------------------------------------------------ export
     Dialogue {

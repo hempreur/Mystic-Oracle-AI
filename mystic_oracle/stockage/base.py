@@ -23,12 +23,14 @@ CREATE TABLE IF NOT EXISTS journal (
     consultation INTEGER REFERENCES consultations(id) ON DELETE SET NULL);
 CREATE TABLE IF NOT EXISTS notes_cartes (
     jeu TEXT NOT NULL, numero INTEGER NOT NULL, texte TEXT NOT NULL, PRIMARY KEY (jeu, numero));
+CREATE TABLE IF NOT EXISTS personnes (
+    id INTEGER PRIMARY KEY, nom TEXT NOT NULL, naissance TEXT NOT NULL, pays TEXT NOT NULL, cree_le TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
 """
 REGLAGES = {
     "animations": True, "historique": True, "transparence": 0.86, "jeu": "oracle61", "niveau": "standard",
     "orientation": "documentee", "utiliser_ia": True, "modele": "", "materiel": "auto", "port_ollama": 11434,
-    "temperature": 0.7, "contexte": 8192, "conserver_modele": "5m", "accueil_vu": False, "taille_texte": 1.0,
+    "temperature": 0.7, "contexte": 8192, "conserver_modele": "5m", "accueil_vu": False, "taille_texte": 1.0, "personne": 0,
 }
 _JSON = ("methode", "tirees", "analyse", "echanges")
 _MODIFIABLES = {"interpretation", "niveau", "moteur", "notes", "favori", "tirees", "analyse", "echanges"}
@@ -98,12 +100,14 @@ class Base:
         lignes = self.cx.execute(
             "SELECT id, cree_le, question, methode_nom, domaine, favori, moteur, tirees, analyse, notes "
             "FROM consultations WHERE (question LIKE ? ESCAPE '\\' OR methode_nom LIKE ? ESCAPE '\\' "
-            "OR interpretation LIKE ? ESCAPE '\\' OR notes LIKE ? ESCAPE '\\') AND (? = 0 OR favori = 1) "
-            "ORDER BY cree_le DESC, id DESC LIMIT ?", (*[motif] * 4, int(favoris), limite)).fetchall()
+            "OR interpretation LIKE ? ESCAPE '\\' OR notes LIKE ? ESCAPE '\\' "
+            "OR json_extract(analyse, '$.personne.nom') LIKE ? ESCAPE '\\') AND (? = 0 OR favori = 1) "
+            "ORDER BY cree_le DESC, id DESC LIMIT ?", (*[motif] * 5, int(favoris), limite)).fetchall()
         resultat = []
         for ligne in lignes:
             element = dict(ligne)
             analyse = json.loads(element.pop("analyse"))
+            element["personne"] = (analyse.get("personne") or {}).get("nom", "")
             element["cartes"] = [c["nom"] for c in analyse.get("cartes", [])]
             element["nombre"] = len(json.loads(element.pop("tirees")))
             resultat.append(element)
@@ -117,6 +121,24 @@ class Base:
     def tout_supprimer(self) -> None:
         with self.cx:
             self.cx.execute("DELETE FROM consultations")
+        self.cx.execute("VACUUM")
+
+    # Personnes qui consultent
+    def personnes(self) -> list[dict]:
+        return [dict(x) for x in self.cx.execute("SELECT id, nom, naissance, pays FROM personnes ORDER BY nom COLLATE NOCASE, id")]
+
+    def enregistrer_personne(self, p: dict, identifiant: int = 0) -> int:
+        with self.cx:
+            if identifiant > 0:
+                self.cx.execute("UPDATE personnes SET nom = ?, naissance = ?, pays = ? WHERE id = ?",
+                                (p["nom"], p["naissance"], p["pays"], identifiant))
+                return identifiant
+            return self.cx.execute("INSERT INTO personnes (nom, naissance, pays, cree_le) VALUES (?, ?, ?, ?)",
+                                   (p["nom"], p["naissance"], p["pays"], maintenant())).lastrowid
+
+    def supprimer_personne(self, identifiant: int) -> None:
+        with self.cx:
+            self.cx.execute("DELETE FROM personnes WHERE id = ?", (identifiant,))
         self.cx.execute("VACUUM")
 
     # Journal

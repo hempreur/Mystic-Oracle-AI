@@ -10,6 +10,7 @@ from PySide6.QtCore import Property, QObject, Signal, Slot
 from .. import __version__
 from ..chemins import DONNEES, lire_json
 from ..coeur.cartes import DOMAINES, Bibliotheque, ErreurJeu
+from ..coeur.personne import profil, valider
 from ..coeur.regles import AVERTISSEMENT, NIVEAUX
 from ..coeur.session import ORIENTATIONS
 from ..coeur.tirages import CATEGORIES, ROLES, STATUTS, CatalogueTirages, ErreurTirage
@@ -18,6 +19,7 @@ from ..stockage.export import date_lisible, en_pdf, en_texte
 from ..stockage.sauvegarde import NOM_BASE, ErreurSauvegarde, restaurer, sauvegarder
 from .outils_qt import chemin_local, url
 
+PAYS = lire_json(DONNEES / "pays.json")
 NOMS_DOMAINES_SOURCES = {s["id"]: s for s in lire_json(DONNEES / "sources.json")}
 
 
@@ -27,6 +29,8 @@ class Donnees(QObject):
     historiqueChange = Signal()
     journalChange = Signal()
     methodesChange = Signal()
+    personneChange = Signal()  # émis aussi quand on confirme la personne déjà active
+    personnesChange = Signal()
     remplacees = Signal()  # une restauration a tout changé
     message = Signal(str, str)
 
@@ -36,6 +40,7 @@ class Donnees(QObject):
         self._ouvrir()
 
     def _ouvrir(self) -> None:
+        self._passagere: dict = {}  # personne non mémorisée, oubliée à la fermeture
         self.base = Base(self.dossier / NOM_BASE)
         self.bibliotheque = Bibliotheque(self.dossier)
         self.tirages = CatalogueTirages(self.dossier)
@@ -63,6 +68,66 @@ class Donnees(QObject):
     avertissement = Property(str, lambda self: AVERTISSEMENT, constant=True)
     sources = Property("QVariantList", lambda self: list(NOMS_DOMAINES_SOURCES.values()), constant=True)
     dossierDonnees = Property(str, lambda self: str(self.dossier), constant=True)
+
+    # --- personne qui consulte
+    def personne_active(self) -> dict:
+        if self._passagere:
+            return profil(self._passagere)
+        choisie = next((p for p in self.base.personnes() if p["id"] == self._reglages["personne"]), None)
+        return profil(choisie) if choisie else {}
+
+    personne = Property("QVariantMap", personne_active, notify=personneChange)
+    personnes = Property("QVariantList", lambda self: [profil(p) for p in self.base.personnes()], notify=personnesChange)
+    pays = Property("QStringList", lambda self: PAYS, constant=True)
+
+    @Slot(str, str, str, result="QVariantMap")
+    def verifierPersonne(self, nom: str, naissance: str, pays: str) -> dict:
+        """Contrôle la saisie en direct. L'âge s'affiche dès que la date est lisible."""
+        resultat = {"valide": False, "erreur": "", "age": -1, "resume": ""}
+        try:
+            p = profil(valider("x", naissance, "xx"))
+            resultat.update(age=p["age"], resume=f"{p['date']} : {p['age_texte']}")
+        except ErreurTirage as err:
+            resultat["erreur_date"] = str(err)
+        try:
+            valider(nom, naissance, pays)
+            resultat["valide"] = True
+        except ErreurTirage as err:
+            resultat["erreur"] = str(err)
+        return resultat
+
+    @Slot(int, str, str, str, bool, result=bool)
+    def enregistrerPersonne(self, identifiant: int, nom: str, naissance: str, pays: str, memoriser: bool) -> bool:
+        try:
+            p = valider(nom, naissance, pays)
+        except ErreurTirage as err:
+            self.message.emit(str(err), "alerte")
+            return False
+        if memoriser:
+            self._passagere = {}
+            self.regler("personne", self.base.enregistrer_personne(p, identifiant))
+        else:
+            if identifiant > 0:
+                self.base.supprimer_personne(identifiant)
+            self._passagere = {**p, "id": -1}
+            self.regler("personne", 0)
+        self.personnesChange.emit()
+        self.personneChange.emit()
+        return True
+
+    @Slot(int)
+    def choisirPersonne(self, identifiant: int) -> None:
+        self._passagere = {}
+        self.regler("personne", identifiant)
+        self.personneChange.emit()
+
+    @Slot(int)
+    def supprimerPersonne(self, identifiant: int) -> None:
+        self.base.supprimer_personne(identifiant)
+        if self._reglages["personne"] == identifiant:
+            self.regler("personne", 0)
+            self.personneChange.emit()
+        self.personnesChange.emit()
 
     # --- jeux et cartes
     @property
@@ -227,7 +292,8 @@ class Donnees(QObject):
                    "image": url(jeu.image(x["numero"])) if jeu and x["numero"] in jeu.cartes else ""}
                   for x in c["analyse"]["cartes"]]
         from ..stockage.export import markdown_en_html
-        return {"id": c["id"], "date": date_lisible(c["cree_le"]), "question": c["question"], "methode": c["methode_nom"],
+        p = c["analyse"].get("personne") or {}
+        return {"id": c["id"], "date": date_lisible(c["cree_le"]), "personne": f"{p['nom']}, {p['age_texte']}" if p else "", "question": c["question"], "methode": c["methode_nom"],
                 "domaine": DOMAINES.get(c["domaine"], ""), "favori": bool(c["favori"]), "notes": c["notes"],
                 "moteur": c["moteur"], "cartes": cartes, "html": markdown_en_html(c["interpretation"]),
                 "echanges": [{"role": e["role"], "texte": riche(e["texte"])} for e in c["echanges"]]}
@@ -315,6 +381,7 @@ class Donnees(QObject):
             return
         self._ouvrir()
         for signal in (self.reglagesChange, self.jeuxChange, self.methodesChange, self.historiqueChange, self.journalChange,
+                       self.personnesChange, self.personneChange,
                        self.remplacees):
             signal.emit()
         self.message.emit("Vos données sont restaurées.", "succes")

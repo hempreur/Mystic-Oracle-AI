@@ -39,7 +39,7 @@ def catalogue(maison):
 @pytest.fixture
 def lire_tirage(jeu, catalogue):
     """Fabrique (session, analyse) à partir de numéros imposés ou d'une graine."""
-    def _creer(methode="croix", question="Comment va évoluer ma vie sentimentale ?", numeros=None, graine=1, envers=()):
+    def _creer(methode="croix", question="Comment va évoluer ma vie sentimentale ?", numeros=None, graine=1, envers=(), personne=None):
         m = catalogue.obtenir(methode)
         m = preparer(m, PARAMETRES.get(m["variable"], ""))
         session = SessionTirage(jeu, m, hasard=random.Random(graine))
@@ -48,5 +48,5 @@ def lire_tirage(jeu, catalogue):
                 session.saisir(n, n in envers)
         else:
             session.completer()
-        return session, analyser(jeu, m, session.tirees, analyser_question(question))
+        return session, analyser(jeu, m, session.tirees, analyser_question(question), personne)
     return _creer

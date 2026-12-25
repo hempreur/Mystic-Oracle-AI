@@ -10,6 +10,7 @@ mystic_oracle/
     cartes.py                 jeux de cartes, personnalisation, import et export
     tirages.py                méthodes, méthodes personnelles, calculs numérologiques
     session.py                mélange, coupe, sélection, compléments (aucun accès à la question)
+    personne.py               profil : âge, étape de vie, repères de naissance, liens avec les cartes
     contexte.py               domaine, forme et horizon de la question, recommandation, précautions
     regles.py                 associations, voisinages, contradictions, lecture sans IA
   ia/
@@ -33,6 +34,8 @@ tests/                        tests automatisés
    l'IA. L'interface ne connaît que le *nombre* de cartes de l'éventail, jamais leur identité.
 3. `regles.analyser` choisit pour chaque carte le texte correspondant au domaine, à l'emplacement et à l'orientation, puis
    calcule associations, influences des voisines, contradictions, repères de temps et dynamique.
+   Le profil (`personne.profil`) intervient ici, après le tirage : il ajoute une adresse, une question de réflexion et des
+   résonances calculées. `SessionTirage` ne le reçoit jamais.
 4. `consignes` récupère uniquement ces faits et les transmet au modèle : c'est la génération augmentée par les
    connaissances locales. Aucune autre carte n'apparaît dans la consigne.
 5. `verification` contrôle le texte terminé. Sans modèle, ou en cas d'erreur, `regles.rediger` produit la lecture.

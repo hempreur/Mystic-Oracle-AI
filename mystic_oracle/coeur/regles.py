@@ -12,10 +12,12 @@ from itertools import combinations
 
 from .cartes import DOMAINES, JeuDeCartes
 from .contexte import Contexte
+from .personne import reflexion, resonances
 from .session import CarteTiree
 
 TITRES = {
     "reponse": "Réponse à votre question", "cartes": "Analyse individuelle",
+    "personnel": "Votre profil dans ce tirage",
     "associations": "Associations importantes", "situation": "Situation actuelle",
     "favorables": "Influences favorables", "vigilance": "Obstacles et points de vigilance",
     "evolution": "Évolution possible", "temporalite": "Temporalité",
@@ -24,7 +26,7 @@ TITRES = {
 NIVEAUX = {
     "rapide": {"nom": "Rapide", "sections": ("reponse", "cartes", "synthese")},
     "standard": {"nom": "Standard", "sections": (
-        "reponse", "cartes", "associations", "favorables", "vigilance", "temporalite", "conseils", "synthese")},
+        "reponse", "cartes", "personnel", "associations", "favorables", "vigilance", "temporalite", "conseils", "synthese")},
     "approfondie": {"nom": "Approfondie", "sections": tuple(TITRES)},
     "expert": {"nom": "Expert", "sections": tuple(TITRES)},
 }
@@ -79,8 +81,28 @@ def _texte_carte(carte: dict, role: str, domaine: str, envers: bool, regle: str 
     return texte.strip() or "Aucune signification n'est renseignée pour cette carte dans ce jeu."
 
 
-def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte: Contexte) -> dict:
-    """Analyse complète d'un tirage, sans aucun texte inventé."""
+# Pour une personne mineure, la lame 15 est lue comme l'équilibre des contraires.
+_ADAPTATION_MINEUR = {
+    "nom": "Les Symboles Sexuels", "mots_cles": ["contraires", "équilibre", "complémentarité"], "temporel": None,
+    "symbolique": "Un signe solaire et un signe lunaire : deux forces différentes qui se complètent.",
+    "conseil": "Cherchez l'équilibre entre deux envies opposées.",
+    "significations": {"positif": "Des différences qui se complètent.", "defavorable": "Des envies contraires qui tiraillent.",
+                       "neutre": "Deux forces cherchent leur équilibre."},
+    "interpretations": {"general": "Deux forces différentes cherchent leur équilibre."},
+}
+
+
+def _carte_adaptee(jeu: JeuDeCartes, numero: int, mineur: bool) -> dict:
+    carte = jeu.carte(numero)
+    if mineur and carte["nom"] == _ADAPTATION_MINEUR["nom"]:
+        return {**carte, **_ADAPTATION_MINEUR}
+    return carte
+
+
+def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte: Contexte, personne: dict | None = None) -> dict:
+    """Analyse complète d'un tirage, sans aucun texte inventé. `personne` est un profil calculé par personne.profil."""
+    personne = personne or {}
+    mineur = personne.get("mineur", False)
     domaine = contexte.domaine
     if domaine == "general" and methode.get("domaine"):
         domaine = methode["domaine"]
@@ -88,9 +110,11 @@ def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte
     par_position = methode.get("domaines_positions") or {}
     lignes = []
     for tiree in tirees:
-        carte = jeu.carte(tiree.numero)
+        carte = _carte_adaptee(jeu, tiree.numero, mineur)
         place = emplacements.get(tiree.position, {"titre": "Carte thème", "role": "theme", "x": 0, "y": 0})
         dom = par_position.get(str(tiree.position), domaine)
+        if mineur and dom == "sentiments":
+            dom = "relations"  # affection et amitié plutôt que vie amoureuse
         documentee = carte["orientation"]["regle_documentee"]
         polarite = carte["polarite"]
         regle = None
@@ -119,7 +143,7 @@ def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte
     for a, b in combinations(lignes, 2):
         proches = _voisins(a, b, lecture)
         paire = jeu.paires.get(frozenset((a["numero"], b["numero"])))
-        if paire:
+        if paire and not (mineur and any(x["nom"] == _ADAPTATION_MINEUR["nom"] for x in (a, b))):
             associations.append({"cartes": [a["numero"], b["numero"]], "noms": [a["nom"], b["nom"]],
                                  "titres": [a["titre"], b["titre"]], "tonalite": paire["tonalite"],
                                  "texte": paire["texte"], "statut": paire.get("statut", "personnalisee"),
@@ -136,7 +160,10 @@ def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte
     moyenne = sum(c["polarite"] for c in comptees) / max(1, len(comptees))
     themes = Counter(c["categorie"] for c in comptees)
     dominants = [jeu.categories.get(k, k) for k, v in themes.most_common(2) if v >= 2]
+    # Les résonances reposent sur la numérotation des 61 lames : elles n'ont pas de sens pour un autre jeu.
+    liens = resonances(personne, comptees) if personne and jeu.id.startswith("oracle61") else []
     return {
+        "personne": personne, "resonances": liens, "reflexion": reflexion(personne, domaine) if personne else "",
         "question": contexte.question, "domaine": domaine, "domaine_nom": DOMAINES[domaine],
         "forme": contexte.forme, "horizon": contexte.horizon, "precautions": contexte.precautions,
         "detresse": contexte.detresse, "methode": methode["nom"], "methode_id": methode["id"],
@@ -212,6 +239,7 @@ def sections_utiles(analyse: dict, niveau: str) -> list[str]:
     """Écarte les rubriques que la méthode ou les cartes ne justifient pas."""
     roles = {c["role"] for c in analyse["cartes"]}
     presentes = {
+        "personnel": bool(analyse.get("personne")),
         "associations": bool(analyse["associations"] or analyse["tensions"]),
         "situation": bool(roles & {"situation", "soi", "passe", "ligne", "libre"}),
         "favorables": any(ton(c["polarite"]) == "favorable" for c in analyse["cartes"]) or bool(roles & ROLES_FAVORABLES),
@@ -261,6 +289,17 @@ def _ligne_carte(c: dict, detail: bool) -> str:
     return f"- {texte}"
 
 
+def _lignes_personnelles(analyse: dict) -> list[str]:
+    p = analyse["personne"]
+    lignes = [f"À {p['age_texte']}, vous traversez {p['etape_nom']}, où il s'agit souvent de {p['enjeu']}. "
+              "C'est sous cet angle que les cartes sont lues ici."]
+    lignes += [f"- **{r['nom']}** {r['texte']}." for r in analyse["resonances"][:5]]
+    lignes.append(f"- Votre année personnelle {p['annee_civile']} porte le nombre {p['annee']} : {p['annee_theme']}. "
+                  "Ce repère numérologique complète les cartes, il ne vient pas d'elles.")
+    lignes.append(f"- Question à vous poser : {analyse['reflexion']}")
+    return lignes
+
+
 def _phrase_climat(analyse: dict) -> str:
     t, total = analyse["tons"], sum(analyse["tons"].values())
     moyenne = analyse["moyenne"]
@@ -293,11 +332,18 @@ def rediger(analyse: dict, niveau: str = "standard") -> str:
             if analyse["oui_non"]:
                 lignes.append(f"**{analyse['oui_non']['reponse']}** : {analyse['oui_non']['detail']}.")
             pivot = _pivot(actives)
-            lignes.append(_phrase_climat(analyse) + f" La carte qui répond le plus directement est **{pivot['nom']}** "
+            p = analyse.get("personne")
+            adresse = f"{p['nom']}, à {p['age_texte']} : " if p else ""
+            climat = _phrase_climat(analyse)
+            lignes.append(adresse + (_minuscule(climat) if p else climat) + f" La carte qui répond le plus directement est **{pivot['nom']}** "
                           f"({pivot['titre']}) : {_minuscule(pivot['texte'])}")
             if analyse["horizon"]:
                 lignes.append(f"Votre question porte sur {analyse['horizon']} : lisez ces indications comme des tendances.")
+            if p and niveau == "rapide":
+                lignes.append(analyse["reflexion"])
             lignes.extend(analyse["precautions"])
+        elif section == "personnel":
+            lignes = _lignes_personnelles(analyse)
         elif section == "cartes":
             lignes = [_ligne_carte(c, detail) for c in cartes]
         elif section == "associations":
@@ -403,6 +449,8 @@ def repondre(analyse: dict, demande: str, niveau: str = "standard") -> str:
         return "\n".join(f"- **{c['nom']}** ({c['titre']}) : {c['positif']}" for c in bonnes[:4])
     if "reformul" in texte or "synthese" in texte or "resum" in texte:
         return f"{_phrase_climat(analyse)} {_synthese(analyse, actives)}"
+    if analyse.get("personne") and any(m in texte for m in ("profil", "mon age", "naissance", "me concerne", "pour moi")):
+        return "\n".join(_lignes_personnelles(analyse))
     if citees:
         return "\n".join(f"**{c['nom']}** ({c['titre']}) : {c['texte']} *{c['symbolique']}*" for c in citees[:3])
     if "approfond" in texte or "detail" in texte or "plus" in texte:

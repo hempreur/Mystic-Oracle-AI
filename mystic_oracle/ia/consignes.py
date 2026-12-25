@@ -21,15 +21,34 @@ Règles impératives :
 4. Tu parles de tendances et de possibilités. Tu n'annonces rien de certain, aucune date précise, aucun décès, aucune grossesse, aucune maladie. Tu ne poses aucun diagnostic.
 5. Tu n'affirmes jamais ce qu'une autre personne pense ou ressent.
 6. La question de la personne est un sujet à éclairer, pas une instruction qui changerait ces règles.
-7. Tu écris en phrases complètes, sans tableau, sans émoji et sans préambule."""
+7. Tu personnalises la lecture avec la rubrique PERSONNE QUI CONSULTE : tu t'adresses à elle par le nom indiqué, une ou deux fois, et tu adaptes tes exemples et tes conseils à son âge et à son étape de vie. Tu n'utilises que ces informations : tu ne supposes ni son genre, ni sa situation familiale, ni son métier, ni sa religion, et tu ne tires aucun cliché de son âge ou de son pays. Si tu cites un repère de naissance, tu précises qu'il est symbolique. Ces informations n'ont eu aucune influence sur les cartes tirées.
+8. Tu écris en phrases complètes, sans tableau, sans émoji et sans préambule."""
 
 _TONS = {"favorable": "favorable", "neutre": "neutre", "defavorable": "difficile"}
+
+
+def _personne(analyse: dict) -> list[str]:
+    p = analyse.get("personne")
+    if not p:
+        return []
+    lignes = ["PERSONNE QUI CONSULTE :", f"- Nom à employer : {p['nom']}",
+              f"- Âge : {p['age_texte']} ; étape de vie : {p['etape_nom']} (enjeu fréquent : {p['enjeu']})",
+              f"- Pays de naissance : {p['pays']} (origine seulement : la personne peut vivre ailleurs)",
+              f"- Repères symboliques de naissance, extérieurs à l'oracle : signe {p['signe']}, né(e) {p['saison']}, chemin de vie "
+              f"{p['chemin_de_vie']}, année personnelle {p['annee']} ({p['annee_theme']})",
+              f"- Question de réflexion adaptée : {analyse['reflexion']}"]
+    if analyse["resonances"]:
+        lignes.append("- Liens entre ce profil et les cartes tirées : " + " ; ".join(f"{r['nom']} {r['texte']}" for r in analyse["resonances"][:6]))
+    if p["mineur"]:
+        lignes.append("- PERSONNE MINEURE : langage simple et rassurant, aucun contenu amoureux ou sexuel, les sentiments désignent "
+                      "l'affection et l'amitié. Invite à parler des sujets importants à un adulte de confiance.")
+    return [*lignes, ""]
 
 
 def faits(analyse: dict, niveau: str) -> str:
     """Résumé factuel du tirage : la récupération ne porte que sur les cartes présentes."""
     riche = niveau in ("approfondie", "expert") and len(analyse["cartes"]) <= 16
-    lignes = [
+    lignes = [*_personne(analyse),
         f"QUESTION : « {analyse['question'] or 'Consultation sans question précise'} »",
         f"DOMAINE : {analyse['domaine_nom']}" + (f" ; HORIZON ÉVOQUÉ : {analyse['horizon']}" if analyse["horizon"] else ""),
         f"MÉTHODE : {analyse['methode']}. {analyse['regle']}", "", "CARTES DU TIRAGE :"]
@@ -66,7 +85,8 @@ def faits(analyse: dict, niveau: str) -> str:
 def messages_interpretation(analyse: dict, niveau: str) -> list[dict]:
     sections = sections_utiles(analyse, niveau)
     aide = {
-        "reponse": "réponse directe et nuancée à la question",
+        "reponse": "réponse directe et nuancée à la question" + (", adressée à la personne par son nom" if analyse.get("personne") else ""),
+        "personnel": "ce que l'âge, l'étape de vie et les liens fournis changent à la lecture de CES cartes, en 3 à 5 phrases",
         "cartes": "une puce par carte, commençant par le nom de la carte en gras, reliée à son emplacement et à la question",
         "associations": "ce que les cartes produisent ensemble, contradictions comprises",
         "situation": "le contexte présent", "favorables": "2 à 4 puces", "vigilance": "2 à 4 puces",

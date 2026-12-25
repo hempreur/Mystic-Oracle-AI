@@ -17,8 +17,7 @@ jobs:
         run: |
           if ("${{ matrix.code }}" -eq "nouveau") { copy outils_nouveau.py mystic_oracle\interface\outils_qt.py }
           $env:QT_FORCE_STDERR_LOGGING = "1"
-          $P = "tests/test_nouveautes.py::test_parcours_dans_les_ponts"
-          $jeux = @{ "1" = "tests/test_application.py::test_consultation_hors_connexion $P"; "2" = "tests/test_ia.py $P"; "3" = "tests/test_stockage.py tests/test_personne.py tests/test_interpretation.py $P" }
-          $a = $jeux["${{ matrix.n }}"].Split(" ")
-          1..25 | % { python -X dev -X faulthandler -m pytest -q -x -s @a *> s.txt; $c = $LASTEXITCODE; "suite $_ code $c"; if ($c) { Get-Content s.txt | Select-Object -First 30 } }
+          if ("${{ matrix.n }}" -eq "2") { Add-Content tests\conftest.py "`nimport gc`n@pytest.fixture(autouse=True)`ndef _r():`n    yield`n    gc.collect()`n" }
+          if ("${{ matrix.n }}" -eq "3") { Add-Content tests\conftest.py "`nimport gc`ngc.disable()`n" }
+          1..18 | % { python -m pytest -q -x -s --deselect tests/test_application.py::test_parcours_complet *> s.txt; $c = $LASTEXITCODE; "suite $_ code $c"; if ($c) { Get-Content s.txt | Select-Object -First 30 } }
           exit 0

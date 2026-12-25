@@ -25,17 +25,15 @@ def _motif(nom: str) -> re.Pattern:
 
 
 def cartes_absentes(texte: str, jeu: JeuDeCartes, presentes: set[int]) -> dict[int, re.Pattern]:
-    autorises = " | ".join(jeu.carte(n)["nom"] for n in presentes)
     trouvees = {}
     for numero, carte in jeu.cartes.items():
         if numero in presentes:
             continue
-        motif = _motif(carte["nom"])
-        # « L'Homme » est contenu dans « L'Homme Âgé » : on retire d'abord les noms autorisés.
-        if motif.search(autorises):
-            propre = re.sub("|".join(re.escape(jeu.carte(n)["nom"]) for n in presentes), "", texte)
-        else:
-            propre = texte
+        motif, propre = _motif(carte["nom"]), texte
+        # « L'Homme » est contenu dans « L'Homme Âgé » : on retire d'abord les cartes tirées dont le nom englobe celui-ci.
+        for nom in (jeu.carte(n)["nom"] for n in presentes):
+            if motif.search(nom):
+                propre = re.sub(_motif(nom).pattern, "", propre, flags=re.I)
         if motif.search(propre):
             trouvees[numero] = motif
     return trouvees

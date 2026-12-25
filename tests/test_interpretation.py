@@ -157,6 +157,10 @@ def test_verification(jeu):
     assert "Le Serpent" in alertes[0]
     assert corriger("La rose est une fleur, l'argent aussi, un homme, l'été.", jeu, {1})[1] == []
     assert not cartes_absentes("L'Homme Âgé conseille.", jeu, {52})
+    for ecriture in ("L’Homme Âgé conseille.", "**L’Homme âgé** conseille.", "l’Homme Âgé", "- **L'HOMME ÂGÉ** : appui"):
+        assert corriger(ecriture, jeu, {52}) == (ecriture, []), ecriture
+    assert 52 in cartes_absentes("L’Homme Âgé conseille.", jeu, {48})
+    assert 47 not in cartes_absentes("La Femme Âgée veille.", jeu, {51})
     assert 48 in cartes_absentes("L'Homme Âgé conseille, L'Homme agit.", jeu, {52})
     assert 6 in cartes_absentes("Le message des Deux Cœurs.", jeu, {1})
     assert corriger("Il est certain que vous réussirez.", jeu, {1})[1]

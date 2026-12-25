@@ -9,7 +9,9 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import sys
 import tempfile
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -156,16 +158,31 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
     etapes["ia_annulation"] = c.etat == "repos" and time.monotonic() - debut < 1
     # Lecture complète, en mesurant la fluidité de l'interface
     debut = dernier = time.monotonic()
-    blocages: list[float] = []
+    blocages: list[list] = []
+    piles: list[str] = []
+    surveille = True
+    principal = threading.get_ident()
+
+    def guetter():
+        """Note ce que fait le fil graphique lorsqu'il ne répond plus depuis une demi-seconde."""
+        signale = 0.0
+        while surveille:
+            if time.monotonic() - dernier > 0.5 and signale != dernier and len(piles) < 5:
+                signale = dernier
+                pile = traceback.extract_stack(sys._current_frames()[principal])
+                piles.append(" > ".join(f"{Path(x.filename).name}:{x.lineno} {x.name}" for x in pile[-4:]))
+            time.sleep(0.05)
+    threading.Thread(target=guetter, daemon=True).start()
     c.interpreter()
     while c.etat != "repos" and time.monotonic() - debut < 900:
         app.qt.processEvents()
         if time.monotonic() - dernier > 0.25:
-            blocages.append(round(time.monotonic() - dernier, 2))
+            blocages.append([round(dernier - debut, 1), round(time.monotonic() - dernier, 2)])
         dernier = time.monotonic()
         time.sleep(0.005)
-    blocage = max(blocages, default=0)
-    rapport["ia"] = {"modele": modele, "duree_s": round(time.monotonic() - debut, 1), "blocages_s": blocages, "moteur": c.moteur,
+    surveille = False
+    blocage = max((b[1] for b in blocages), default=0)
+    rapport["ia"] = {"modele": modele, "duree_s": round(time.monotonic() - debut, 1), "blocages_s": blocages, "piles": piles, "moteur": c.moteur,
                      "alertes": c.alertes, "cartes": [x["nom"] for x in c.tirage["cartes"]], "texte": c._texte}
     presentes = {x["numero"] for x in c.tirage["cartes"]}
     etapes["ia_lecture"] = "locale" in c.moteur and "règles" not in c.moteur and len(c._texte) > 400

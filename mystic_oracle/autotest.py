@@ -36,13 +36,16 @@ def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
     from PySide6.QtQuick import QQuickItem
 
     from . import __version__
-    from .application import AVERTISSEMENTS_QT, Application
+    from .application import AVERTISSEMENTS_QT, Application, prioriser_interface
     from .ia.verification import cartes_absentes
     from .interface.consultation_qt import SANS_IA
 
     etapes = rapport["etapes"]
     rapport["version"] = __version__
+    prioriser_interface()
     app = Application(["autotest"])
+    rapport["messages"] = []
+    app.consultation.message.connect(lambda texte, genre: rapport["messages"].append(texte))
     fenetre, c, d = app.fenetre, app.consultation, app.donnees
 
     def attendre(condition, delai=10.0) -> bool:
@@ -162,7 +165,7 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
         dernier = time.monotonic()
         time.sleep(0.005)
     blocage = max(blocages, default=0)
-    rapport["ia"] = {"modele": modele, "duree_s": round(time.monotonic() - debut, 1), "blocages_s": blocages,
+    rapport["ia"] = {"modele": modele, "duree_s": round(time.monotonic() - debut, 1), "blocages_s": blocages, "moteur": c.moteur,
                      "alertes": c.alertes, "cartes": [x["nom"] for x in c.tirage["cartes"]], "texte": c._texte}
     presentes = {x["numero"] for x in c.tirage["cartes"]}
     etapes["ia_lecture"] = "locale" in c.moteur and "règles" not in c.moteur and len(c._texte) > 400

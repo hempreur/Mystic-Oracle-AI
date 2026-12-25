@@ -114,6 +114,15 @@ def _instance_unique():
     return verrou if verrou.tryLock(200) else None
 
 
+def prioriser_interface() -> None:
+    """Sans carte graphique, l'IA occupe tous les cœurs : l'interface passe légèrement devant elle pour rester fluide."""
+    if sys.platform == "win32":
+        import ctypes
+        noyau = ctypes.windll.kernel32
+        noyau.GetCurrentProcess.restype = ctypes.c_void_p
+        noyau.SetPriorityClass(ctypes.c_void_p(noyau.GetCurrentProcess()), 0x8000)  # ABOVE_NORMAL_PRIORITY_CLASS
+
+
 def _alerter(texte: str) -> None:
     if sys.platform == "win32":
         import ctypes
@@ -134,6 +143,7 @@ def lancer(arguments: list[str]) -> int:
     if sys.platform == "win32":
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("MysticOracleAI.Application")
+        prioriser_interface()
     os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
     try:
         application = Application(arguments)

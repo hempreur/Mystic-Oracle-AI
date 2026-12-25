@@ -30,6 +30,19 @@ def riche(texte: str) -> str:
     return "<br>".join(lignes)
 
 
+def uniformiser(texte: str) -> str:
+    """Certains modèles écrivent « **Synthèse finale** » au lieu de « ## Synthèse finale », ou ajoutent des filets."""
+    lignes = []
+    for ligne in texte.split("\n"):
+        if re.fullmatch(r"\s*([-*_])(\s*\1){2,}\s*", ligne):
+            continue
+        nu = ligne.strip().strip("#*_: ")
+        if normaliser(nu) in _CLES and ligne.strip()[0] in "#*_":
+            ligne = f"## {nu}"
+        lignes.append(ligne)
+    return "\n".join(lignes)
+
+
 def decouper(texte: str, cartes: list[dict]) -> list[dict]:
     """Une ligne par rubrique, et une ligne par carte dans l'analyse individuelle."""
     blocs, titre, corps = [], None, []
@@ -39,7 +52,7 @@ def decouper(texte: str, cartes: list[dict]) -> list[dict]:
             return
         blocs.append((titre or TITRES["reponse"], "\n".join(corps)))
 
-    for ligne in texte.split("\n"):
+    for ligne in uniformiser(texte).split("\n"):
         trouve = re.match(r"\s*#{1,4}\s+(.+?)\s*#*\s*$", ligne)
         if trouve:
             clore()
@@ -57,7 +70,8 @@ def decouper(texte: str, cartes: list[dict]) -> list[dict]:
             continue
         lignes.append(base)
         restantes = {c["numero"]: c for c in cartes}
-        for bloc in re.split(r"\n(?=\s*(?:[-•*]|\d+[.)])\s)", "\n" + contenu.strip("\n")):
+        # Une carte par puce, ou par paragraphe commençant par un nom en gras ou en italique.
+        for bloc in re.split(r"\n(?=\s*(?:(?:[-•*]|\d+[.)])\s|\*{1,2}\S))", "\n" + contenu.strip("\n")):
             propre = re.sub(r"^\s*(?:[-•*]|\d+[.)])\s+", "", bloc.strip())
             if not propre:
                 continue

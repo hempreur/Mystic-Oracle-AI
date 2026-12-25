@@ -11,7 +11,7 @@ from ..coeur.tirages import STATUTS, ErreurTirage, preparer
 from ..ia.consignes import LONGUEURS, messages_discussion, messages_interpretation
 from ..ia.ollama import Annulee, ErreurIA
 from ..ia.verification import corriger
-from .lecture import ModeleLecture, decouper, riche
+from .lecture import ModeleLecture, decouper, riche, uniformiser
 from .outils_qt import url
 
 SANS_IA = "Lecture par les règles locales, sans IA générative"
@@ -257,7 +257,7 @@ class Consultation(QObject):
         if numero != self._numero or self._etat != "interpretation":
             return
         self._tampon.stop()
-        self._texte, self._alertes = corriger(texte, self.session.jeu, {c.numero for c in self.session.tirees})
+        self._texte, self._alertes = corriger(uniformiser(texte), self.session.jeu, {c.numero for c in self.session.tirees})
         self._etat, self._jeton = "repos", None
         self.lignes.remplacer(decouper(self._texte, self.analyse["cartes"]))
         self._enregistrer()

@@ -255,7 +255,8 @@ def demarrer_ollama(client: ClientOllama, attente: float = 15) -> bool:
     executable = trouver_ollama()
     if not executable:
         return False
-    options = {"creationflags": 0x08000000 | 0x00000008} if sys.platform == "win32" else {"start_new_session": True}
+    # Sans fenêtre, et à la priorité normale : l'interface, elle, passe légèrement devant.
+    options = {"creationflags": 0x08000000 | 0x00000020} if sys.platform == "win32" else {"start_new_session": True}
     try:
         subprocess.Popen([executable, "serve"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, **options)

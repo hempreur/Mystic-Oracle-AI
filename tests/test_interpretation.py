@@ -138,6 +138,18 @@ def test_consigne_ne_contient_que_les_cartes_tirees(lire_tirage, jeu):
         assert a["question"] in contenu
 
 
+def test_mises_en_forme_des_modeles(lire_tirage):
+    """Formats réellement produits par Ministral 3 et Qwen 3."""
+    from mystic_oracle.interface.lecture import decouper
+    _, a = lire_tirage("trois_cartes", numeros=[27, 40, 26])
+    texte = ("**Réponse à votre question**\n\nUn parcours.\n\n---\n\n**Analyse individuelle**\n**L’Oiseau** (Passé) : un message.\n\n"
+             "**Les Papiers** (Présent) : des démarches.\nSuite.\n\n*Le Désert* : un creux.\n\n---\n**Synthèse finale**\nFin.")
+    lignes = decouper(texte, a["cartes"])
+    assert [x["cle"] for x in lignes] == ["reponse", "cartes", "carte", "carte", "carte", "synthese"]
+    assert [x["numero"] for x in lignes[2:5]] == [27, 40, 26]
+    assert "Suite." in lignes[3]["texte"] and "---" not in str(lignes)
+
+
 def test_verification(jeu):
     texte = "## Réponse\n**La Rose** apporte la paix. Le Serpent annonce une trahison. Gardez confiance.\n- La Colombe apaise."
     propre, alertes = corriger(texte, jeu, {2, 60})

@@ -6,7 +6,7 @@ jobs:
   essai:
     runs-on: windows-latest
     timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {code: [ancien, nouveau]}}
+    strategy: {fail-fast: false, matrix: {code: [ancien, nouveau], n: [1, 2, 3]}}
     env: {PYTHONUTF8: "1", QT_QPA_PLATFORM: offscreen, PYTHONPATH: ., PYTHONFAULTHANDLER: "1"}
     steps:
       - uses: actions/checkout@v5
@@ -16,6 +16,5 @@ jobs:
       - shell: pwsh
         run: |
           if ("${{ matrix.code }}" -eq "nouveau") { copy outils_nouveau.py mystic_oracle\interface\outils_qt.py }
-          1..12 | % { python essai_tache.py *> s.txt; "tache $_ code $LASTEXITCODE $((Get-Content s.txt | Select-Object -First 4) -join ' | ')" }
-          1..14 | % { python -m pytest -q -x tests\test_nouveautes.py *> s.txt; "tests $_ code $LASTEXITCODE $((Select-String 'Fatal|line \d+ in test|qFatal|QThread|QObject' s.txt | Select-Object -First 5) -join ' | ')" }
+          1..16 | % { python -m pytest -q -x -s --deselect tests/test_application.py::test_parcours_complet *> s.txt; $c = $LASTEXITCODE; "suite $_ code $c"; if ($c) { Get-Content s.txt | Select-Object -First 40 } }
           exit 0

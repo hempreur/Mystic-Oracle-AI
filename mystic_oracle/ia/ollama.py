@@ -152,9 +152,10 @@ class ClientOllama:
         corps = {"model": modele, "messages": messages, "stream": True, "think": False,
                  "options": options, "keep_alive": conserver}
         filtre = FiltreReflexion()
-        debut, controle = "", False
+        debut, controle, coupee = "", False, False
         for element in self._flux("/api/chat", corps, annulation, 600):
             texte = filtre.ajouter((element.get("message") or {}).get("content", ""))
+            coupee = element.get("done_reason") == "length"
             if controle:
                 if texte:
                     yield texte
@@ -173,6 +174,8 @@ class ClientOllama:
             _verifier_langue(reste)
         if reste:
             yield reste
+        if coupee:
+            yield "\n\n*Texte interrompu : le modèle a atteint la longueur maximale.*"
 
     def telecharger(self, modele: str, annulation: Annulation) -> Iterator[dict]:
         if est_distant(modele):

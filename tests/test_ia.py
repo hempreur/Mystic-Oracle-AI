@@ -18,6 +18,7 @@ class FauxOllama(ThreadingHTTPServer):
         self.reponse = ["Bonjour ", "à vous."]
         self.erreur = None
         self.erreur_en_cours = None
+        self.fin = "stop"
         self.pause = 0.0
         self.requetes = []
         self.coupures = 0
@@ -58,7 +59,7 @@ class Reponse(BaseHTTPRequestHandler):
                 time.sleep(s.pause)
             if s.erreur_en_cours:
                 return self._ligne({"error": s.erreur_en_cours})
-            self._ligne({"message": {"content": ""}, "done": True})
+            self._ligne({"message": {"content": ""}, "done": True, "done_reason": s.fin})
         except OSError:
             s.coupures += 1
 
@@ -151,6 +152,11 @@ def test_raisonnement_en_anglais_refuse(client, serveur):
     assert recus == []
     serveur.reponse = ["## Réponse à votre question\n", "Votre vie sentimentale traverse une étape où la confiance se construit. " * 4]
     assert "".join(client.discuter("m", [], Annulation())) == "".join(serveur.reponse)
+
+
+def test_coupure_signalee(client, serveur):
+    serveur.fin = "length"
+    assert "longueur maximale" in "".join(client.discuter("m", [], Annulation()))
 
 
 def test_filtre_reflexion():

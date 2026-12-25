@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from ..coeur.regles import TITRES, sections_utiles, ton
 
+# Limite technique (en jetons, avec une marge pour les modèles bavards) et longueur demandée.
 LONGUEURS = {
-    "rapide": (450, "120 à 180 mots au total"),
-    "standard": (1300, "350 à 500 mots au total"),
-    "approfondie": (2400, "700 à 950 mots au total"),
-    "expert": (3600, "1000 à 1400 mots au total, avec le raisonnement symbolique"),
+    "rapide": (900, "120 à 180 mots au total"),
+    "standard": (2600, "350 à 500 mots au total"),
+    "approfondie": (3800, "700 à 950 mots au total"),
+    "expert": (5000, "1000 à 1400 mots au total, avec le raisonnement symbolique"),
 }
 
 SYSTEME = """Tu es l'interprète d'un oracle symbolique de 61 lames. Tu écris en français, avec élégance, chaleur et précision, en vouvoyant la personne.
@@ -76,7 +77,7 @@ def messages_interpretation(analyse: dict, niveau: str) -> list[dict]:
     plan = "\n".join(f"## {TITRES[s]}\n({aide[s]})" for s in sections)
     return [
         {"role": "system", "content": SYSTEME},
-        {"role": "user", "content": f"{faits(analyse, niveau)}\n\nRédige l'interprétation, {LONGUEURS[niveau][1]}. "
+        {"role": "user", "content": f"{faits(analyse, niveau)}\n\nRédige l'interprétation, {LONGUEURS[niveau][1]} : ne dépasse pas cette longueur. "
          f"Reprends exactement ces titres, dans cet ordre, sans recopier les consignes entre parenthèses :\n\n{plan}"},
     ]
 

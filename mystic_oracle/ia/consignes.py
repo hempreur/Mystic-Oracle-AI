@@ -116,7 +116,7 @@ def _rappel(analyse: dict, style: str) -> str:
         return consigne + " " if consigne else ""
     accord = {
         "feminin": "Accorde au féminin ce qui concerne la personne.", "masculin": "Accorde au masculin ce qui concerne la personne.",
-    }.get(p.get("accord", ""), "Emploie des tournures qui conviennent à une femme comme à un homme (« vous avez envie » plutôt que « vous êtes attiré »).")
+    }.get(p.get("accord", ""), "Le genre de la personne est inconnu : écris sans adjectif ni participe accordé pour « vous ».")
     couple = "" if p.get("situation") in ("couple", "marie") or analyse.get("partenaire") else "Ne suppose ni couple ni partenaire si la question n'en parle pas. "
     return f"Vouvoie la personne du début à la fin. {accord} {couple}{consigne} "
 

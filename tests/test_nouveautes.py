@@ -204,6 +204,30 @@ def test_interface_ne_propose_pas_de_mot_de_passe_ni_de_lecture_vocale():
     assert not re.search(r"mot de passe|lire à voix haute", qml, re.I)
 
 
+def test_taches_de_fond_sans_recepteur_cache():
+    """Aucun objet enfant ne doit être créé par les rappels : leur destruction plantait sous Windows."""
+    from PySide6.QtCore import QObject
+    from PySide6.QtGui import QGuiApplication
+    from PySide6.QtTest import QTest
+
+    from mystic_oracle.interface.outils_qt import Tache
+    app, parent, recus = QGuiApplication.instance() or QGuiApplication([]), QObject(), []
+
+    def echouer(_):
+        raise ValueError("raté")
+    taches = [Tache(parent, lambda dire: dire(1) or "fini", lambda v: recus.append(v), lambda v: recus.append(v)),
+              Tache(parent, echouer, echouee=lambda e: recus.append(str(e)))]
+    assert all(not t.children() for t in taches)
+    for t in taches:
+        t.lancer()
+    del taches, t
+    for _ in range(200):
+        QTest.qWait(10)
+        if len(recus) == 3 and not parent.children():
+            break
+    assert app and recus[0:1] and sorted(map(str, recus)) == ["1", "fini", "raté"] and not parent.children()
+
+
 def test_parcours_dans_les_ponts(maison, monkeypatch):
     """Fiche client, suite d'un tirage, tirage à deux, carte du jour et suppression, à travers les objets de l'interface."""
     from PySide6.QtGui import QGuiApplication

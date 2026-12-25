@@ -17,5 +17,6 @@ jobs:
         run: |
           if ("${{ matrix.code }}" -eq "nouveau") { copy outils_nouveau.py mystic_oracle\interface\outils_qt.py }
           $env:QT_FORCE_STDERR_LOGGING = "1"
-          foreach ($m in "qwait", "qwait_seul", "boucle", "direct") { 1..6 | % { python essai_tache.py $m *> s.txt; "essai $m $_ code $LASTEXITCODE $((Get-Content s.txt | Select-Object -First 7) -join ' | ')" } }
+          $cdb = "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\x64\cdb.exe"; "cdb $(Test-Path $cdb)"
+          1..14 | % { & $cdb -G -c "bu ucrtbase!abort; bu Qt6Core!QMessageLogger::fatal; g; .echo DEBUTPILE; kn 70; .echo FINPILE; q" python -m pytest -q -x -s --deselect tests/test_application.py::test_parcours_complet *> s.txt; $t = Get-Content s.txt; $i = ($t | Select-String "DEBUTPILE" | Select-Object -Last 1).LineNumber; "suite $_ passe $([bool]($t -match ' passed'))"; if (-not ($t -match ' passed')) { $t | Select-Object -Skip ([Math]::Max(0,$i-12)) -First 95; $n++; if ($n -ge 2) { break } } }
           exit 0

@@ -96,5 +96,5 @@ def recommander_modele(materiel: dict) -> str:
     if vram >= 7.5 and ram >= 12:
         return "qwen3:8b"
     if ram >= 8:
-        return "qwen3:4b"
+        return "qwen3:4b-instruct"
     return "qwen3:1.7b"

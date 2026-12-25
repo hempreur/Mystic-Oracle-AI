@@ -153,16 +153,20 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
     etapes["ia_annulation"] = c.etat == "repos" and time.monotonic() - debut < 1
     # Lecture complète, en mesurant la fluidité de l'interface
     debut = dernier = time.monotonic()
-    blocage = 0.0
+    blocages: list[float] = []
     c.interpreter()
     while c.etat != "repos" and time.monotonic() - debut < 900:
         app.qt.processEvents()
-        blocage, dernier = max(blocage, time.monotonic() - dernier), time.monotonic()
+        if time.monotonic() - dernier > 0.25:
+            blocages.append(round(time.monotonic() - dernier, 2))
+        dernier = time.monotonic()
         time.sleep(0.005)
-    rapport["ia"] = {"modele": modele, "duree_s": round(time.monotonic() - debut, 1), "blocage_max_s": round(blocage, 3),
+    blocage = max(blocages, default=0)
+    rapport["ia"] = {"modele": modele, "duree_s": round(time.monotonic() - debut, 1), "blocages_s": blocages,
                      "alertes": c.alertes, "cartes": [x["nom"] for x in c.tirage["cartes"]], "texte": c._texte}
     presentes = {x["numero"] for x in c.tirage["cartes"]}
     etapes["ia_lecture"] = "locale" in c.moteur and "règles" not in c.moteur and len(c._texte) > 400
+    etapes["ia_rubriques"] = c._texte.count("## ") >= 4 and "Synthèse" in c._texte
     etapes["ia_aucune_carte_inventee"] = not cartes_absentes(c._texte, d.jeu, presentes)
     etapes["ia_cite_les_cartes"] = sum(x["nom"].split(" ", 1)[-1] in c._texte for x in c.tirage["cartes"]) >= 2
     etapes["ia_interface_fluide"] = blocage < 1.0

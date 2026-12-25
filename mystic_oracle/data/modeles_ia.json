@@ -10,8 +10,8 @@
   "note": "Pour les ordinateurs modestes ; interprétations plus courtes et moins fines."
  },
  {
-  "nom": "qwen3:4b",
-  "titre": "Qwen 3 (4B)",
+  "nom": "qwen3:4b-instruct",
+  "titre": "Qwen 3 Instruct (4B)",
   "niveau": "Léger",
   "taille_go": 2.5,
   "ram_go": 8,

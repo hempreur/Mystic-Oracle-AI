@@ -15,6 +15,9 @@ import time
 from collections.abc import Iterator
 from pathlib import Path
 
+OBSERVATION = 160  # caractères retenus avant le premier affichage
+_ANGLAIS = frozenset("the to and of is this that user i let me need first they so should with for are it's want wants".split())
+_FRANCAIS = frozenset("le la les un une des de du et est vous votre vos dans que qui pour ce cette sur avec il elle".split())
 HOTES_LOCAUX = {"127.0.0.1", "localhost", "::1"}
 
 
@@ -149,18 +152,27 @@ class ClientOllama:
         corps = {"model": modele, "messages": messages, "stream": True, "think": False,
                  "options": options, "keep_alive": conserver}
         filtre = FiltreReflexion()
-        recu = False
+        debut, controle = "", False
         for element in self._flux("/api/chat", corps, annulation, 600):
             texte = filtre.ajouter((element.get("message") or {}).get("content", ""))
-            if texte:
-                recu = True
-                yield texte
+            if controle:
+                if texte:
+                    yield texte
+                continue
+            # Les premiers mots sont retenus le temps de vérifier que le modèle répond bien en français.
+            debut += texte
+            if len(debut) >= OBSERVATION:
+                controle = True
+                _verifier_langue(debut)
+                yield debut
         reste = filtre.terminer()
+        if not controle:
+            reste = debut + reste
+            if not reste.strip():
+                raise ErreurIA("Le modèle n'a renvoyé aucun texte.")
+            _verifier_langue(reste)
         if reste:
-            recu = True
             yield reste
-        if not recu:
-            raise ErreurIA("Le modèle n'a renvoyé aucun texte.")
 
     def telecharger(self, modele: str, annulation: Annulation) -> Iterator[dict]:
         if est_distant(modele):
@@ -205,6 +217,14 @@ class FiltreReflexion:
         reste = "" if self.dedans else self.tampon
         self.tampon = ""
         return reste
+
+
+def _verifier_langue(texte: str) -> None:
+    """Certains modèles « raisonnent » à voix haute, en anglais, même quand on leur demande de ne pas le faire."""
+    mots = re.findall(r"[a-zàâçéèêëîïôûùœ']+", texte.lower())
+    anglais, francais = (sum(m in liste for m in mots) for liste in (_ANGLAIS, _FRANCAIS))
+    if anglais >= 4 and anglais > francais:
+        raise ErreurIA("Ce modèle raisonne en anglais au lieu de rédiger la lecture. Choisissez-en un autre dans les paramètres.")
 
 
 def _expliquer(detail: str, statut: int) -> str:

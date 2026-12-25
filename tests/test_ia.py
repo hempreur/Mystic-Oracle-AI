@@ -37,7 +37,7 @@ class Reponse(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/version":
             return self._json(200, {"version": "0.13.1"})
-        self._json(200, {"models": [{"name": "qwen3:4b", "size": 2.5e9, "details": {"quantization_level": "Q4_K_M"}},
+        self._json(200, {"models": [{"name": "qwen3:4b-instruct", "size": 2.5e9, "details": {"quantization_level": "Q4_K_M"}},
                                     {"name": "gpt-oss:120b-cloud", "size": 0}]})
 
     def do_POST(self):
@@ -82,7 +82,7 @@ def client(serveur):
 
 def test_etat_et_modeles_locaux_seulement(client):
     assert client.version() == "0.13.1"
-    assert [m["nom"] for m in client.modeles()] == ["qwen3:4b"]
+    assert [m["nom"] for m in client.modeles()] == ["qwen3:4b-instruct"]
 
 
 def test_generation_et_options(client, serveur):
@@ -111,7 +111,7 @@ def test_ollama_absent():
 
 
 def test_annulation_immediate(client, serveur):
-    serveur.reponse, serveur.pause = ["mot "] * 500, 0.05
+    serveur.reponse, serveur.pause = ["mot " * 50] * 500, 0.05
     jeton, recus = Annulation(), []
     threading.Timer(0.3, jeton.annuler).start()
     debut = time.monotonic()
@@ -140,12 +140,25 @@ def test_rien_ne_sort_de_l_ordinateur(client, serveur):
     assert serveur.requetes == []
 
 
+def test_raisonnement_en_anglais_refuse(client, serveur):
+    """Comportement réellement observé avec qwen3:4b, malgré « think: false »."""
+    serveur.reponse = ["Okay, let me try to work through this step by step. ", "The user wants an interpretation in French for their ",
+                       "question. First, I need to make sure I understand all the elements here. ", "The method is chronological."]
+    recus = []
+    with pytest.raises(ErreurIA, match="anglais"):
+        for t in client.discuter("m", [], Annulation()):
+            recus.append(t)
+    assert recus == []
+    serveur.reponse = ["## Réponse à votre question\n", "Votre vie sentimentale traverse une étape où la confiance se construit. " * 4]
+    assert "".join(client.discuter("m", [], Annulation())) == "".join(serveur.reponse)
+
+
 def test_filtre_reflexion():
     f = FiltreReflexion()
     assert "".join(map(f.ajouter, ["a<th", "ink>secret</", "think>b", " < c"])) + f.terminer() == "ab < c"
 
 
-@pytest.mark.parametrize("ram,vram,modele", [(16, 8, "qwen3:8b"), (15.8, 7.8, "qwen3:8b"), (16, 0, "qwen3:4b"),
+@pytest.mark.parametrize("ram,vram,modele", [(16, 8, "qwen3:8b"), (15.8, 7.8, "qwen3:8b"), (16, 0, "qwen3:4b-instruct"),
                                             (32, 16, "qwen3:14b"), (6, 0, "qwen3:1.7b")])
 def test_modele_conseille(ram, vram, modele):
     assert materiel.recommander_modele({"ram_go": ram, "vram_go": vram}) == modele

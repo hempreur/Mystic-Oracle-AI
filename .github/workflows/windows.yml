@@ -7,6 +7,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -54,12 +58,8 @@ jobs:
       - name: Fenêtre translucide sur le bureau
         shell: pwsh
         run: |
-          $p = Start-Process $env:EXE -PassThru
-          Start-Sleep 14
-          if ($p.HasExited) { throw "L'application s'est fermée" }
-          python -c "from PIL import ImageGrab; ImageGrab.grab().save('controle/00-bureau.png')"
-          $p.CloseMainWindow() | Out-Null
-          if (-not $p.WaitForExit(10000)) { $p.Kill(); throw "L'application ne se ferme pas" }
+          python tests\controle_transparence.py $env:EXE controle
+          if ($LASTEXITCODE) { exit 1 }
           Get-Content "$env:LOCALAPPDATA\MysticOracleAI\journal-technique.log" -ErrorAction SilentlyContinue
       - name: Désinstallation
         shell: pwsh
@@ -85,7 +85,12 @@ jobs:
   ia-reelle:
     needs: construire
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        # Tous les modèles conseillés jusqu'à 8B ; le 14B dépasse la mémoire de ces machines.
+        modele: ["qwen3:1.7b", "qwen3:4b-instruct", "ministral-3:3b", "qwen3:8b", "ministral-3:8b", "llama3.1:8b"]
     steps:
       - uses: actions/download-artifact@v5
         with:
@@ -98,13 +103,13 @@ jobs:
           "$pwd\ollama" >> $env:GITHUB_PATH
           Start-Process ollama\ollama.exe serve -WindowStyle Hidden
           Start-Sleep 6
-          & ollama\ollama.exe pull qwen3:4b
+          & ollama\ollama.exe pull "${{ matrix.modele }}"
           if ($LASTEXITCODE) { exit 1 }
           Get-Process ollama* | Stop-Process -Force
       - name: Lecture générée par l'application installée
         shell: pwsh
         env:
-          MYSTIC_AUTOTEST_MODELE: qwen3:4b
+          MYSTIC_AUTOTEST_MODELE: ${{ matrix.modele }}
         run: |
           Start-Process (Get-ChildItem *-Installation.exe).FullName "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER" -Wait
           # Ollama est arrêté : l'application doit le démarrer elle-même.
@@ -115,7 +120,7 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: controle-ia
+          name: controle-ia-${{ strategy.job-index }}
           path: controle-ia
 
   publier:

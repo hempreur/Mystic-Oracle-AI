@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -166,17 +167,21 @@ def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
 
 def _services(rapport: dict, app, attendre) -> dict:
     """Instance unique, rappel de Windows et module audio."""
-    from .application import _appeler_instance
+    from .application import _instance_unique
     from .systeme import rappel
     etapes = {}
+    verrou = _instance_unique()  # comme au démarrage normal
     app.ecouter()
     app.fenetre.setProperty("pageActive", "accueil")
-    reponses = []
-    appel = threading.Thread(target=lambda: reponses.append(_appeler_instance("jour")), daemon=True)
-    appel.start()
-    etapes["second_lancement"] = attendre(lambda: app.fenetre.property("pageActive") == "jour", 8)
-    attendre(lambda: not appel.is_alive(), 8)
-    rapport["canal_local"] = {"ecoute": app.serveur.isListening(), "erreur": app.serveur.errorString(), "reponse": reponses}
+    lanceur = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, "-m", "mystic_oracle"]
+    second = subprocess.Popen([*lanceur, "--page", "jour"])
+    etapes["second_lancement"] = attendre(lambda: app.fenetre.property("pageActive") == "jour", 30)
+    attendre(lambda: second.poll() is not None, 10)
+    rapport["canal_local"] = {"verrou": verrou is not None, "ecoute": app.serveur.isListening(),
+                              "erreur": app.serveur.errorString(), "code": second.poll()}
+    if second.poll() is None:
+        second.kill()
+        etapes["second_lancement"] = False
     if rappel.disponible():
         nom = "Mystic Oracle AI - controle"
         rappel.activer("05:45", nom)

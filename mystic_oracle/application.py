@@ -67,6 +67,40 @@ class Ecran(QObject):
         return {"x": z.x(), "y": z.y(), "largeur": z.width(), "hauteur": z.height()}
 
 
+class Guichet(QObject):
+    """Reçoit les demandes des autres lancements par un canal local, réservé au compte de l'utilisateur."""
+
+    def __init__(self, montrer):
+        super().__init__()
+        self._montrer, self._prises = montrer, []
+        self.serveur = QLocalServer(self)
+        self.serveur.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
+        QLocalServer.removeServer(_canal())
+        self.serveur.newConnection.connect(self._accueillir)
+        if not self.serveur.listen(_canal()):
+            journal.warning("Canal local indisponible : %s", self.serveur.errorString())
+
+    @Slot()
+    def _accueillir(self) -> None:
+        while prise := self.serveur.nextPendingConnection():
+            self._prises.append(prise)
+            prise.readyRead.connect(self._lire)
+        self._lire()
+
+    @Slot()
+    def _lire(self) -> None:
+        """Sous Windows, le message arrive après la connexion : on l'attend sans bloquer l'interface."""
+        for prise in list(self._prises):
+            if demande := bytes(prise.readAll()).decode("utf-8", "ignore").strip():
+                self._prises.remove(prise)
+                self._montrer(demande)
+                prise.disconnectFromServer()
+                prise.deleteLater()
+            elif prise.state() == QLocalSocket.LocalSocketState.UnconnectedState:
+                self._prises.remove(prise)
+                prise.deleteLater()
+
+
 class Application:
     def __init__(self, arguments: list[str], dossier: Path | None = None):
         QQuickStyle.setStyle("Basic")
@@ -104,25 +138,7 @@ class Application:
 
     def ecouter(self) -> None:
         """Un second lancement, ou le rappel quotidien, ramène cette fenêtre au premier plan."""
-        self.serveur = QLocalServer()
-        self.serveur.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
-        QLocalServer.removeServer(_canal())
-        self.serveur.newConnection.connect(self._recevoir)
-        if not self.serveur.listen(_canal()):
-            journal.warning("Canal local indisponible : %s", self.serveur.errorString())
-
-    def _recevoir(self) -> None:
-        prise = self.serveur.nextPendingConnection()
-
-        def lire():
-            demande = bytes(prise.readAll()).decode("utf-8", "ignore").strip()
-            if demande:
-                self.montrer(demande)
-                prise.disconnectFromServer()
-        # Sous Windows, le message arrive après la connexion : on l'attend sans bloquer l'interface.
-        prise.readyRead.connect(lire)
-        prise.disconnected.connect(prise.deleteLater)
-        lire()
+        self.guichet = Guichet(self.montrer)
 
     def montrer(self, page: str) -> None:
         QMetaObject.invokeMethod(self.fenetre, "activer", Q_ARG("QVariant", page if page in PAGES else ""))

@@ -177,8 +177,8 @@ def _services(rapport: dict, app, attendre) -> dict:
     second = subprocess.Popen([*lanceur, "--page", "jour"])
     etapes["second_lancement"] = attendre(lambda: app.fenetre.property("pageActive") == "jour", 30)
     attendre(lambda: second.poll() is not None, 10)
-    rapport["canal_local"] = {"verrou": verrou is not None, "ecoute": app.serveur.isListening(),
-                              "erreur": app.serveur.errorString(), "code": second.poll()}
+    rapport["canal_local"] = {"verrou": verrou is not None, "ecoute": app.guichet.serveur.isListening(),
+                              "erreur": app.guichet.serveur.errorString(), "code": second.poll()}
     if second.poll() is None:
         second.kill()
         etapes["second_lancement"] = False

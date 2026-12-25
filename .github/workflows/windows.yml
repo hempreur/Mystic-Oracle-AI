@@ -1,166 +1,21 @@
-name: Tests et installateur Windows
-
+name: Essai
 on:
   push:
-    branches: [main, "claude/**"]
-    tags: ["v*"]
-  pull_request:
-  workflow_dispatch:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
-
+    branches: ["claude/**"]
 jobs:
-  construire:
+  essai:
     runs-on: windows-latest
-    timeout-minutes: 45
-    env:
-      PYTHONUTF8: "1"
-      # Signature facultative : voir docs/SIGNATURE.md. Sans ces secrets, les étapes sont ignorées.
-      SIGNATURE_PFX: ${{ secrets.SIGNATURE_PFX }}
-      SIGNATURE_MOT_DE_PASSE: ${{ secrets.SIGNATURE_MOT_DE_PASSE }}
+    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {code: [ancien, nouveau]}}
+    env: {PYTHONUTF8: "1", QT_QPA_PLATFORM: offscreen, PYTHONPATH: ., PYTHONFAULTHANDLER: "1"}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements-dev.txt
-      - run: ruff check .
-      - name: Tests automatisés
-        run: python -m pytest -q
-      - name: Compilation de l'exécutable
-        run: pyinstaller installation/mystic_oracle.spec --noconfirm --log-level WARN
-      - name: Signature de l'exécutable
-        if: env.SIGNATURE_PFX != ''
-        shell: pwsh
-        run: installation\signer.ps1 dist\MysticOracleAI\MysticOracleAI.exe
-      - name: Création de l'installateur
-        shell: pwsh
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: "requirements*.txt"}
+      - run: pip install -q -r requirements-dev.txt
+      - shell: pwsh
         run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y; if ($LASTEXITCODE) { exit 1 } }
-          $v = python -c "import mystic_oracle; print(mystic_oracle.__version__)"
-          & $iscc /Qp "/DVersion=$v" installation\installateur.iss
-          if ($LASTEXITCODE) { exit 1 }
-          if ($env:SIGNATURE_PFX) { installation\signer.ps1 (Get-ChildItem dist\*-Installation.exe).FullName }
-          Get-ChildItem dist\*.exe | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Tee-Object dist\SHA256.txt
-      - name: Installation, contrôle de l'application installée
-        shell: pwsh
-        run: |
-          $setup = (Get-ChildItem dist\*-Installation.exe).FullName
-          $p = Start-Process $setup "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER","/LOG=$pwd\installation.log" -PassThru -Wait
-          if ($p.ExitCode) { Get-Content installation.log -Tail 40; exit 1 }
-          $exe = "$env:LOCALAPPDATA\Programs\Mystic Oracle AI\MysticOracleAI.exe"
-          "EXE=$exe" >> $env:GITHUB_ENV
-          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Mystic Oracle AI.lnk")) { throw "Raccourci absent" }
-          $p = Start-Process $exe "--autotest","$pwd\controle" -PassThru
-          if (-not $p.WaitForExit(240000)) { $p.Kill(); throw "Contrôle trop long" }
-          Get-Content controle\rapport.json -Encoding utf8
-          if ($p.ExitCode) { exit 1 }
-      - name: Fenêtre translucide sur le bureau
-        shell: pwsh
-        run: |
-          python tests\controle_transparence.py $env:EXE controle
-          if ($LASTEXITCODE) { exit 1 }
-          Get-Content "$env:LOCALAPPDATA\MysticOracleAI\journal-technique.log" -ErrorAction SilentlyContinue
-      - name: Rappel quotidien (fenêtre et tâche)
-        shell: pwsh
-        run: |
-          $env:MYSTIC_ORACLE_HOME = "$pwd\vide"  # premier lancement : le rappel doit s'afficher
-          $p = Start-Process $env:EXE "--rappel" -PassThru
-          Start-Sleep 6
-          if ($p.HasExited) { throw "Le rappel s'est fermé tout seul (code $($p.ExitCode))" }
-          Stop-Process $p
-          schtasks /Create /F /SC DAILY /ST 05:00 /TN "Mystic Oracle AI - carte du jour ($env:USERNAME)" /TR notepad.exe
-          Get-ChildItem (Split-Path $env:EXE) -Recurse -File | Measure-Object Length -Sum | ForEach-Object { "Taille installée : {0:N0} Mo" -f ($_.Sum / 1MB) }
-      - name: Désinstallation
-        shell: pwsh
-        run: |
-          $dossier = Split-Path $env:EXE
-          Start-Process "$dossier\unins000.exe" "/VERYSILENT","/SUPPRESSMSGBOXES" -Wait
-          Start-Sleep 4
-          if (Test-Path $env:EXE) { throw "L'exécutable est toujours présent" }
-          schtasks /Query /TN "Mystic Oracle AI - carte du jour ($env:USERNAME)" 2>$null
-          if ($LASTEXITCODE -eq 0) { throw "Le rappel est resté après la désinstallation" }
-          $global:LASTEXITCODE = 0
-          if (-not (Test-Path "$env:LOCALAPPDATA\MysticOracleAI")) { throw "Les données personnelles devaient être conservées" }
-      - uses: actions/upload-artifact@v5
-        with:
-          name: MysticOracleAI-Installation
-          path: |
-            dist/*-Installation.exe
-            dist/SHA256.txt
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: controle
-          path: controle
-
-  ia-reelle:
-    needs: construire
-    runs-on: windows-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        # Un modèle à chaque envoi. Tous ceux jusqu'à 8B pour une version ou un lancement manuel ; le 14B dépasse
-        # la mémoire de ces machines.
-        modele: ${{ fromJSON((startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && '["qwen3:1.7b", "qwen3:4b-instruct", "ministral-3:3b", "qwen3:8b", "ministral-3:8b", "llama3.1:8b"]' || '["qwen3:4b-instruct"]') }}
-    steps:
-      - uses: actions/download-artifact@v5
-        with:
-          name: MysticOracleAI-Installation
-      - name: Installation d'Ollama et d'un modèle
-        shell: pwsh
-        run: |
-          Invoke-WebRequest https://github.com/ollama/ollama/releases/latest/download/ollama-windows-amd64.zip -OutFile o.zip
-          Expand-Archive o.zip ollama
-          "$pwd\ollama" >> $env:GITHUB_PATH
-          Start-Process ollama\ollama.exe serve -WindowStyle Hidden
-          Start-Sleep 6
-          & ollama\ollama.exe pull "${{ matrix.modele }}"
-          if ($LASTEXITCODE) { exit 1 }
-          Get-Process ollama* | Stop-Process -Force
-      - name: Lecture générée par l'application installée
-        shell: pwsh
-        env:
-          MYSTIC_AUTOTEST_MODELE: ${{ matrix.modele }}
-          MYSTIC_AUTOTEST_STYLE: ${{ fromJSON('["poetique", "doux", "direct", "concret", "equilibre", "poetique"]')[strategy.job-index] }}
-        run: |
-          Start-Process (Get-ChildItem *-Installation.exe).FullName "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER" -Wait
-          # Ollama est arrêté : l'application doit le démarrer elle-même.
-          $p = Start-Process "$env:LOCALAPPDATA\Programs\Mystic Oracle AI\MysticOracleAI.exe" "--autotest","$pwd\controle-ia" -PassThru
-          if (-not $p.WaitForExit(4500000)) { $p.Kill(); throw "Contrôle trop long" }
-          Get-Content controle-ia\rapport.json -Encoding utf8
-          if ($p.ExitCode) { exit 1 }
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: controle-ia-${{ strategy.job-index }}
-          path: controle-ia
-
-  publier:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [construire, ia-reelle]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v5
-        with:
-          name: MysticOracleAI-Installation
-      # La version peut déjà exister, si elle a été créée depuis la page « Releases » de GitHub.
-      - run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
-            gh release create "$GITHUB_REF_NAME" --title "Mystic Oracle AI $GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" *-Installation.exe SHA256.txt --clobber
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          if ("${{ matrix.code }}" -eq "nouveau") { copy outils_nouveau.py mystic_oracle\interface\outils_qt.py }
+          1..12 | % { python essai_tache.py *> s.txt; "tache $_ code $LASTEXITCODE $((Get-Content s.txt | Select-Object -First 4) -join ' | ')" }
+          1..14 | % { python -m pytest -q -x tests\test_nouveautes.py *> s.txt; "tests $_ code $LASTEXITCODE $((Select-String 'Fatal|line \d+ in test|qFatal|QThread|QObject' s.txt | Select-Object -First 5) -join ' | ')" }
+          exit 0

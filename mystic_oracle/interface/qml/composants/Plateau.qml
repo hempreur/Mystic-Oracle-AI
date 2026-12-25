@@ -93,8 +93,9 @@ Item {
                 visible: p.etiquette > 0
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: p.hauteurCarte + 3
-                width: p.deuxLignes ? Math.max(p.largeurCarte * 1.18, p.positions.length > 10 ? 92 : 0) : Math.min(legende.implicitWidth + 16, p.largeurCarte * 1.19); height: p.etiquette - 5; radius: 7
+                width: p.deuxLignes ? Math.max(p.largeurCarte * 1.18, p.positions.length > 10 ? 92 : 0) : Math.min(mesure.advanceWidth + 18, p.largeurCarte * 1.19); height: p.etiquette - 5; radius: 7
                 color: Theme.verreFonce; border.color: p.selection === modelData.n ? Theme.champagne : Theme.bord
+                TextMetrics { id: mesure; font: legende.font; text: legende.text }
                 Text {
                     id: legende
                     anchors { fill: parent; leftMargin: 3; rightMargin: 3 }

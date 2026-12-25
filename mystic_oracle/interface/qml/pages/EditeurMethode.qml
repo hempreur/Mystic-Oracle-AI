@@ -9,7 +9,7 @@ Popup {
     property string identifiant: ""
     property int actif: 0
     parent: Overlay.overlay; anchors.centerIn: parent
-    modal: true; padding: 22; closePolicy: Popup.CloseOnEscape
+    modal: true; focus: true; padding: 22; closePolicy: Popup.CloseOnEscape
     width: Math.min(1080, parent ? parent.width - 60 : 1080); height: Math.min(720, parent ? parent.height - 60 : 720)
     background: Rectangle { radius: 18; color: "#FA130A38"; border.color: Theme.bordOr }
     Overlay.modal: Rectangle { color: "#99060318" }

@@ -21,6 +21,7 @@ Rectangle {
                 readonly property bool actif: r.valeur === modelData.id
                 width: (r.width - 4) / r.model.length; height: parent.height
                 hoverEnabled: true
+                text: modelData.nom
                 onClicked: r.choisi(modelData.id)
                 contentItem: Text {
                     text: o.modelData.nom; color: Theme.texte; elide: Text.ElideRight

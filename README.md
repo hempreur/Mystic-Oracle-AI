@@ -50,4 +50,5 @@ powershell -ExecutionPolicy Bypass -File installation\compiler.ps1   # exécutab
 La création de l'installateur demande [Inno Setup 6](https://jrsoftware.org/isdl.php).
 
 À chaque envoi sur `main`, GitHub Actions compile l'installateur sur une machine Windows, l'installe, pilote l'application
-installée, la désinstalle, puis vérifie une lecture produite par une vraie IA locale. Un tag `v1.0.0` publie une version.
+installée, mesure la transparence de la fenêtre, la désinstalle, puis vérifie une lecture produite par une vraie IA locale
+(tous les modèles proposés jusqu'à 8B lors d'un lancement manuel). Un tag `v1.0.0` publie une version.

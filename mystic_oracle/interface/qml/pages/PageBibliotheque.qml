@@ -176,7 +176,7 @@ Item {
     }
     Popup {
         id: loupe
-        parent: Overlay.overlay; anchors.centerIn: parent; modal: true; padding: 0; background: null
+        parent: Overlay.overlay; anchors.centerIn: parent; modal: true; focus: true; padding: 0; background: null
         Overlay.modal: Rectangle { color: "#CC060318" }
         contentItem: Image {
             source: page.fiche.image ?? ""; mipmap: true; fillMode: Image.PreserveAspectFit

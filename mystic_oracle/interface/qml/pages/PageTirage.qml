@@ -182,7 +182,7 @@ Item {
                         id: bm
                         width: parent.width; height: 32
                         hoverEnabled: true
-                        onClicked: consultation.choisirMethode(dm.modelData.id)
+                        onClicked: { consultation.choisirMethode(dm.modelData.id); if (centre.width < 620) page.listeOuverte = false }
                         ToolTip.visible: hovered; ToolTip.delay: 500; ToolTip.text: dm.modelData.statut + "\n" + dm.modelData.description
                         contentItem: RowLayout {
                             spacing: 8
@@ -256,19 +256,21 @@ Item {
         id: barre
         anchors { left: parent.left; right: centre.right; bottom: parent.bottom }
         height: 48; spacing: 9
+        readonly property bool serree: width < 680  // petites fenêtres : pictogrammes seuls, avec infobulle
         Onglets {
-            Layout.preferredWidth: 214; hauteur: 40
+            Layout.preferredWidth: barre.serree ? 160 : 214; hauteur: 40
             valeur: consultation.mode
             model: [{ id: "main", nom: "À l'écran" }, { id: "physique", nom: "Jeu réel" }]
             onChoisi: (m) => consultation.definirMode(m)
         }
         Item { Layout.fillWidth: true }
         Bouton {
-            icone: "shuffle"; text: page.tirage.choisies ? "Nouveau tirage" : "Mélanger"
+            readonly property string nom: page.tirage.choisies ? "Nouveau tirage" : "Mélanger"
+            icone: "shuffle"; text: barre.serree ? "" : nom; aide: barre.serree ? nom : ""
             enabled: page.tirage.choisies > 0 || page.tirage.pret && !page.physique
             onClicked: { consultation.melanger(); if (!page.physique) paquet.melanger() }
         }
-        Bouton { icone: "scissors"; text: "Couper"; visible: !page.physique && !page.tirage.choisies; enabled: page.tirage.pret; onClicked: if (consultation.couper()) paquet.couper() }
+        Bouton { icone: "scissors"; text: barre.serree ? "" : "Couper"; aide: barre.serree ? "Couper" : ""; visible: !page.physique && !page.tirage.choisies; enabled: page.tirage.pret; onClicked: if (consultation.couper()) paquet.couper() }
         Bouton { icone: "zap"; text: "Automatique"; aide: "Tirer au hasard les cartes manquantes"; visible: !page.physique && !page.tirage.complet; enabled: page.tirage.pret && !page.auto; onClicked: page.auto = true }
         Bouton { icone: "eye"; text: "Retourner"; principal: true; visible: page.tirage.complet && !plateau.toutesVisibles; onClicked: plateau.retourner() }
         Bouton {
@@ -479,7 +481,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 8
                 Bouton {
-                    Layout.fillWidth: true; icone: "plus"; text: "Carte complémentaire"
+                    Layout.fillWidth: true; icone: "plus"; text: droite.width < 420 ? "Complément" : "Carte complémentaire"
                     enabled: page.pretALire && !page.occupe
                     aide: "Tire une carte au hasard et la rattache à la carte sélectionnée"
                     onClicked: page.physique ? ajout.ouvrir("complementaire") : page.ajouter("complementaire", 0, false)
@@ -513,7 +515,7 @@ Item {
         property var carte: ({})
         function ouvrir(n) { carte = page.tirage.cartes.find(c => c.numero === n) ?? {}; open() }
         parent: Overlay.overlay; anchors.centerIn: parent
-        modal: true; padding: 26
+        modal: true; focus: true; padding: 26
         width: Math.min(860, parent ? parent.width - 80 : 860); height: Math.min(600, parent ? parent.height - 80 : 600)
         background: Rectangle { radius: 18; color: "#F2140B3A"; border.color: Theme.bordOr }
         Overlay.modal: Rectangle { color: "#99060318" }

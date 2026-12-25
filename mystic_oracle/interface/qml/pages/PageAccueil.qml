@@ -48,7 +48,7 @@ Item {
                             Layout.fillWidth: true; Layout.preferredWidth: 10; implicitHeight: 84
                             hoverEnabled: true
                             Accessible.name: modelData[1]
-                            onClicked: racine.nouveauTirage(q.text, modelData[0])
+                            onClicked: if (modelData[0] === "carte_du_jour") racine.pageActive = "jour"; else racine.nouveauTirage(q.text, modelData[0])
                             contentItem: RowLayout {
                                 spacing: 14
                                 Icone { nom: tuile.modelData[3]; taille: 28; Layout.leftMargin: 10; Layout.preferredWidth: 28; Layout.preferredHeight: 28 }

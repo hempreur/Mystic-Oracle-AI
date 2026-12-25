@@ -131,9 +131,35 @@ Item {
                     }
                 }
             }
+            // Seconde personne d'un tirage à deux
+            RowLayout {
+                visible: page.methode.deux !== ""
+                spacing: 10
+                Icone { nom: "users"; taille: 20; Layout.preferredWidth: 20; Layout.preferredHeight: 20 }
+                Selecteur {
+                    id: duo
+                    Layout.fillWidth: true; Layout.maximumWidth: 270; Layout.preferredWidth: 270; Layout.minimumWidth: 120
+                    enabled: !page.occupe
+                    model: [{ id: 0, nom: page.methode.deux === "requis" ? "Choisir la seconde personne" : "Sans seconde personne" }].concat(donnees.personnes.filter(p => p.id !== consultation.personne.id).map(p => ({ id: p.id, nom: p.nom + ", " + p.age_texte })))
+                    function caler() { choisir(consultation.partenaire.id ?? 0) }
+                    Component.onCompleted: caler()
+                    onModelChanged: Qt.callLater(caler)
+                    onActivated: consultation.choisirPartenaire(currentValue)
+                    Connections { target: consultation; function onContexteChange() { duo.caler() } }
+                }
+                Bouton { compact: true; icone: "plus"; text: centre.width < 620 ? "" : "Nouvelle fiche"; aide: centre.width < 620 ? "Nouvelle fiche" : ""; enabled: !page.occupe; onClicked: formulaire.creer("proche", (id) => consultation.choisirPartenaire(id)) }
+                Texte { visible: centre.width >= 620; Layout.fillWidth: true; font.pixelSize: Theme.petit; color: page.methode.erreur ? Theme.difficile : Theme.champagne; text: page.methode.erreur || (consultation.partenaire.nom ? "Assurez-vous d'avoir son accord pour utiliser ses informations." : "") }
+            }
+            // Suite d'une consultation précédente
+            RowLayout {
+                visible: !!consultation.suite.id
+                spacing: 8
+                Icone { nom: "history"; taille: 17; Layout.preferredWidth: 17; Layout.preferredHeight: 17 }
+                Texte { Layout.fillWidth: true; font.pixelSize: Theme.petit; color: Theme.champagne; maximumLineCount: 2; elide: Text.ElideRight; text: consultation.suite.id ? "Suite du tirage du " + consultation.suite.date + " : " + consultation.suite.cartes : "" }
+            }
             // Paramètre des méthodes à nombre variable
             RowLayout {
-                visible: page.methode.variable !== ""
+                visible: page.methode.variable !== "" && page.methode.deux === ""
                 spacing: 10
                 Champ {
                     id: parametre
@@ -151,6 +177,7 @@ Item {
             anchors { left: liste.visible ? liste.right : parent.left; right: parent.right; top: entete.bottom; bottom: bas.top; margins: 12; bottomMargin: 6 }
             positions: page.methode.positions
             visible: !paquet.enCours
+            opacity: page.tirage.pret ? 1 : 0.18
             onAgrandir: (n) => zoom.ouvrir(n)
         }
         Texte {
@@ -319,6 +346,11 @@ Item {
                     Texte { text: "Niveau"; color: Theme.texteDoux; font.pixelSize: Theme.petit }
                     Onglets { Layout.fillWidth: true; hauteur: 30; valeur: donnees.reglages.niveau; model: donnees.niveaux; onChoisi: (n) => donnees.regler("niveau", n) }
                 }
+                RowLayout {
+                    visible: ia.estPrete; Layout.fillWidth: true
+                    Texte { text: "Style"; color: Theme.texteDoux; font.pixelSize: Theme.petit }
+                    Onglets { Layout.fillWidth: true; hauteur: 30; valeur: donnees.reglages.style; model: donnees.styles; onChoisi: (n) => donnees.regler("style", n) }
+                }
                 Texte { visible: consultation.perimee; Layout.fillWidth: true; color: Theme.champagne; font.pixelSize: Theme.petit; text: "Le tirage ou le profil a changé depuis cette lecture. Actualisez-la pour en tenir compte." }
                 Repeater { model: consultation.alertes; Texte { required property string modelData; Layout.fillWidth: true; text: modelData; color: Theme.difficile; font.pixelSize: Theme.petit } }
                 Item {
@@ -385,6 +417,9 @@ Item {
                         Texte { visible: !!(det.d.oui_non && det.d.oui_non.reponse); width: parent.width; font.weight: Font.Bold; color: Theme.champagne; text: visible ? det.d.oui_non.reponse + " : " + det.d.oui_non.detail + "." : "" }
                         Texte { visible: !!(det.d.dominants && det.d.dominants.length); width: parent.width; text: visible ? "Thèmes récurrents : " + det.d.dominants.join(", ") : "" }
                         Repeater { model: det.d.temporalite ?? []; Texte { required property string modelData; width: det.width; text: modelData; color: Theme.champagne } }
+                        Titre { visible: !!(det.d.suivi && det.d.suivi.phrase); text: "Depuis votre dernier tirage"; topPadding: 6 }
+                        Texte { visible: !!(det.d.suivi && det.d.suivi.phrase); width: parent.width; text: visible ? det.d.suivi.phrase + " " + (det.d.suivi.communes.length ? "Reviennent : " + det.d.suivi.communes.map(c => c.nom).join(", ") + "." : "Aucune carte ne revient.") : "" }
+                        Repeater { model: det.d.retours ?? []; Texte { required property var modelData; width: det.width; text: "• " + modelData.nom + " : sortie " + modelData.fois + " fois en " + modelData.tirages + " tirages (hasard : environ " + String(modelData.hasard).replace(".", ",") + ")." } }
                         Titre { visible: !!consultation.personne.nom; text: "Votre profil"; topPadding: 6 }
                         Texte { visible: !!consultation.personne.nom; width: parent.width; text: visible ? consultation.personne.age_texte + ", " + consultation.personne.etape_nom + ". Signe " + consultation.personne.signe + ", chemin de vie " + consultation.personne.chemin_de_vie + ", année personnelle " + consultation.personne.annee + "." : "" }
                         Repeater { model: det.d.resonances ?? []; Texte { required property var modelData; width: det.width; text: "• " + modelData.nom + " " + modelData.texte + "." } }
@@ -497,7 +532,13 @@ Item {
                     onClicked: page.physique ? ajout.ouvrir("complementaire") : page.ajouter("complementaire", 0, false)
                 }
                 Bouton {
-                    icone: "layers"; text: "Recouvrir"; visible: page.methode.recouvrement
+                    icone: "layers"; text: page.tirage.couches ? "Recouvrir encore" : "Tout recouvrir"; visible: page.methode.couches > 0 && !page.physique
+                    enabled: page.pretALire && !page.occupe && page.tirage.couches < page.methode.couches
+                    aide: "Pose une carte sur chaque lettre, comme le demande la méthode"
+                    onClicked: { plateau.prochainDepart = Qt.point(plateau.width / 2, plateau.height + 40); consultation.recouvrirTout() }
+                }
+                Bouton {
+                    icone: "layers"; text: "Recouvrir"; visible: page.methode.recouvrement && (page.methode.couches === 0 || page.physique)
                     enabled: page.pretALire && !page.occupe
                     aide: "Pose une nouvelle carte sur la carte sélectionnée"
                     onClicked: page.physique ? ajout.ouvrir("recouvrement") : page.ajouter("recouvrement", 0, false)

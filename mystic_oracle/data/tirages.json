@@ -319,7 +319,8 @@
    "statut": "documentee",
    "sources": [
     "S5",
-    "S7"
+    "S7",
+    "S14"
    ],
    "description": "Une croix qui dresse un état des lieux de la personne plutôt qu'une aide à la décision.",
    "regle": "Centre : le consultant. Haut : objectifs. Gauche : vie affective et familiale. Droite : vie professionnelle. Bas : conclusion.",
@@ -383,7 +384,8 @@
    "sources": [
     "S7",
     "S8",
-    "S9"
+    "S12",
+    "S14"
    ],
    "description": "Une carte thème au centre, puis six lames pour une question précise.",
    "regle": "La carte thème est choisie selon le domaine et retirée du jeu. 1 : situation présente. 2 : situation future. 3 : ce qui est favorable ou non. 4, 5 et 6 : le résultat, lu comme un ensemble.",
@@ -965,15 +967,91 @@
    ]
   },
   {
+   "id": "personnalite_7",
+   "nom": "Tirage de personnalité (7 cartes)",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S14"
+   ],
+   "description": "Sept lames alignées, pour un portrait plus fouillé.",
+   "regle": "Lecture de gauche à droite, tournée vers l'introspection. La source ne donne pas de rôle aux emplacements. Il s'agit d'un portrait symbolique, pas d'une évaluation psychologique.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Trait 1",
+     "role": "trait",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Trait 2",
+     "role": "trait",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Trait 3",
+     "role": "trait",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Trait 4",
+     "role": "trait",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Trait 5",
+     "role": "trait",
+     "x": 4,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Trait 6",
+     "role": "trait",
+     "x": 5,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Trait 7",
+     "role": "trait",
+     "x": 6,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
    "id": "prenom",
    "nom": "Tirage du prénom",
    "categorie": "traditionnel",
    "statut": "documentee",
    "sources": [
-    "S8"
+    "S8",
+    "S13",
+    "S15"
    ],
    "description": "Autant de lames que de lettres dans le prénom.",
-   "regle": "Chaque carte correspond à une lettre. Ce tirage décrit symboliquement une personnalité et n'annonce pas d'événement.",
+   "regle": "Chaque carte correspond à une lettre ; un prénom composé compte ses deux prénoms. Les cartes se recouvrent deux fois si le prénom a moins de sept lettres, une fois sinon (S13). Lecture de gauche à droite, puis de haut en bas. Ce tirage décrit symboliquement une personnalité et n'annonce pas d'événement.",
    "domaine": null,
    "carte_theme": false,
    "variable": "prenom",
@@ -1610,7 +1688,81 @@
      "y": 1.75,
      "description": ""
     }
-   ]
+   ],
+   "deux": "facultatif"
+  },
+  {
+   "id": "lien",
+   "nom": "Lien entre deux personnes",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Pour deux amis, un parent et son enfant, deux collègues ou un couple.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "relations",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "{A}",
+     "role": "soi",
+     "x": -1.6,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "{B}, dans ce lien",
+     "role": "autre",
+     "x": 1.6,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ce qui vous relie",
+     "role": "favorable",
+     "x": 0,
+     "y": -0.55,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Ce qui vous distingue",
+     "role": "obstacle",
+     "x": 0,
+     "y": 0.6,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Ce que {A} peut offrir",
+     "role": "conseil",
+     "x": -1.6,
+     "y": 1.15,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Ce que {B} peut offrir",
+     "role": "conseil",
+     "x": 1.6,
+     "y": 1.15,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Vers un meilleur équilibre",
+     "role": "synthese",
+     "x": 0,
+     "y": 1.75,
+     "description": ""
+    }
+   ],
+   "deux": "requis"
   },
   {
    "id": "rencontre",

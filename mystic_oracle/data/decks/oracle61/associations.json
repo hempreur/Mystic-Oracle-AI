@@ -494,6 +494,78 @@
   },
   {
    "cartes": [
+    8,
+    32
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une situation qui enferme : la prudence s'impose face à une influence malsaine.",
+   "statut": "documentee",
+   "sources": [
+    "S16"
+   ]
+  },
+  {
+   "cartes": [
+    7,
+    6
+   ],
+   "tonalite": "favorable",
+   "texte": "Un attachement né d'un heureux hasard.",
+   "statut": "documentee",
+   "sources": [
+    "S17"
+   ]
+  },
+  {
+   "cartes": [
+    7,
+    2
+   ],
+   "tonalite": "favorable",
+   "texte": "Un élan du cœur que personne n'avait prévu.",
+   "statut": "documentee",
+   "sources": [
+    "S17"
+   ]
+  },
+  {
+   "cartes": [
+    7,
+    34
+   ],
+   "tonalite": "favorable",
+   "texte": "De petites sommes qui finissent par compter.",
+   "statut": "documentee",
+   "sources": [
+    "S17"
+   ]
+  },
+  {
+   "cartes": [
+    7,
+    40
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un détail chiffré ou une référence à vérifier dans un dossier.",
+   "statut": "documentee",
+   "sources": [
+    "S17"
+   ]
+  },
+  {
+   "cartes": [
+    32,
+    40
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un document à relire avec attention avant de s'engager.",
+   "statut": "documentee",
+   "sources": [
+    "S18"
+   ]
+  },
+  {
+   "cartes": [
     1,
     56
    ],
@@ -939,6 +1011,7 @@
    55,
    41
   ],
+  "entre": "Selon S1, des cartes placées entre deux saisons se situent entre ces deux périodes.",
   "regle": "Selon S1, des saisons qui se suivent cumulent leur durée : une saison vaut environ trois mois, deux saisons six mois, trois saisons neuf mois, quatre un an au moins.",
   "sources": [
    "S1"
@@ -951,10 +1024,12 @@
   "finances": 19,
   "examens": 40,
   "justice": 44,
-  "sante": 33,
+  "sante": 39,
   "sources": [
    "S8",
-   "S9"
-  ]
+   "S12",
+   "S14"
+  ],
+  "note": "S9 associe la santé au Stéthoscope (33) ; S12, qui cite le livre, et S14 retiennent Le Rat (39)."
  }
 }

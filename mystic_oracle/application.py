@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import sys
@@ -9,8 +10,10 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 from PySide6.QtCore import (
+    Q_ARG,
     QLibraryInfo,
     QLocale,
+    QMetaObject,
     QObject,
     QPoint,
     QtMsgType,
@@ -20,16 +23,19 @@ from PySide6.QtCore import (
     qInstallMessageHandler,
 )
 from PySide6.QtGui import QFont, QFontDatabase, QGuiApplication, QIcon
+from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow
 from PySide6.QtQuickControls2 import QQuickStyle
 
 from . import NOM_APPLICATION, __version__
 from .chemins import RESSOURCES, dossier_utilisateur
+from .interface.ambiance import Ambiance
 from .interface.consultation_qt import Consultation
 from .interface.donnees_qt import Donnees
 from .interface.ia_qt import GestionIA
 
+PAGES = ("accueil", "tirage", "jour", "clients", "bibliotheque", "historique", "journal", "statistiques", "parametres")
 QML = Path(__file__).parent / "interface" / "qml"
 journal = logging.getLogger("mystic_oracle")
 
@@ -82,10 +88,11 @@ class Application:
         self.ia = GestionIA(self.donnees)
         self.consultation = Consultation(self.donnees, self.ia)
         self.ecran = Ecran()
+        self.ambiance = Ambiance(self.donnees)
         self.moteur = QQmlApplicationEngine()
         racine = self.moteur.rootContext()
         for nom, objet in (("donnees", self.donnees), ("ia", self.ia), ("consultation", self.consultation),
-                           ("ecran", self.ecran)):
+                           ("ecran", self.ecran), ("ambiance", self.ambiance)):
             racine.setContextProperty(nom, objet)
         racine.setContextProperty("ressources", QUrl.fromLocalFile(str(RESSOURCES)).toString())
         self.moteur.load(QUrl.fromLocalFile(str(QML / "Main.qml")))
@@ -94,6 +101,25 @@ class Application:
         self.fenetre = self.moteur.rootObjects()[0]
         self.qt.aboutToQuit.connect(self.fermer)
         self.ia.actualiser()
+
+    def ecouter(self) -> None:
+        """Un second lancement, ou le rappel quotidien, ramène cette fenêtre au premier plan."""
+        self.serveur = QLocalServer()
+        self.serveur.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
+        QLocalServer.removeServer(_canal())
+        self.serveur.newConnection.connect(self._recevoir)
+        if not self.serveur.listen(_canal()):
+            journal.warning("Canal local indisponible : %s", self.serveur.errorString())
+
+    def _recevoir(self) -> None:
+        prise = self.serveur.nextPendingConnection()
+        if prise.bytesAvailable() or prise.waitForReadyRead(500):
+            self.montrer(bytes(prise.readAll()).decode("utf-8", "ignore"))
+        prise.disconnected.connect(prise.deleteLater)
+        prise.disconnectFromServer()
+
+    def montrer(self, page: str) -> None:
+        QMetaObject.invokeMethod(self.fenetre, "activer", Q_ARG("QVariant", page if page in PAGES else ""))
 
     def fermer(self) -> None:
         self.consultation.arreter()
@@ -112,6 +138,27 @@ def _instance_unique():
     verrou = QLockFile(str(dossier_utilisateur() / "application.verrou"))
     verrou.setStaleLockTime(0)
     return verrou if verrou.tryLock(200) else None
+
+
+def _canal() -> str:
+    empreinte = hashlib.sha256(str(dossier_utilisateur()).encode()).hexdigest()[:16]
+    return f"mystic-oracle-ai-{empreinte}"
+
+
+def _appeler_instance(page: str) -> bool:
+    """Transmet la demande à la fenêtre déjà ouverte."""
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.user32.AllowSetForegroundWindow(-1)  # sans quoi Windows ferait seulement clignoter la barre des tâches
+    prise = QLocalSocket()
+    prise.connectToServer(_canal())
+    if not prise.waitForConnected(1500):
+        return False
+    prise.write((page or "-").encode())
+    envoye = prise.waitForBytesWritten(1500)
+    if prise.state() == QLocalSocket.LocalSocketState.ConnectedState:
+        prise.waitForDisconnected(1500)
+    return envoye
 
 
 def prioriser_interface() -> None:
@@ -136,9 +183,14 @@ def lancer(arguments: list[str]) -> int:
         from .autotest import executer
         i = arguments.index("--autotest")
         return executer(Path(arguments[i + 1]) if len(arguments) > i + 1 else None)
+    if "--rappel" in arguments:
+        from .rappel_quotidien import executer as rappeler
+        return rappeler(arguments)
+    page = arguments[arguments.index("--page") + 1] if "--page" in arguments[:-1] else ""
     verrou = _instance_unique()
     if verrou is None:
-        _alerter("Mystic Oracle AI est déjà ouvert.")
+        if not _appeler_instance(page):
+            _alerter("Mystic Oracle AI est déjà ouvert.")
         return 0
     if sys.platform == "win32":
         import ctypes
@@ -151,4 +203,7 @@ def lancer(arguments: list[str]) -> int:
         journal.exception("Démarrage impossible")
         _alerter(f"Mystic Oracle AI n'a pas pu démarrer.\n\n{err}\n\nDétails : {dossier_utilisateur() / 'journal-technique.log'}")
         return 1
+    application.ecouter()
+    if page:
+        application.montrer(page)
     return application.executer()

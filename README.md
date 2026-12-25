@@ -11,7 +11,7 @@ Sans abonnement, sans compte et sans envoi de données.
 
 ## Installer
 
-1. Téléchargez `MysticOracleAI-1.1.0-Installation.exe` (page *Releases*, ou onglet *Actions*, dernière exécution réussie,
+1. Téléchargez `MysticOracleAI-1.2.0-Installation.exe` (page *Releases*, ou onglet *Actions*, dernière exécution réussie,
    fichier `MysticOracleAI-Installation`).
 2. Lancez-le. Aucun droit d'administrateur n'est nécessaire. Le fichier n'est pas signé : Windows peut afficher
    « Windows a protégé votre ordinateur ». Choisissez alors *Informations complémentaires*, puis *Exécuter quand même*.
@@ -24,8 +24,14 @@ Configuration : Windows 10 (1809 ou plus récent) ou Windows 11, 64 bits. Consei
 
 ## Fonctions
 
-- 61 lames illustrées, 32 méthodes de tirage, et un éditeur pour créer les vôtres.
+- 61 lames illustrées, 34 méthodes de tirage, et un éditeur pour créer les vôtres.
 - Lecture personnalisée selon le nom, l'âge (calculé automatiquement) et le pays de naissance de la personne.
+- Fiches « client » et « proche », avec coordonnées et notes privées jamais transmises à l'IA.
+- Suivi dans le temps : reprendre une question, comparer deux tirages, repérer les cartes qui reviennent.
+- Tirage à deux : couple, amis, parent et enfant.
+- Cinq styles de lecture, ambiances sonores, décors de saison.
+- Carte du jour avec calendrier et rappel quotidien facultatif.
+- Recherche de mise à jour uniquement quand vous la demandez.
 - Tirage dans un éventail face cachée, tirage automatique, ou saisie des cartes d'un jeu réel.
 - Lecture en quatre niveaux, discussion sur le tirage, cartes complémentaires et recouvrement.
 - Bibliothèque modifiable, import et export de jeux, historique, favoris, journal, statistiques, export PDF et texte.
@@ -36,6 +42,7 @@ Configuration : Windows 10 (1809 ou plus récent) ou Windows 11, 64 bits. Consei
 - [Guide utilisateur](docs/GUIDE-UTILISATEUR.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Base de connaissances : sources, choix et données manquantes](docs/BASE-DE-CONNAISSANCES.md)
+- [Signer l'installateur](docs/SIGNATURE.md)
 - [Licences tierces](docs/LICENCES-TIERCES.md)
 
 ## Développer
@@ -52,4 +59,4 @@ La création de l'installateur demande [Inno Setup 6](https://jrsoftware.org/isd
 
 À chaque envoi sur `main`, GitHub Actions compile l'installateur sur une machine Windows, l'installe, pilote l'application
 installée, mesure la transparence de la fenêtre, la désinstalle, puis vérifie une lecture produite par une vraie IA locale
-(tous les modèles proposés jusqu'à 8B lors d'un lancement manuel). Un tag `v1.1.0` publie une version.
+(tous les modèles proposés jusqu'à 8B lors d'un lancement manuel). Un tag `v1.2.0` publie une version.

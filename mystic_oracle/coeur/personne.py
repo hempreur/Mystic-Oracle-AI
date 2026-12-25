@@ -111,6 +111,28 @@ def valider(nom: str, naissance: str, pays: str, aujourdhui: date | None = None)
     return {"nom": nom, "naissance": jour.isoformat(), "pays": pays}
 
 
+ACCORDS = {"": "Non précisé", "feminin": "Au féminin", "masculin": "Au masculin", "neutre": "Formulations neutres"}
+SITUATIONS = {"": "Non précisée", "seul": "Célibataire", "couple": "En couple", "marie": "Mariage ou pacs",
+              "separe": "Séparation ou divorce", "veuf": "Veuvage", "complique": "Situation incertaine"}
+TYPES = {"proche": "Proche", "client": "Client"}
+# Coordonnées et notes : jamais transmises à l'IA ni copiées dans les consultations.
+CHAMPS_PRIVES = ("telephone", "courriel", "notes")
+FICHE = {"type": "proche", "accord": "", "situation": "", "activite": "", "residence": "", "telephone": "", "courriel": "", "notes": ""}
+
+
+def valider_fiche(brut: dict) -> dict:
+    """Champs facultatifs de la fiche. Une valeur inconnue revient à « non précisé »."""
+    fiche = {k: str(brut.get(k) or "").strip() for k in FICHE}
+    for cle, choix, defaut in (("type", TYPES, "proche"), ("accord", ACCORDS, ""), ("situation", SITUATIONS, "")):
+        if fiche[cle] not in choix:
+            fiche[cle] = defaut
+    fiche["activite"], fiche["residence"] = _propre(fiche["activite"]), _propre(fiche["residence"])
+    fiche["telephone"], fiche["notes"] = fiche["telephone"][:40], fiche["notes"][:5000]
+    if fiche["courriel"] and not re.fullmatch(r"[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}", fiche["courriel"]):
+        raise ErreurTirage("L'adresse électronique semble incomplète.")
+    return fiche
+
+
 def _selon_date(table, jour: date):
     return next(ligne[2:] for ligne in table if (jour.month, jour.day) < ligne[:2])
 
@@ -126,7 +148,12 @@ def profil(personne: dict, aujourdhui: date | None = None) -> dict:
     annee = reduire(sum(int(c) for c in f"{ne_le.day:02d}{ne_le.month:02d}{aujourdhui.year}"))
     annee = {11: 2, 22: 4}.get(annee, annee)
     lame, saison = _selon_date(SAISONS, ne_le)
+    fiche = {**FICHE, **(personne.get("fiche") or {})}
+    mineur = ans < 18
     return {
+        "type": fiche["type"], "accord": fiche["accord"], "situation": "" if mineur else fiche["situation"],
+        "situation_nom": "" if mineur or not fiche["situation"] else SITUATIONS[fiche["situation"]],
+        "activite": fiche["activite"], "residence": fiche["residence"],
         "id": personne.get("id", 0), "nom": personne["nom"], "naissance": personne["naissance"], "pays": personne["pays"],
         "date": ne_le.strftime("%d/%m/%Y"), "age": ans, "age_texte": f"{ans} an{'s' if ans > 1 else ''}",
         "mineur": ans < 18, "etape": etape, "etape_nom": nom_etape, "enjeu": enjeu,
@@ -141,9 +168,13 @@ def reflexion(p: dict, domaine: str) -> str:
     return choix.get(domaine) or choix["general"]
 
 
-def resonances(p: dict, cartes: list[dict]) -> list[dict]:
+def resonances(p: dict, cartes: list[dict], tiers: bool = False) -> list[dict]:
     """Liens entre le profil et les cartes réellement tirées, d'après la numérotation des 61 lames."""
     liens = []
+    if tiers:  # seconde personne d'un tirage à deux : seuls les repères qui lui sont propres, à la troisième personne
+        repere = {p["chemin_de_vie"]: "porte le numéro de son chemin de vie", p["saison_lame"]: f"est la saison de sa naissance ({p['saison']})"}
+        return [{"numero": c["numero"], "nom": c["nom"], "titre": c["titre"], "texte": repere[c["numero"]]}
+                for c in cartes if c["numero"] in repere]
 
     def lier(carte, texte):
         liens.append({"numero": carte["numero"], "nom": carte["nom"], "titre": carte["titre"], "texte": texte})

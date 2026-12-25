@@ -1,7 +1,7 @@
 ﻿; Installateur Windows. Compilation : ISCC installation\installateur.iss
 #define Nom "Mystic Oracle AI"
 #ifndef Version
-  #define Version "1.0.0"
+  #define Version "1.2.0"
 #endif
 
 [Setup]
@@ -48,6 +48,10 @@ Name: "{autodesktop}\{#Nom}"; Filename: "{app}\MysticOracleAI.exe"; Tasks: burea
 
 [Run]
 Filename: "{app}\MysticOracleAI.exe"; Description: "{cm:LaunchProgram,{#Nom}}"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+; Retire le rappel quotidien de la carte du jour, s'il a été programmé (voir mystic_oracle/systeme/rappel.py).
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""Mystic Oracle AI - carte du jour ({username})"""; Flags: runhidden; RunOnceId: "RappelQuotidien"
 
 [Code]
 procedure CurUninstallStepChanged(Etape: TUninstallStep);

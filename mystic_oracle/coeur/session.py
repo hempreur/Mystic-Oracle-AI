@@ -138,7 +138,7 @@ class SessionTirage:
         if nature == "recouvrement":
             if position == 0:
                 raise ErreurTirage("Choisissez la carte à recouvrir.")
-            if any(c.nature == nature and c.position == position for c in self.tirees):
+            if self.couches(position) >= self.methode.get("recouvrements", 1):
                 raise ErreurTirage("Cette carte est déjà recouverte.")
         elif sum(c.nature == nature for c in self.tirees) >= MAX_COMPLEMENTS:
             raise ErreurTirage(f"Un tirage accepte {MAX_COMPLEMENTS} cartes complémentaires au maximum.")
@@ -150,6 +150,17 @@ class SessionTirage:
         else:
             self._retirer(numero)
         return self._ajouter(int(numero), bool(envers), position, nature)
+
+    def couches(self, position: int) -> int:
+        return sum(c.nature == "recouvrement" and c.position == position for c in self.tirees)
+
+    def recouvrir_tout(self) -> list[CarteTiree]:
+        """Pose une couche complète, une carte sur chaque emplacement le moins recouvert."""
+        niveau = min(self.couches(p) for p in range(1, self.attendues + 1))
+        cibles = [p for p in range(1, self.attendues + 1) if self.couches(p) == niveau]
+        if len(cibles) > len(self.paquet):
+            raise ErreurTirage("Il ne reste pas assez de cartes pour tout recouvrir.")
+        return [self.ajouter_carte(p, "recouvrement") for p in cibles]
 
     def _retirer(self, numero: int) -> None:
         if int(numero) not in self.jeu.cartes:

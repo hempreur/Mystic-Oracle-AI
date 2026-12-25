@@ -49,6 +49,7 @@ Item {
             cartes.append({ numero: c.numero, nom: c.nom, image: c.image, envers: c.envers, position: c.position, nature: c.nature,
                             titre: c.titre, px: c.x, py: c.y, departX: prochainDepart.x, departY: prochainDepart.y,
                             ouverte: ouvertes || c.nature === "theme", immediate: ouvertes })
+            if (!ouvertes && c.nature !== "theme") ambiance.jouer("pose")
             if (c.nature === "complementaire" || c.nature === "recouvrement") ouvrirPlusTard.restart()
         }
         bascule++
@@ -60,7 +61,7 @@ Item {
         interval: Math.max(1, Theme.duree(cartes.count > 12 ? 70 : 170)); repeat: true; triggeredOnStart: true
         onTriggered: {
             while (i < cartes.count && cartes.get(i).ouverte) i++
-            if (i < cartes.count) { cartes.setProperty(i, "ouverte", true); i++; p.bascule++ }
+            if (i < cartes.count) { cartes.setProperty(i, "ouverte", true); i++; p.bascule++; ambiance.jouer("retourne") }
             if (i >= cartes.count) stop()
         }
     }
@@ -142,11 +143,12 @@ Item {
             required property bool ouverte
             required property bool immediate
             readonly property bool ajoutee: nature === "complementaire" || nature === "recouvrement"
+            readonly property int couche: { var k = 0; for (var i = 0; i < index; i++) if (cartes.get(i).position === position && cartes.get(i).nature === nature) k++; return k }
             readonly property bool eclairee: p.surbrillance.indexOf(numero) >= 0
             property real progres: immediate ? 1 : 0
             width: p.largeurCarte * (ajoutee ? 0.78 : 1); height: width * 1.6
-            property real cx: p.coinX(px) + (nature === "complementaire" ? p.largeurCarte * 0.42 : nature === "recouvrement" ? p.largeurCarte * 0.11 : 0)
-            property real cy: p.coinY(py) + (nature === "complementaire" ? p.hauteurCarte * 0.3 : nature === "recouvrement" ? p.hauteurCarte * 0.06 : 0)
+            property real cx: p.coinX(px) + (nature === "complementaire" ? p.largeurCarte * 0.42 : nature === "recouvrement" ? p.largeurCarte * (0.11 + couche * 0.14) : 0)
+            property real cy: p.coinY(py) + (nature === "complementaire" ? p.hauteurCarte * 0.3 : nature === "recouvrement" ? p.hauteurCarte * (0.06 + couche * 0.17) : 0)
             x: departX - width / 2 + (cx - departX + width / 2) * progres
             y: departY - height / 2 + (cy - departY + height / 2) * progres
             z: eclairee ? 40 : ajoutee ? 20 + index : zone.containsMouse ? 30 : index

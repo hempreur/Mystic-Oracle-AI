@@ -153,9 +153,9 @@ class GestionIA(QObject):
                   echouee=lambda e: self.message.emit(str(e), "alerte")).lancer()
 
     # --- génération
-    def generer(self, messages: list[dict], longueur: int, fragment, reussie, echouee) -> Annulation:
+    def generer(self, messages: list[dict], longueur: int, fragment, reussie, echouee, ecart: float = 0.0) -> Annulation:
         jeton, client, v = Annulation(), self.client(), self.donnees.valeur
-        options = {"materiel": v("materiel"), "contexte": int(v("contexte")), "temperature": float(v("temperature")),
+        options = {"materiel": v("materiel"), "contexte": int(v("contexte")), "temperature": min(1.0, max(0.1, float(v("temperature")) + ecart)),
                    "conserver": v("conserver_modele"), "longueur": longueur}
         modele = v("modele")
 

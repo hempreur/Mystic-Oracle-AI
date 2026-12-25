@@ -18,7 +18,7 @@ ApplicationWindow {
     property rect avant
     readonly property bool bordee: !agrandie && visibility !== Window.FullScreen
     readonly property real voile: donnees.reglages.transparence
-    readonly property var titres: ({ accueil: "Accueil", tirage: "Nouveau tirage", bibliotheque: "Bibliothèque des cartes", historique: "Historique", journal: "Journal personnel", statistiques: "Statistiques", parametres: "Paramètres" })
+    readonly property var titres: ({ accueil: "Accueil", tirage: "Nouveau tirage", jour: "Carte du jour", clients: "Clients et proches", bibliotheque: "Bibliothèque des cartes", historique: "Historique", journal: "Journal personnel", statistiques: "Statistiques", parametres: "Paramètres" })
 
     Binding { target: Theme; property: "echelle"; value: donnees.reglages.taille_texte }
     Binding { target: Theme; property: "animations"; value: donnees.reglages.animations }
@@ -32,6 +32,15 @@ ApplicationWindow {
     function avecPersonne(action) { if (donnees.personne.nom) action(); else formulaire.ouvrir(action) }
     function nouveauTirage(question, methode) { avecPersonne(() => { tirage.commencer(question, methode); pageActive = "tirage" }) }
     function rouvrir(id) { if (consultation.rouvrir(id)) { tirage.onglet = "lecture"; tirage.listeOuverte = false; pageActive = "tirage" } }
+    function reprendre(id) { if (consultation.reprendre(id)) { tirage.onglet = "lecture"; tirage.listeOuverte = false; pageActive = "tirage" } }
+    function voirConsultation(id) { historique.choisir(id); pageActive = "historique" }
+    // Demande venue du rappel quotidien ou d'un second lancement.
+    function activer(page) {
+        if (visibility === Window.Minimized) showNormal()
+        if (page) pageActive = page
+        raise(); requestActivate()
+    }
+    onVisibilityChanged: (etat) => ambiance.veille(etat === Window.Minimized)
     function ouvrirCarte(n) { bibliotheque.ouvrir(n); pageActive = "bibliotheque" }
     function ecrireSur(id, question) { pageActive = "journal"; journal.nouvelle(id, question) }
     function exporter(id) { choixExport.identifiant = id; choixExport.open() }
@@ -58,6 +67,8 @@ ApplicationWindow {
         }
     }
 
+    Decor { anchors.fill: parent; saison: ambiance.decor; anime: Theme.animations && racine.active }
+
     // ------------------------------------------------------------------ menu latéral
     Item {
         id: menu
@@ -76,12 +87,12 @@ ApplicationWindow {
             anchors { top: logo.bottom; topMargin: 16; left: parent.left; right: parent.right }
             spacing: 4
             Repeater {
-                model: [["accueil", "house"], ["tirage", "cartes"], ["bibliotheque", "book-open"], ["historique", "history"], ["journal", "notebook-pen"], ["statistiques", "chart-column"], ["parametres", "settings"]]
+                model: [["accueil", "house"], ["tirage", "cartes"], ["jour", "star"], ["clients", "users"], ["bibliotheque", "book-open"], ["historique", "history"], ["journal", "notebook-pen"], ["statistiques", "chart-column"], ["parametres", "settings"]]
                 ItemDelegate {
                     id: lien
                     required property var modelData
                     readonly property bool actif: racine.pageActive === modelData[0]
-                    width: parent.width; height: 45
+                    width: parent.width; height: Math.max(33, Math.min(45, (menu.height - 340) / 9 - 4))
                     onClicked: racine.pageActive = modelData[0]
                     Accessible.name: racine.titres[modelData[0]]
                     contentItem: Row {
@@ -152,7 +163,9 @@ ApplicationWindow {
         PageAccueil { anchors.fill: parent; visible: racine.pageActive === "accueil" }
         PageTirage { id: tirage; anchors.fill: parent; visible: racine.pageActive === "tirage" }
         PageBibliotheque { id: bibliotheque; anchors.fill: parent; visible: racine.pageActive === "bibliotheque" }
-        PageHistorique { anchors.fill: parent; visible: racine.pageActive === "historique" }
+        PageJour { anchors.fill: parent; visible: racine.pageActive === "jour" }
+        PageClients { anchors.fill: parent; visible: racine.pageActive === "clients" }
+        PageHistorique { id: historique; anchors.fill: parent; visible: racine.pageActive === "historique" }
         PageJournal { id: journal; anchors.fill: parent; visible: racine.pageActive === "journal" }
         PageStatistiques { anchors.fill: parent; visible: racine.pageActive === "statistiques" }
         PageParametres { id: parametres; anchors.fill: parent; visible: racine.pageActive === "parametres" }

@@ -9,8 +9,8 @@ Item {
     property real coupe: 0
     signal fini()
     visible: enCours
-    function melanger() { if (!Theme.animations) { fini(); return } seqM.restart() }
-    function couper() { if (!Theme.animations) { fini(); return } seqC.restart() }
+    function melanger() { ambiance.jouer("melange"); if (!Theme.animations) { fini(); return } seqM.restart() }
+    function couper() { ambiance.jouer("pose"); if (!Theme.animations) { fini(); return } seqC.restart() }
     Repeater {
         model: 18
         Image {

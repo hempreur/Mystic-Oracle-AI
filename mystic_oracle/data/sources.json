@@ -77,10 +77,59 @@
   "usage": "Petite et grande pyramide"
  },
  {
+  "id": "S12",
+  "titre": "Méthode des 6 (forum officiel)",
+  "editeur": "oracle-ge.com",
+  "url": "http://www.oracle-ge.com/forum/viewtopic.php?t=7825",
+  "usage": "Méthode des six attribuée au « Grand Livre de l'Oracle Gé » par un membre du forum : domaine, cartes thème, trois premières positions (extrait consulté)"
+ },
+ {
+  "id": "S13",
+  "titre": "Méthode du prénom (Oracle Gé)",
+  "editeur": "D'un monde à l'autre",
+  "url": "https://dunmondealautre.forumgratuit.org/t734-methode-du-prenom-oracle-ge",
+  "usage": "Nombre de cartes, prénoms composés, recouvrement selon la longueur du prénom, ordre de lecture"
+ },
+ {
+  "id": "S14",
+  "titre": "L'oracle Gé",
+  "editeur": "Au delà du miroir",
+  "url": "https://audeladumiroir.forumactif.org/t7014-l-oracle-ge",
+  "usage": "Croix, méthode des six et cartes thème, personnalité en sept cartes, domaine concerné"
+ },
+ {
+  "id": "S15",
+  "titre": "Comment lire un tirage du prénom (forum officiel)",
+  "editeur": "oracle-ge.com",
+  "url": "http://www.oracle-ge.com/forum/viewtopic.php?f=7&t=9017",
+  "usage": "Pratique du recouvrement pour le prénom (extrait consulté)"
+ },
+ {
+  "id": "S16",
+  "titre": "Oracle Gé : la carte l'Araignée",
+  "editeur": "infinita-corse-voyance.com",
+  "url": "https://infinita-corse-voyance.com/oracle-ge-carte-araignee-signification-interpretation-complete-sophie-vitali/",
+  "usage": "Association 8 et 32"
+ },
+ {
+  "id": "S17",
+  "titre": "Les Chiffres (7) : signification et associations",
+  "editeur": "lumancia.com",
+  "url": "https://lumancia.com/signification/oracle-ge/les-chiffres",
+  "usage": "Associations de la lame 7"
+ },
+ {
+  "id": "S18",
+  "titre": "Oracle Gé : guide des 61 cartes",
+  "editeur": "lavoiedeloracle.fr",
+  "url": "https://lavoiedeloracle.fr/oracle-ge-signification-cartes/",
+  "usage": "Association 32 et 40"
+ },
+ {
   "id": "REF",
   "titre": "Le Grand Livre de l’Oracle Gé",
   "editeur": "Gérard Barbier, éditions Trajectoire",
   "url": "",
-  "usage": "Ouvrage de référence. NON consulté directement : à acquérir pour vérifier ou compléter les règles. Aucun texte n'en est reproduit."
+  "usage": "Ouvrage de référence (152 pages, ISBN 9782841971459), toujours en vente et protégé. NON consulté : aucune version légale en ligne n'a été trouvée. Certaines règles en sont connues par des lecteurs (S12). Du même auteur : « Nouvelles méthodes de tirages » et « 250 nouvelles associations »."
  }
 ]

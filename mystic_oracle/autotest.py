@@ -129,7 +129,26 @@ def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
     etapes["suppression_puis_restauration"] = vide and len(d.consultations("", False)) == 1
     etapes["reouverture"] = c.rouvrir(identifiant) and len(c.tirage["cartes"]) == 6
 
-    for page in ("bibliotheque", "historique", "journal", "statistiques", "parametres"):
+    fiche = {"nom": "Léo", "date": "01/02/1990", "pays": "France", "type": "client", "activite": "libraire", "telephone": "0600000000"}
+    etapes["fiche_client"] = d.enregistrerFiche(0, fiche, True, False) and len(d.personnes) == 2
+    leo = next(p["id"] for p in d.personnes if p["nom"] == "Léo")
+    etapes["reprise"] = c.reprendre(identifiant) and c.suite["id"] == identifiant
+    c.session.completer()
+    c.interpreter()
+    attendre(lambda: c.etat == "repos" and c.aUneLecture)
+    etapes["suivi_dans_le_temps"] = "## Depuis votre dernier tirage" in c._texte
+    c.choisirMethode("lien")
+    c.choisirPartenaire(leo)
+    c.session.completer()
+    c.interpreter()
+    attendre(lambda: c.etat == "repos" and c.aUneLecture)
+    etapes["tirage_a_deux"] = "## Vos deux profils" in c._texte and "Léo" in c._texte
+    capturer("05-tirage-a-deux")
+    jour = d.tirerCarteDuJour()
+    etapes["carte_du_jour"] = bool(jour.get("nom")) and d.tirerCarteDuJour()["numero"] == jour["numero"]
+    etapes.update(_services(rapport, app, attendre))
+
+    for page in ("jour", "clients", "bibliotheque", "historique", "journal", "statistiques", "parametres"):
         fenetre.setProperty("pageActive", page)
         capturer(f"05-{page}")
 
@@ -145,6 +164,37 @@ def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
     app.qt.processEvents()
 
 
+def _services(rapport: dict, app, attendre) -> dict:
+    """Instance unique, rappel de Windows et module audio."""
+    from .application import _appeler_instance
+    from .systeme import rappel
+    etapes = {}
+    app.ecouter()
+    app.fenetre.setProperty("pageActive", "accueil")
+    appel = threading.Thread(target=_appeler_instance, args=("jour",), daemon=True)
+    appel.start()
+    etapes["second_lancement"] = attendre(lambda: app.fenetre.property("pageActive") == "jour", 8)
+    appel.join(5)
+    if rappel.disponible():
+        nom = "Mystic Oracle AI - controle"
+        rappel.activer("05:45", nom)
+        cree = rappel.existe(nom)
+        rappel.desactiver(nom)
+        etapes["rappel_windows"] = cree and not rappel.existe(nom)
+    rapport["sortie_audio"] = app.ambiance.sortieAudio
+    try:
+        from PySide6.QtMultimedia import QSoundEffect
+        etapes["module_audio"] = True
+        sons = [app.ambiance._charger(n) for n in ("pose", "retourne", "melange", "nuit", "harpe", "pluie", "feu")]
+        prets = attendre(lambda: all(s.status() == QSoundEffect.Status.Ready for s in sons), 10 if app.ambiance.sortieAudio else 1)
+        if app.ambiance.sortieAudio:  # sans carte son, Qt refuse de charger les effets
+            etapes["sons_charges"] = prets
+        rapport["etat_sons"] = [s.status().name for s in sons]
+    except ImportError:
+        etapes["module_audio"] = False
+    return etapes
+
+
 def _fermer_popups(fenetre) -> None:
     from PySide6.QtCore import QMetaObject, QObject
     for objet in fenetre.findChildren(QObject):
@@ -156,6 +206,7 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
     c, d, etapes = app.consultation, app.donnees, {}
     d.regler("utiliser_ia", True)
     d.regler("niveau", "standard")
+    d.regler("style", os.environ.get("MYSTIC_AUTOTEST_STYLE", "equilibre"))
     app.ia.actualiser()
     if not attendre(lambda: app.ia.etat["disponible"], 40):
         return {"ia_disponible": False}
@@ -215,6 +266,16 @@ def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
     attendre(lambda: c.etat == "repos", 600)
     rapport["ia"]["discussion"] = c._echanges[-1]["texte"]
     etapes["ia_discussion"] = len(c._echanges[-1]["texte"]) > 60
+    # Même question reposée, à deux : la comparaison et les deux profils doivent apparaître.
+    precedente = c.identifiant
+    c.reprendre(precedente)
+    c.session.completer()
+    c._analyser()
+    c.tirageChange.emit()
+    c.interpreter()
+    attendre(lambda: c.etat == "repos", 1800)
+    rapport["ia"]["suite"] = {"texte": c._texte, "alertes": c.alertes, "suivi": c.analyse["suivi"]}
+    etapes["ia_suivi"] = "Depuis votre dernier tirage" in c._texte and "règles" not in c.moteur
     from PySide6.QtCore import QMetaObject
     pile = [app.fenetre.contentItem()]
     while pile:

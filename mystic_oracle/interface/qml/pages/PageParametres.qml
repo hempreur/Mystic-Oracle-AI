@@ -16,7 +16,7 @@ Item {
             Column {
                 anchors.fill: parent; anchors.margins: 8; spacing: 4
                 Repeater {
-                    model: [["apparence", "Apparence", "eye"], ["lecture", "Tirage et lecture", "cartes"], ["ia", "IA locale", "cpu"], ["methodes", "Mes méthodes", "layers"], ["donnees", "Données et vie privée", "save"], ["apropos", "À propos et sources", "info"]]
+                    model: [["apparence", "Apparence", "eye"], ["sons", "Sons et décor", "sparkles"], ["lecture", "Tirage et lecture", "cartes"], ["ia", "IA locale", "cpu"], ["methodes", "Mes méthodes", "layers"], ["donnees", "Données et vie privée", "save"], ["apropos", "À propos et sources", "info"]]
                     ItemDelegate {
                         id: it
                         required property var modelData
@@ -58,11 +58,32 @@ Item {
                         Interrupteur { text: "Animations des cartes et de l'interface"; checked: page.r.animations; onToggled: donnees.regler("animations", checked) }
                         Texte { Layout.fillWidth: true; color: Theme.texteDoux; text: "F11 active ou quitte le plein écran. Ctrl+N ouvre un nouveau tirage." }
                     }
+                    // ------------------------------------------------ sons et décor
+                    ColumnLayout {
+                        visible: page.rubrique === "sons"; Layout.fillWidth: true; spacing: 22
+                        Titre { text: "Sons et décor"; font.pixelSize: 24 * Theme.echelle }
+                        Texte { visible: !ambiance.sortieAudio; Layout.fillWidth: true; color: Theme.champagne; text: "Aucune sortie audio détectée. Branchez un casque ou des haut-parleurs, puis relancez l'application." }
+                        Interrupteur { text: "Bruits de cartes"; enabled: ambiance.sortieAudio; checked: page.r.effets_sonores; onToggled: { donnees.regler("effets_sonores", checked); ambiance.jouer("retourne") } }
+                        Ligne {
+                            nom: "Ambiance sonore"; aide: "Elle se tait quand la fenêtre est réduite. Tous les sons sont créés pour l'application."
+                            Selecteur { implicitWidth: 330; enabled: ambiance.sortieAudio; model: ambiance.ambiances; Component.onCompleted: choisir(page.r.ambiance); onActivated: donnees.regler("ambiance", currentValue) }
+                        }
+                        Ligne {
+                            nom: "Volume"
+                            Reglette { enabled: ambiance.sortieAudio; from: 0; to: 1; value: page.r.volume; onMoved: donnees.regler("volume", value) }
+                            Texte { text: Math.round(page.r.volume * 100) + " %" }
+                        }
+                        Ligne {
+                            nom: "Décor"; aide: "Une teinte légère et quelques particules. Elles s'immobilisent si vous désactivez les animations."
+                            Selecteur { implicitWidth: 330; model: ambiance.decors; Component.onCompleted: choisir(page.r.decor); onActivated: donnees.regler("decor", currentValue) }
+                        }
+                    }
                     // ------------------------------------------------ tirage
                     ColumnLayout {
                         visible: page.rubrique === "lecture"; Layout.fillWidth: true; spacing: 22
                         Titre { text: "Tirage et lecture"; font.pixelSize: 24 * Theme.echelle }
                         Ligne { nom: "Niveau d'interprétation"; Onglets { Layout.preferredWidth: 460; model: donnees.niveaux; valeur: page.r.niveau; onChoisi: (n) => donnees.regler("niveau", n) } }
+                        Ligne { nom: "Style de lecture"; aide: "S'applique aux lectures rédigées par l'IA locale. Les cartes et leur sens ne changent pas."; Onglets { Layout.preferredWidth: 560; model: donnees.styles; valeur: page.r.style; onChoisi: (n) => donnees.regler("style", n) } }
                         Ligne {
                             nom: "Cartes à l'envers"; aide: "Huit lames ont une règle d'orientation documentée. Le réglage s'applique au prochain tirage."
                             Selecteur { implicitWidth: 430; model: donnees.orientations; Component.onCompleted: choisir(page.r.orientation); onActivated: donnees.regler("orientation", currentValue) }
@@ -181,12 +202,13 @@ Item {
                     ColumnLayout {
                         visible: page.rubrique === "donnees"; Layout.fillWidth: true; spacing: 20
                         Titre { text: "Données et vie privée"; font.pixelSize: 24 * Theme.echelle }
-                        Texte { Layout.fillWidth: true; text: "Vos questions, lectures et notes restent sur cet ordinateur. L'application n'envoie aucune statistique et ne contacte que l'IA installée localement." }
+                        Texte { Layout.fillWidth: true; text: "Vos questions, lectures et notes restent sur cet ordinateur. L'application n'envoie aucune statistique et ne contacte que l'IA installée localement. Seule exception, à votre demande : la recherche de mise à jour, qui n'envoie aucune donnée personnelle." }
                         Interrupteur { text: "Enregistrer mes consultations dans l'historique"; checked: page.r.historique; onToggled: donnees.regler("historique", checked) }
                         Ligne {
                             nom: "Personnes qui consultent"; aide: donnees.personnes.length ? donnees.personnes.map(p => p.nom).join(", ") : "Aucun profil enregistré."
-                            Bouton { icone: "users"; text: "Gérer les profils"; onClicked: formulaire.ouvrir() }
+                            Bouton { icone: "users"; text: "Gérer les fiches"; onClicked: racine.aller("clients") }
                         }
+                        Texte { Layout.fillWidth: true; font.pixelSize: Theme.petit; color: Theme.champagne; text: "Si vous recevez des clients, vous êtes responsable de leurs données : demandez leur accord, ne notez que l'utile, et remettez ou effacez leur fiche s'ils le souhaitent. Les coordonnées et les notes privées ne sont jamais transmises à l'IA." }
                         Ligne {
                             nom: "Sauvegarde complète"; aide: "Profils, consultations, journal, notes, méthodes, jeux importés et réglages dans un seul fichier. Ce fichier n'est pas chiffré : conservez-le en lieu sûr."
                             Bouton { icone: "save"; text: "Sauvegarder"; onClicked: fs.open() }
@@ -201,6 +223,16 @@ Item {
                         Titre { text: "Mystic Oracle AI " + donnees.version; font.pixelSize: 24 * Theme.echelle }
                         Texte { Layout.fillWidth: true; lineHeight: 1.2; text: "Logiciel indépendant, inspiré de la structure de l'Oracle Gé créé par Gérard Barbier (éditions Trajectoire). Il n'est ni affilié à l'auteur ou à l'éditeur, ni approuvé par eux. Les illustrations et les textes d'interprétation sont originaux." }
                         Texte { Layout.fillWidth: true; color: Theme.champagne; text: donnees.avertissement }
+                        Panneau {
+                            Layout.fillWidth: true; implicitHeight: maj.height + 28; dore: donnees.miseAJour.nouvelle
+                            RowLayout {
+                                id: maj
+                                x: 16; y: 14; width: parent.width - 32; spacing: 12
+                                Texte { Layout.fillWidth: true; text: donnees.miseAJour.texte || "L'application ne cherche jamais de mise à jour toute seule." }
+                                Bouton { compact: true; visible: donnees.miseAJour.nouvelle; principal: true; icone: "external-link"; text: "Ouvrir la page"; onClicked: donnees.ouvrirPageVersion() }
+                                Bouton { compact: true; visible: !donnees.miseAJour.nouvelle; enabled: donnees.miseAJour.etat !== "recherche"; icone: "rotate-ccw"; text: "Rechercher une mise à jour"; onClicked: donnees.chercherMiseAJour() }
+                            }
+                        }
                         Titre { text: "Sources documentaires"; topPadding: 8 }
                         Repeater {
                             model: donnees.sources

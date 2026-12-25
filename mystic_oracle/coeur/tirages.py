@@ -91,7 +91,10 @@ def preparer(methode: dict, parametre: str = "") -> dict:
         if not 2 <= len(lettres) <= 20:
             raise ErreurTirage("Indiquez un prénom de 2 à 20 lettres.")
         methode["positions"] = _en_rangees([f"Lettre {c}" for c in lettres], "trait")
-        methode["calcul"] = f"{len(lettres)} lettres dans le prénom : {len(lettres)} cartes."
+        # Règle de la source S13 : deux recouvrements pour un prénom de moins de sept lettres, un seul sinon.
+        methode["recouvrements"] = 2 if len(lettres) < 7 else 1
+        methode["calcul"] = (f"{len(lettres)} lettres : {len(lettres)} cartes, à recouvrir "
+                             f"{'deux fois' if len(lettres) < 7 else 'une fois'}.")
         return methode
     if variable == "libre":
         try:
@@ -108,6 +111,13 @@ def preparer(methode: dict, parametre: str = "") -> dict:
         nombre = chiffre_cosmique(parametre)
         methode["calcul"] = f"Chiffre cosmique {nombre} : {nombre} carte(s)."
     methode["positions"] = _en_rangees([f"Carte {i + 1}" for i in range(nombre)], "libre")
+    return methode
+
+
+def nommer(methode: dict, premier: str, second: str) -> dict:
+    """Remplace {A} et {B} par les noms des deux personnes concernées."""
+    for p in methode["positions"]:
+        p["titre"] = p["titre"].replace("{A}", premier or "Vous").replace("{B}", second or "L'autre personne")
     return methode
 
 

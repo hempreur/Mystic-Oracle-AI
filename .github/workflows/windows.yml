@@ -20,6 +20,9 @@ jobs:
     timeout-minutes: 45
     env:
       PYTHONUTF8: "1"
+      # Signature facultative : voir docs/SIGNATURE.md. Sans ces secrets, les étapes sont ignorées.
+      SIGNATURE_PFX: ${{ secrets.SIGNATURE_PFX }}
+      SIGNATURE_MOT_DE_PASSE: ${{ secrets.SIGNATURE_MOT_DE_PASSE }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -33,6 +36,10 @@ jobs:
         run: python -m pytest -q
       - name: Compilation de l'exécutable
         run: pyinstaller installation/mystic_oracle.spec --noconfirm --log-level WARN
+      - name: Signature de l'exécutable
+        if: env.SIGNATURE_PFX != ''
+        shell: pwsh
+        run: installation\signer.ps1 dist\MysticOracleAI\MysticOracleAI.exe
       - name: Création de l'installateur
         shell: pwsh
         run: |
@@ -41,6 +48,7 @@ jobs:
           $v = python -c "import mystic_oracle; print(mystic_oracle.__version__)"
           & $iscc /Qp "/DVersion=$v" installation\installateur.iss
           if ($LASTEXITCODE) { exit 1 }
+          if ($env:SIGNATURE_PFX) { installation\signer.ps1 (Get-ChildItem dist\*-Installation.exe).FullName }
           Get-ChildItem dist\*.exe | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Tee-Object dist\SHA256.txt
       - name: Installation, contrôle de l'application installée
         shell: pwsh
@@ -61,6 +69,16 @@ jobs:
           python tests\controle_transparence.py $env:EXE controle
           if ($LASTEXITCODE) { exit 1 }
           Get-Content "$env:LOCALAPPDATA\MysticOracleAI\journal-technique.log" -ErrorAction SilentlyContinue
+      - name: Rappel quotidien (fenêtre et tâche)
+        shell: pwsh
+        run: |
+          $env:MYSTIC_ORACLE_HOME = "$pwd\vide"  # premier lancement : le rappel doit s'afficher
+          $p = Start-Process $env:EXE "--rappel" -PassThru
+          Start-Sleep 6
+          if ($p.HasExited) { throw "Le rappel s'est fermé tout seul (code $($p.ExitCode))" }
+          Stop-Process $p
+          schtasks /Create /F /SC DAILY /ST 05:00 /TN "Mystic Oracle AI - carte du jour ($env:USERNAME)" /TR notepad.exe
+          Get-ChildItem (Split-Path $env:EXE) -Recurse -File | Measure-Object Length -Sum | ForEach-Object { "Taille installée : {0:N0} Mo" -f ($_.Sum / 1MB) }
       - name: Désinstallation
         shell: pwsh
         run: |
@@ -68,6 +86,9 @@ jobs:
           Start-Process "$dossier\unins000.exe" "/VERYSILENT","/SUPPRESSMSGBOXES" -Wait
           Start-Sleep 4
           if (Test-Path $env:EXE) { throw "L'exécutable est toujours présent" }
+          schtasks /Query /TN "Mystic Oracle AI - carte du jour ($env:USERNAME)" 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "Le rappel est resté après la désinstallation" }
+          $global:LASTEXITCODE = 0
           if (-not (Test-Path "$env:LOCALAPPDATA\MysticOracleAI")) { throw "Les données personnelles devaient être conservées" }
       - uses: actions/upload-artifact@v5
         with:
@@ -111,6 +132,7 @@ jobs:
         shell: pwsh
         env:
           MYSTIC_AUTOTEST_MODELE: ${{ matrix.modele }}
+          MYSTIC_AUTOTEST_STYLE: ${{ fromJSON('["poetique", "doux", "direct", "concret", "equilibre", "poetique"]')[strategy.job-index] }}
         run: |
           Start-Process (Get-ChildItem *-Installation.exe).FullName "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER" -Wait
           # Ollama est arrêté : l'application doit le démarrer elle-même.

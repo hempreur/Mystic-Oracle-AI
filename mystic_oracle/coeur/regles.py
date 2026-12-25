@@ -18,15 +18,16 @@ from .session import CarteTiree
 TITRES = {
     "reponse": "Réponse à votre question", "cartes": "Analyse individuelle",
     "personnel": "Votre profil dans ce tirage",
+    "deux": "Vos deux profils", "suivi": "Depuis votre dernier tirage",
     "associations": "Associations importantes", "situation": "Situation actuelle",
     "favorables": "Influences favorables", "vigilance": "Obstacles et points de vigilance",
     "evolution": "Évolution possible", "temporalite": "Temporalité",
     "conseils": "Conseils et réflexion", "synthese": "Synthèse finale",
 }
 NIVEAUX = {
-    "rapide": {"nom": "Rapide", "sections": ("reponse", "cartes", "synthese")},
+    "rapide": {"nom": "Rapide", "sections": ("reponse", "suivi", "cartes", "synthese")},
     "standard": {"nom": "Standard", "sections": (
-        "reponse", "cartes", "personnel", "associations", "favorables", "vigilance", "temporalite", "conseils", "synthese")},
+        "reponse", "suivi", "cartes", "personnel", "deux", "associations", "favorables", "vigilance", "temporalite", "conseils", "synthese")},
     "approfondie": {"nom": "Approfondie", "sections": tuple(TITRES)},
     "expert": {"nom": "Expert", "sections": tuple(TITRES)},
 }
@@ -99,10 +100,12 @@ def _carte_adaptee(jeu: JeuDeCartes, numero: int, mineur: bool) -> dict:
     return carte
 
 
-def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte: Contexte, personne: dict | None = None) -> dict:
+def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte: Contexte, personne: dict | None = None,
+             partenaire: dict | None = None, suivi: dict | None = None, retours: list[dict] | None = None) -> dict:
     """Analyse complète d'un tirage, sans aucun texte inventé. `personne` est un profil calculé par personne.profil."""
     personne = personne or {}
-    mineur = personne.get("mineur", False)
+    partenaire = partenaire or {}
+    mineur = personne.get("mineur", False) or partenaire.get("mineur", False)
     domaine = contexte.domaine
     if domaine == "general" and methode.get("domaine"):
         domaine = methode["domaine"]
@@ -163,7 +166,10 @@ def analyser(jeu: JeuDeCartes, methode: dict, tirees: list[CarteTiree], contexte
     # Les résonances reposent sur la numérotation des 61 lames : elles n'ont pas de sens pour un autre jeu.
     liens = resonances(personne, comptees) if personne and jeu.id.startswith("oracle61") else []
     return {
-        "personne": personne, "resonances": liens, "reflexion": reflexion(personne, domaine) if personne else "",
+        "personne": personne, "partenaire": partenaire, "suivi": suivi or {},
+        "resonances_partenaire": resonances(partenaire, comptees, True) if partenaire and jeu.id.startswith("oracle61") else [],
+        "retours": [r for r in retours or [] if any(c["numero"] == r["numero"] for c in comptees)],
+        "resonances": liens, "reflexion": reflexion(personne, domaine) if personne else "",
         "question": contexte.question, "domaine": domaine, "domaine_nom": DOMAINES[domaine],
         "forme": contexte.forme, "horizon": contexte.horizon, "precautions": contexte.precautions,
         "detresse": contexte.detresse, "methode": methode["nom"], "methode_id": methode["id"],
@@ -213,6 +219,13 @@ def _temporalite(jeu: JeuDeCartes, cartes: list[dict]) -> list[str]:
     if meilleure >= 2:
         duree = {2: "six mois", 3: "neuf mois"}.get(meilleure, "un an au moins")
         reperes.append(f"{meilleure} saisons se suivent : la durée symbolique s'étend à {duree} (règle issue de S1).")
+    # Cartes placées entre deux saisons différentes (règle issue de S1).
+    ordre = sorted(cartes, key=lambda c: c["ordre"])
+    rangs = [i for i, c in enumerate(ordre) if c["numero"] in jeu.saisons["cartes"]]
+    for i, j in zip(rangs, rangs[1:]):
+        if j - i > 1 and jeu.saisons.get("entre"):
+            milieu = ", ".join(c["nom"] for c in ordre[i + 1:j])
+            reperes.append(f"{milieu} : entre {ordre[i]['nom']} et {ordre[j]['nom']}, donc symboliquement entre ces deux périodes (règle issue de S1).")
     return reperes
 
 
@@ -239,7 +252,8 @@ def sections_utiles(analyse: dict, niveau: str) -> list[str]:
     """Écarte les rubriques que la méthode ou les cartes ne justifient pas."""
     roles = {c["role"] for c in analyse["cartes"]}
     presentes = {
-        "personnel": bool(analyse.get("personne")),
+        "personnel": bool(analyse.get("personne")), "deux": bool(analyse.get("partenaire")),
+        "suivi": bool(analyse.get("suivi") or analyse.get("retours")),
         "associations": bool(analyse["associations"] or analyse["tensions"]),
         "situation": bool(roles & {"situation", "soi", "passe", "ligne", "libre"}),
         "favorables": any(ton(c["polarite"]) == "favorable" for c in analyse["cartes"]) or bool(roles & ROLES_FAVORABLES),
@@ -300,6 +314,33 @@ def _lignes_personnelles(analyse: dict) -> list[str]:
     return lignes
 
 
+def _lignes_deux(analyse: dict) -> list[str]:
+    a, b = analyse["personne"], analyse["partenaire"]
+    lignes = [f"{a['nom']} ({a['age_texte']}) traverse {a['etape_nom']} ; {b['nom']} ({b['age_texte']}) traverse {b['etape_nom']}."]
+    if a["etape"] == b["etape"]:
+        lignes[0] += f" Vous partagez donc le même enjeu : {a['enjeu']}."
+    else:
+        lignes[0] += f" Vos enjeux diffèrent : d'un côté {a['enjeu']}, de l'autre {b['enjeu']}."
+    lignes += [f"- Pour {b['nom']}, **{r['nom']}** {r['texte']}." for r in analyse["resonances_partenaire"]]
+    lignes.append(f"- Ce tirage éclaire votre lien. Il ne dit pas ce que {b['nom']} pense ou ressent : le plus sûr reste d'en parler ensemble.")
+    return lignes
+
+
+def _lignes_suivi(analyse: dict) -> list[str]:
+    s, lignes = analyse.get("suivi") or {}, []
+    if s:
+        lignes.append(f"Vous revenez sur cette question, {s['delai']}. {s['phrase']}")
+        lignes += [f"- **{c['nom']}** revient : elle passe de « {c['avant']} » à « {c['apres']} »." if c["deplacee"]
+                   else f"- **{c['nom']}** revient au même emplacement, « {c['apres']} » : son message insiste." for c in s["communes"]]
+        if not s["communes"]:
+            lignes.append("- Aucune carte ne revient : le tirage propose un regard entièrement nouveau.")
+        if s["memes_themes"]:
+            lignes.append(f"- Thème présent dans les deux tirages : {', '.join(s['memes_themes']).lower()}.")
+    lignes += [f"- **{r['nom']}** est sortie {r['fois']} fois dans vos {r['tirages']} derniers tirages ; le hasard seul en donnerait "
+               f"environ {str(r['hasard']).replace('.', ',')}." for r in analyse.get("retours", [])[:3]]
+    return lignes
+
+
 def _phrase_climat(analyse: dict) -> str:
     t, total = analyse["tons"], sum(analyse["tons"].values())
     moyenne = analyse["moyenne"]
@@ -344,6 +385,10 @@ def rediger(analyse: dict, niveau: str = "standard") -> str:
             lignes.extend(analyse["precautions"])
         elif section == "personnel":
             lignes = _lignes_personnelles(analyse)
+        elif section == "deux":
+            lignes = _lignes_deux(analyse)
+        elif section == "suivi":
+            lignes = _lignes_suivi(analyse)
         elif section == "cartes":
             lignes = [_ligne_carte(c, detail) for c in cartes]
         elif section == "associations":
@@ -451,6 +496,8 @@ def repondre(analyse: dict, demande: str, niveau: str = "standard") -> str:
         return f"{_phrase_climat(analyse)} {_synthese(analyse, actives)}"
     if analyse.get("personne") and any(m in texte for m in ("profil", "mon age", "naissance", "me concerne", "pour moi")):
         return "\n".join(_lignes_personnelles(analyse))
+    if (analyse.get("suivi") or analyse.get("retours")) and any(m in texte for m in ("dernier tirage", "derniere fois", "change", "revient", "evolue")):
+        return "\n".join(_lignes_suivi(analyse))
     if citees:
         return "\n".join(f"**{c['nom']}** ({c['titre']}) : {c['texte']} *{c['symbolique']}*" for c in citees[:3])
     if "approfond" in texte or "detail" in texte or "plus" in texte:

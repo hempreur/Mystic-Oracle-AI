@@ -1,6 +1,6 @@
 [project]
 name = "mystic-oracle-ai"
-version = "1.1.0"
+version = "1.2.0"
 description = "Cartomancie symbolique avec IA locale, pour Windows"
 requires-python = ">=3.12"
 dependencies = ["PySide6-Essentials>=6.12,<7"]

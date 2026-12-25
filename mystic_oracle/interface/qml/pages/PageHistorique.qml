@@ -68,6 +68,21 @@ Item {
                     Column {
                         id: cc
                         width: parent.width - 14; spacing: 14
+                        Rectangle {
+                            visible: !!(page.c.suivi && page.c.suivi.id)
+                            width: parent.width; height: comp.height + 24; radius: 11; color: "#66503018"; border.color: Theme.bordOr
+                            Column {
+                                id: comp
+                                readonly property var s: page.c.suivi && page.c.suivi.id ? page.c.suivi : ({ communes: [], nouvelles: [], disparues: [] })
+                                x: 14; y: 12; width: parent.width - 28; spacing: 7
+                                Titre { width: parent.width; text: comp.s.id ? "Comparé au tirage du " + comp.s.date : "" }
+                                Texte { width: parent.width; text: comp.s.phrase ?? "" }
+                                Texte { width: parent.width; textFormat: Text.StyledText; text: "<b>Reviennent :</b> " + (comp.s.communes.length ? comp.s.communes.map(x => x.nom + (x.deplacee ? " (" + x.avant + " → " + x.apres + ")" : " (même place)")).join(", ") : "aucune carte") }
+                                Texte { width: parent.width; textFormat: Text.StyledText; text: "<b>Apparaissent :</b> " + (comp.s.nouvelles.join(", ") || "aucune") }
+                                Texte { width: parent.width; textFormat: Text.StyledText; text: "<b>Ne sont plus là :</b> " + (comp.s.disparues.join(", ") || "aucune") }
+                                Bouton { compact: true; icone: "history"; text: "Relire le tirage précédent"; onClicked: page.choisir(comp.s.id) }
+                            }
+                        }
                         Flow {
                             width: parent.width; spacing: 11
                             Repeater {
@@ -96,8 +111,9 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true; spacing: 9
                     Bouton { principal: true; icone: "cartes"; text: "Rouvrir et poursuivre"; onClicked: racine.rouvrir(page.c.id) }
-                    Bouton { icone: "download"; text: "Exporter"; onClicked: { forceActiveFocus(); racine.exporter(page.c.id) } }
-                    Bouton { icone: "notebook-pen"; text: "Écrire au journal"; onClicked: racine.ecrireSur(page.c.id, page.c.question) }
+                    Bouton { icone: "rotate-ccw"; text: "Reprendre la question"; aide: "Nouveau tirage sur la même question, comparé à celui-ci"; onClicked: racine.reprendre(page.c.id) }
+                    BoutonIcone { icone: "download"; aide: "Exporter"; onClicked: { forceActiveFocus(); racine.exporter(page.c.id) } }
+                    BoutonIcone { icone: "notebook-pen"; aide: "Écrire au journal"; onClicked: racine.ecrireSur(page.c.id, page.c.question) }
                 }
             }
         }

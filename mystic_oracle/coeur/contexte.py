@@ -53,7 +53,7 @@ DETRESSE = re.compile(
     r"me faire du mal|disparaitre pour toujours")
 SANTE = re.compile(
     r"\b(maladie|cancer|tumeur|symptome\w*|diagnostic|enceinte|grossesse|operation|chirurg\w+|traitement|"
-    r"medicament\w*|depression|guerir|guerison|medecin|hopital|mourir|deces|mort)\b")
+    r"medicament\w*|sante|malad\w*|depression|guerir|guerison|medecin|hopital|mourir|deces|mort)\b")
 JURIDIQUE = re.compile(r"\b(proces|tribunal|avocat|juge|plainte|garde des enfants|prud'?hom\w*|divorce)\b")
 TIERS = re.compile(
     r"\b(que|qu'est-ce qu['e]?|est-ce qu['e]?)\s*(il|elle|mon ex|ma|mon)?\s*(pense|ressent|eprouve)|"

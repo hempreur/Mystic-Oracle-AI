@@ -11,6 +11,7 @@ mystic_oracle/
     tirages.py                méthodes, méthodes personnelles, calculs numérologiques
     session.py                mélange, coupe, sélection, compléments (aucun accès à la question)
     personne.py               profil : âge, étape de vie, repères de naissance, liens avec les cartes
+    suivi.py                  comparaison de deux tirages, cartes récurrentes
     contexte.py               domaine, forme et horizon de la question, recommandation, précautions
     regles.py                 associations, voisinages, contradictions, lecture sans IA
   ia/
@@ -20,9 +21,11 @@ mystic_oracle/
     materiel.py               mémoire, carte graphique, modèle conseillé
   stockage/                   SQLite, export PDF et texte, sauvegarde
   interface/                  objets exposés à QML (*_qt.py) et écrans (qml/)
+  systeme/                    rappel quotidien (Planificateur de tâches), recherche de mise à jour
+  rappel_quotidien.py         petite fenêtre du rappel (--rappel)
   data/                       base de connaissances au format JSON
   ressources/                 polices, pictogrammes, décors
-outils/                       génération des illustrations et des décors
+outils/                       génération des illustrations, des décors et des sons
 installation/                 PyInstaller, Inno Setup, script de compilation
 tests/                        tests automatisés
 ```
@@ -47,4 +50,7 @@ tests/                        tests automatisés
 - **Annulation** : elle ferme la connexion, ce qui arrête aussi le calcul du modèle.
 - **Fluidité** : réseau et IA s'exécutent dans des fils séparés. Le contrôle automatique mesure les blocages de l'interface.
 - **Transparence** : fenêtre sans bordure avec canal alpha. L'opacité se règle de 55 à 100 %.
+- **Instance unique** : un second lancement ou le rappel envoie la page voulue à la fenêtre ouverte (canal local QLocalServer).
+- **Suivi** : l'IA peut citer une carte du tirage précédent uniquement dans la rubrique de comparaison ; ailleurs, elle est retirée.
+- **Sons** : fichiers WAV synthétisés par `outils/sons.py`, lus par QSoundEffect. FFmpeg n'est pas livré.
 - **Mises à jour** : les données personnelles sont séparées du programme, et la base porte un numéro de version.

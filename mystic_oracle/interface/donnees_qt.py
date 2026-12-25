@@ -3,21 +3,27 @@
 from __future__ import annotations
 
 import sqlite3
+from datetime import date, timedelta
 from pathlib import Path
 
-from PySide6.QtCore import Property, QObject, Signal, Slot
+from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
+from PySide6.QtGui import QDesktopServices
 
 from .. import __version__
 from ..chemins import DONNEES, lire_json
 from ..coeur.cartes import DOMAINES, Bibliotheque, ErreurJeu
-from ..coeur.personne import profil, valider
-from ..coeur.regles import AVERTISSEMENT, NIVEAUX
-from ..coeur.session import ORIENTATIONS
-from ..coeur.tirages import CATEGORIES, ROLES, STATUTS, CatalogueTirages, ErreurTirage
+from ..coeur.contexte import analyser_question
+from ..coeur.personne import ACCORDS, FICHE, SITUATIONS, profil, valider, valider_fiche
+from ..coeur.regles import AVERTISSEMENT, NIVEAUX, analyser
+from ..coeur.session import ORIENTATIONS, CarteTiree, SessionTirage
+from ..coeur.suivi import comparer, recurrences
+from ..coeur.tirages import CATEGORIES, ROLES, STATUTS, CatalogueTirages, ErreurTirage, preparer
+from ..ia.consignes import STYLES
 from ..stockage.base import REGLAGES, Base
 from ..stockage.export import date_lisible, en_pdf, en_texte
 from ..stockage.sauvegarde import NOM_BASE, ErreurSauvegarde, restaurer, sauvegarder
-from .outils_qt import chemin_local, url
+from ..systeme import mises_a_jour, rappel
+from .outils_qt import Tache, chemin_local, url
 
 PAYS = lire_json(DONNEES / "pays.json")
 NOMS_DOMAINES_SOURCES = {s["id"]: s for s in lire_json(DONNEES / "sources.json")}
@@ -31,12 +37,15 @@ class Donnees(QObject):
     methodesChange = Signal()
     personneChange = Signal()  # émis aussi quand on confirme la personne déjà active
     personnesChange = Signal()
+    jourChange = Signal()
+    miseAJourChange = Signal()
     remplacees = Signal()  # une restauration a tout changé
     message = Signal(str, str)
 
     def __init__(self, dossier: Path, parent=None):
         super().__init__(parent)
         self.dossier = Path(dossier)
+        self._maj: dict = {"etat": "", "texte": "", "page": "", "nouvelle": False}
         self._ouvrir()
 
     def _ouvrir(self) -> None:
@@ -62,6 +71,9 @@ class Donnees(QObject):
     reglages = Property("QVariantMap", lambda self: self._reglages, notify=reglagesChange)
     niveaux = Property("QVariantList", lambda self: [{"id": k, "nom": v["nom"]} for k, v in NIVEAUX.items()], constant=True)
     orientations = Property("QVariantList", lambda self: [{"id": k, "nom": v} for k, v in ORIENTATIONS.items()], constant=True)
+    styles = Property("QVariantList", lambda self: [{"id": k, "nom": v[0]} for k, v in STYLES.items()], constant=True)
+    accords = Property("QVariantList", lambda self: [{"id": k, "nom": v} for k, v in ACCORDS.items()], constant=True)
+    situations = Property("QVariantList", lambda self: [{"id": k, "nom": v} for k, v in SITUATIONS.items()], constant=True)
     domaines = Property("QVariantList", lambda self: [{"id": k, "nom": v} for k, v in DOMAINES.items()], constant=True)
     roles = Property("QVariantList", lambda self: [{"id": k, "nom": v} for k, v in ROLES.items()], constant=True)
     version = Property(str, lambda self: __version__, constant=True)
@@ -98,11 +110,29 @@ class Donnees(QObject):
 
     @Slot(int, str, str, str, bool, result=bool)
     def enregistrerPersonne(self, identifiant: int, nom: str, naissance: str, pays: str, memoriser: bool) -> bool:
+        """Identité seule : la partie facultative de la fiche est conservée telle quelle."""
+        return self.enregistrerFiche(identifiant, {**self.fiche(identifiant), "nom": nom, "date": naissance, "pays": pays},
+                                     memoriser, True)
+
+    @Slot(int, result="QVariantMap")
+    def fiche(self, identifiant: int) -> dict:
+        """Fiche complète, coordonnées et notes comprises. Sert uniquement à l'affichage."""
+        p = self._passagere if identifiant == -1 else self.base.personne(identifiant)
+        return {**FICHE, **(p.get("fiche") or {}), **profil(p)} if p else {}
+
+    @Slot(int, "QVariantMap", bool, bool, result=bool)
+    def enregistrerFiche(self, identifiant: int, champs: dict, memoriser: bool, activer: bool) -> bool:
         try:
-            p = valider(nom, naissance, pays)
+            p = {**valider(champs.get("nom", ""), champs.get("date", ""), champs.get("pays", "")), "fiche": valider_fiche(champs)}
         except ErreurTirage as err:
             self.message.emit(str(err), "alerte")
             return False
+        if memoriser and not activer:
+            self.base.enregistrer_personne(p, identifiant)
+            self.personnesChange.emit()
+            if identifiant and identifiant == self._reglages["personne"]:
+                self.personneChange.emit()
+            return True
         if memoriser:
             self._passagere = {}
             self.regler("personne", self.base.enregistrer_personne(p, identifiant))
@@ -120,6 +150,51 @@ class Donnees(QObject):
         self._passagere = {}
         self.regler("personne", identifiant)
         self.personneChange.emit()
+
+    def personne_par_id(self, identifiant: int) -> dict:
+        p = self.base.personne(identifiant)
+        return profil(p) if p else {}
+
+    def reprendre_personne(self, identifiant: int, instantane: dict) -> None:
+        """Retrouve la personne d'une ancienne consultation, même si son profil n'a pas été mémorisé."""
+        if self.base.personne(identifiant or 0):
+            self.choisirPersonne(identifiant)
+        elif instantane:
+            self._passagere = {**valider(instantane["nom"], instantane["date"], instantane["pays"]), "id": -1,
+                               "fiche": valider_fiche(instantane)}
+            self.regler("personne", 0)
+            self.personneChange.emit()
+
+    @Slot(int, bool)
+    def supprimerFiche(self, identifiant: int, avec_consultations: bool) -> None:
+        self.base.supprimer_personne(identifiant, avec_consultations)
+        self.supprimerPersonne(identifiant)
+        self.historiqueChange.emit()
+
+    @Slot(int, result="QVariantMap")
+    def suiviPersonne(self, identifiant: int) -> dict:
+        """Consultations et cartes récurrentes d'une fiche."""
+        jeu, analyses = self.jeu, self.base.analyses_de(identifiant, 500)
+        retours = [{**r, "image": url(jeu.image(r["numero"])) if r["numero"] in jeu.cartes else ""}
+                   for r in recurrences(analyses)[:8]] if len(analyses) > 1 else []
+        return {"consultations": self._lignes(self.base.lister(personne=identifiant)), "retours": retours, "nombre": len(analyses)}
+
+    @Slot(int, str)
+    def exporterFiche(self, identifiant: int, adresse: str) -> None:
+        """Toutes les données d'une personne, pour répondre à sa demande d'accès."""
+        fiche = self.fiche(identifiant)
+        if not fiche:
+            return
+        lignes = ["FICHE DE " + fiche["nom"].upper(), f"Naissance : {fiche['date']}, {fiche['pays']}"]
+        noms = {"activite": "Activité", "residence": "Pays de résidence", "telephone": "Téléphone", "courriel": "Courriel", "notes": "Notes privées"}
+        lignes += [f"Accord : {ACCORDS[fiche['accord']]}", f"Situation : {SITUATIONS[fiche['situation']]}"]
+        lignes += [f"{nom} : {fiche[cle]}" for cle, nom in noms.items() if fiche[cle]]
+        textes = [en_texte(c) for x in self.base.lister(personne=identifiant, limite=100000) if (c := self.base.lire(x["id"]))]
+        jours = self.base.toutes_cartes_du_jour(identifiant)
+        if jours:
+            textes.append("CARTES DU JOUR\n" + "\n".join(f"{j['jour']} : lame {j['numero']}. {j['note']}" for j in jours))
+        contenu = "\n".join(lignes) + "\n\n" + ("\n" + "=" * 60 + "\n\n").join(textes)
+        self._ecrire(lambda f: f.write_text(contenu, encoding="utf-8-sig"), adresse, ".txt")
 
     @Slot(int)
     def supprimerPersonne(self, identifiant: int) -> None:
@@ -277,9 +352,14 @@ class Donnees(QObject):
     # --- historique
     @Slot(str, bool, result="QVariantList")
     def consultations(self, recherche: str, favoris: bool) -> list[dict]:
-        return [{**c, "date": date_lisible(c["cree_le"]), "favori": bool(c["favori"]),
+        return self._lignes(self.base.lister(recherche, favoris))
+
+    @staticmethod
+    def _lignes(consultations: list[dict]) -> list[dict]:
+        return [{**c, "date": date_lisible(c["cree_le"]), "favori": bool(c["favori"]), "suite_de": c["suite_de"] or 0,
+                 "personne_id": c["personne_id"] or 0,
                  "domaine": DOMAINES.get(c["domaine"], c["domaine"]), "cartes": ", ".join(c["cartes"])}
-                for c in self.base.lister(recherche, favoris)]
+                for c in consultations]
 
     @Slot(int, result="QVariantMap")
     def consultation(self, identifiant: int) -> dict:
@@ -293,7 +373,14 @@ class Donnees(QObject):
                   for x in c["analyse"]["cartes"]]
         from ..stockage.export import markdown_en_html
         p = c["analyse"].get("personne") or {}
-        return {"id": c["id"], "date": date_lisible(c["cree_le"]), "personne": f"{p['nom']}, {p['age_texte']}" if p else "", "question": c["question"], "methode": c["methode_nom"],
+        b = c["analyse"].get("partenaire") or {}
+        noms = " et ".join(f"{x['nom']}, {x['age_texte']}" for x in (p, b) if x)
+        precedente = self.base.lire(c["suite_de"]) if c["suite_de"] else None
+        suivi = {}
+        if precedente:
+            suivi = {**comparer(precedente["analyse"], c["analyse"], precedente["cree_le"], c["cree_le"]),
+                     "id": precedente["id"], "date": date_lisible(precedente["cree_le"])}
+        return {"suivi": suivi, "id": c["id"], "date": date_lisible(c["cree_le"]), "personne": noms, "question": c["question"], "methode": c["methode_nom"],
                 "domaine": DOMAINES.get(c["domaine"], ""), "favori": bool(c["favori"]), "notes": c["notes"],
                 "moteur": c["moteur"], "cartes": cartes, "html": markdown_en_html(c["interpretation"]),
                 "echanges": [{"role": e["role"], "texte": riche(e["texte"])} for e in c["echanges"]]}
@@ -334,6 +421,102 @@ class Donnees(QObject):
             if not cible.exists() or not cible.stat().st_size:
                 raise OSError("le PDF n'a pas pu être créé")
         self._ecrire(pdf, adresse, ".pdf")
+
+    # --- carte du jour
+    def _qui(self) -> int:
+        return max(0, self.personne_active().get("id", 0))
+
+    def _carte_qml(self, x: dict) -> dict:
+        jeu = self.bibliotheque.jeux.get(x["jeu"])
+        if jeu is None or x["numero"] not in jeu.cartes:
+            return {"jour": x["jour"], "numero": x["numero"], "nom": "Carte d'un jeu supprimé", "image": "", "envers": False, "note": x["note"]}
+        c = jeu.carte(x["numero"])
+        methode = preparer(self.tirages.obtenir("carte_du_jour"))
+        lue = analyser(jeu, methode, [CarteTiree(x["numero"], bool(x["envers"]), 1, "principale", 1)], analyser_question(""),
+                       self.personne_active())["cartes"][0]
+        return {"jour": x["jour"], "numero": x["numero"], "nom": c["nom"], "image": url(jeu.image(x["numero"])), "envers": bool(x["envers"]),
+                "texte": lue["texte"], "conseil": c["conseil"], "mots": ", ".join(c["mots_cles"]), "symbolique": c["symbolique"],
+                "note": x["note"]}
+
+    @Slot(str, result="QVariantMap")
+    def carteDuJour(self, jour: str) -> dict:
+        x = self.base.carte_du_jour(jour or date.today().isoformat(), self._qui())
+        return self._carte_qml(x) if x else {}
+
+    @Slot(result="QVariantMap")
+    def tirerCarteDuJour(self) -> dict:
+        """Une seule carte par jour et par personne, tirée au sort comme dans un tirage ordinaire."""
+        jour = date.today().isoformat()
+        if not self.base.carte_du_jour(jour, self._qui()):
+            s = SessionTirage(self.jeu, preparer(self.tirages.obtenir("carte_du_jour")), self.valeur("orientation"), None)
+            carte = s.choisir(s.hasard.randrange(s.restantes))
+            self.base.noter_carte_du_jour(jour, self._qui(), self.jeu.id, carte.numero, carte.envers)
+            self.jourChange.emit()
+        return self.carteDuJour(jour)
+
+    @Slot(str, str)
+    def noterJour(self, jour: str, note: str) -> None:
+        self.base.annoter_carte_du_jour(jour, self._qui(), note)
+
+    @Slot(int, result="QVariantMap")
+    def calendrier(self, decalage: int) -> dict:
+        """Mois affiché, sous forme de semaines complètes commençant le lundi."""
+        aujourdhui = date.today()
+        rang = aujourdhui.year * 12 + aujourdhui.month - 1 + decalage
+        premier = date(rang // 12, rang % 12 + 1, 1)
+        noms = ("Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre")
+        tirees = {x["jour"]: x for x in self.base.cartes_du_mois(premier.isoformat()[:7], self._qui())}
+        jours = []
+        for i in range(42):
+            j = premier + timedelta(days=i - premier.weekday())
+            x, jeu = tirees.get(j.isoformat()), None
+            if x:
+                jeu = self.bibliotheque.jeux.get(x["jeu"])
+            connue = bool(jeu and x["numero"] in jeu.cartes)
+            jours.append({"jour": j.isoformat(), "n": j.day, "dedans": j.month == premier.month, "aujourdhui": j == aujourdhui,
+                          "tiree": bool(x), "nom": jeu.carte(x["numero"])["nom"] if connue else "",
+                          "image": url(jeu.image(x["numero"])) if connue else "", "envers": bool(x and x["envers"])})
+        while not any(j["dedans"] for j in jours[-7:]):
+            del jours[-7:]
+        return {"titre": f"{noms[premier.month - 1]} {premier.year}", "jours": jours, "nombre": len(tirees)}
+
+    rappelDisponible = Property(bool, lambda self: rappel.disponible(), constant=True)
+
+    @Slot(bool, str, result=bool)
+    def programmerRappel(self, actif: bool, heure: str) -> bool:
+        try:
+            if actif:
+                rappel.activer(heure)
+            else:
+                rappel.desactiver()
+        except rappel.ErreurRappel as err:
+            self.message.emit(str(err), "alerte")
+            self.reglagesChange.emit()  # remet l'interrupteur dans sa vraie position
+            return False
+        self.regler("heure_rappel", heure if actif else self.valeur("heure_rappel"))
+        self.regler("rappel", actif)
+        self.message.emit(f"Rappel programmé chaque jour à {heure}." if actif else "Le rappel est retiré.", "succes")
+        return True
+
+    # --- mises à jour
+    miseAJour = Property("QVariantMap", lambda self: self._maj, notify=miseAJourChange)
+
+    @Slot()
+    def chercherMiseAJour(self) -> None:
+        if self._maj["etat"] == "recherche":
+            return
+        self._etat_maj(etat="recherche", texte="Recherche en cours", nouvelle=False)
+        Tache(self, lambda _: mises_a_jour.verifier(__version__), reussie=lambda r: self._etat_maj(etat="fait", **r),
+              echouee=lambda e: self._etat_maj(etat="erreur", nouvelle=False, texte=str(e) if isinstance(e, mises_a_jour.ErreurMiseAJour)
+                                               else "La recherche a échoué.")).lancer()
+
+    def _etat_maj(self, **valeurs) -> None:
+        self._maj = {**self._maj, **valeurs}
+        self.miseAJourChange.emit()
+
+    @Slot()
+    def ouvrirPageVersion(self) -> None:
+        QDesktopServices.openUrl(QUrl(mises_a_jour.PAGE + "/latest"))
 
     # --- journal
     @Slot(str, result="QVariantList")
@@ -382,6 +565,6 @@ class Donnees(QObject):
         self._ouvrir()
         for signal in (self.reglagesChange, self.jeuxChange, self.methodesChange, self.historiqueChange, self.journalChange,
                        self.personnesChange, self.personneChange,
-                       self.remplacees):
+                       self.jourChange, self.remplacees):
             signal.emit()
         self.message.emit("Vos données sont restaurées.", "succes")

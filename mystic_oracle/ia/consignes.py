@@ -24,6 +24,14 @@ Règles impératives :
 7. Tu personnalises la lecture avec la rubrique PERSONNE QUI CONSULTE : tu t'adresses à elle par le nom indiqué, une ou deux fois, et tu adaptes tes exemples et tes conseils à son âge et à son étape de vie. Tu n'utilises que ces informations : tu ne supposes ni son genre, ni sa situation familiale, ni son métier, ni sa religion, et tu ne tires aucun cliché de son âge ou de son pays. Si tu cites un repère de naissance, tu précises qu'il est symbolique. Ces informations n'ont eu aucune influence sur les cartes tirées.
 8. Tu écris en phrases complètes, sans tableau, sans émoji et sans préambule."""
 
+STYLES = {
+    "equilibre": ("Équilibré", "", 0.0),
+    "doux": ("Doux", "Style : douceur. Rassure, valorise les ressources, formule les difficultés avec délicatesse, sans les cacher.", 0.0),
+    "direct": ("Direct", "Style : franchise. Va droit au but, phrases courtes, points difficiles nommés clairement, sans dureté.", -0.2),
+    "poetique": ("Poétique", "Style : poésie. Images et rythme inspirés des symboles des cartes, tout en restant compréhensible.", 0.15),
+    "concret": ("Concret", "Style : concret. Peu de symboles, des exemples de la vie quotidienne et des actions réalisables cette semaine.", -0.2),
+}
+
 _TONS = {"favorable": "favorable", "neutre": "neutre", "defavorable": "difficile"}
 
 
@@ -33,7 +41,10 @@ def _personne(analyse: dict) -> list[str]:
         return []
     lignes = ["PERSONNE QUI CONSULTE :", f"- Nom à employer : {p['nom']}",
               f"- Âge : {p['age_texte']} ; étape de vie : {p['etape_nom']} (enjeu fréquent : {p['enjeu']})",
-              f"- Pays de naissance : {p['pays']} (origine seulement : la personne peut vivre ailleurs)",
+              f"- Pays de naissance : {p['pays']}" + (f" ; vit actuellement : {p['residence']}" if p.get("residence") else
+                                                       " (origine seulement : la personne peut vivre ailleurs)"),
+              *([f"- Situation affective indiquée : {p['situation_nom']}"] if p.get("situation_nom") else []),
+              *([f"- Activité indiquée : {p['activite']}"] if p.get("activite") else []),
               # Aucun nombre ici : lors des essais, les modèles leur inventaient une signification.
               f"- Repère symbolique de naissance, extérieur à l'oracle, à citer une seule fois au plus et seulement dans la rubrique "
               f"du profil : pour elle, l'année {p['annee_civile']} invite à {p['annee_theme']}",
@@ -43,6 +54,22 @@ def _personne(analyse: dict) -> list[str]:
     if p["mineur"]:
         lignes.append("- PERSONNE MINEURE : langage simple et rassurant, aucun contenu amoureux ou sexuel, les sentiments désignent "
                       "l'affection et l'amitié. Invite à parler des sujets importants à un adulte de confiance.")
+    b = analyse.get("partenaire")
+    if b:
+        lignes += ["SECONDE PERSONNE DU TIRAGE :", f"- {b['nom']}, {b['age_texte']}, {b['etape_nom']} (enjeu fréquent : {b['enjeu']})"
+                   + (f", activité : {b['activite']}" if b.get("activite") else ""),
+                   f"- Tu lis le LIEN entre {p['nom']} et {b['nom']}, avec la même attention pour les deux. Tu n'affirmes jamais ce que "
+                   f"{b['nom']} pense, ressent ou fera."]
+        if b["mineur"] or p["mineur"]:
+            lignes.append("- L'UNE DES DEUX PERSONNES EST MINEURE : lien familial, éducatif ou amical uniquement, aucune lecture amoureuse.")
+    s = analyse.get("suivi")
+    if s:
+        lignes += ["", f"SUIVI : même question posée auparavant ; nouveau tirage {s['delai']}. {s['phrase']}"]
+        lignes += [f"- {c['nom']} revient ({c['avant']} avant, {c['apres']} maintenant)" for c in s["communes"]]
+        if s.get("synthese"):
+            lignes.append(f"- Synthèse de la lecture précédente : {s['synthese']}")
+    for r in analyse.get("retours", [])[:3]:
+        lignes.append(f"- Carte récurrente : {r['nom']}, sortie {r['fois']} fois en {r['tirages']} tirages (hasard : environ {r['hasard']})")
     return [*lignes, ""]
 
 
@@ -83,11 +110,24 @@ def faits(analyse: dict, niveau: str) -> str:
     return "\n".join(lignes)
 
 
-def messages_interpretation(analyse: dict, niveau: str) -> list[dict]:
+def _rappel(analyse: dict, style: str) -> str:
+    p, consigne = analyse.get("personne"), STYLES.get(style, STYLES["equilibre"])[1]
+    if not p:
+        return consigne + " " if consigne else ""
+    accord = {
+        "feminin": "Accorde au féminin ce qui concerne la personne.", "masculin": "Accorde au masculin ce qui concerne la personne.",
+    }.get(p.get("accord", ""), "Emploie des tournures qui conviennent à une femme comme à un homme (« vous avez envie » plutôt que « vous êtes attiré »).")
+    couple = "" if p.get("situation") in ("couple", "marie") or analyse.get("partenaire") else "Ne suppose ni couple ni partenaire si la question n'en parle pas. "
+    return f"Vouvoie la personne du début à la fin. {accord} {couple}{consigne} "
+
+
+def messages_interpretation(analyse: dict, niveau: str, style: str = "equilibre") -> list[dict]:
     sections = sections_utiles(analyse, niveau)
     aide = {
         "reponse": "réponse directe et nuancée à la question" + (", adressée à la personne par son nom" if analyse.get("personne") else ""),
         "personnel": "ce que l'âge, l'étape de vie et les liens fournis changent à la lecture de CES cartes, en 3 à 5 phrases",
+        "deux": "ce que les deux profils ont en commun et de différent, à la lumière des cartes, en 3 à 5 phrases",
+        "suivi": "ce qui change et ce qui revient par rapport au tirage précédent, uniquement d'après la rubrique SUIVI",
         "cartes": "une puce par carte, commençant par le nom de la carte en gras, reliée à son emplacement et à la question",
         "associations": "ce que les cartes produisent ensemble, contradictions comprises",
         "situation": "le contexte présent", "favorables": "2 à 4 puces", "vigilance": "2 à 4 puces",
@@ -95,8 +135,7 @@ def messages_interpretation(analyse: dict, niveau: str) -> list[dict]:
         "temporalite": "uniquement à partir des repères fournis", "conseils": "2 à 4 pistes concrètes et réalistes",
         "synthese": "conclusion naturelle en 2 ou 3 phrases",
     }
-    rappel = ("Vouvoie la personne du début à la fin. Emploie des tournures qui conviennent à une femme comme à un homme (« vous avez envie » "
-              "plutôt que « vous êtes attiré »). Ne suppose ni couple ni partenaire si la question n'en parle pas. ") if analyse.get("personne") else ""
+    rappel = _rappel(analyse, style)
     plan = "\n".join(f"## {TITRES[s]}\n({aide[s]})" for s in sections)
     return [
         {"role": "system", "content": SYSTEME},
@@ -105,11 +144,12 @@ def messages_interpretation(analyse: dict, niveau: str) -> list[dict]:
     ]
 
 
-def messages_discussion(analyse: dict, interpretation: str, echanges: list[dict], demande: str, niveau: str) -> list[dict]:
+def messages_discussion(analyse: dict, interpretation: str, echanges: list[dict], demande: str, niveau: str,
+                        style: str = "equilibre") -> list[dict]:
     contexte = (f"{faits(analyse, niveau)}\n\nINTERPRÉTATION DÉJÀ DONNÉE :\n{interpretation[:6000]}\n\n"
                 "Réponds aux questions complémentaires sur CE tirage, en 60 à 200 mots, sans titres. "
                 "Si la personne veut une nouvelle carte, indique-lui le bouton « Carte complémentaire » : "
-                "toi, tu ne peux pas en tirer.")
+                f"toi, tu ne peux pas en tirer. {_rappel(analyse, style)}")
     messages = [{"role": "system", "content": f"{SYSTEME}\n\n{contexte}"}]
     messages += [{"role": e["role"], "content": e["texte"]} for e in echanges[-8:]]
     messages.append({"role": "user", "content": demande})

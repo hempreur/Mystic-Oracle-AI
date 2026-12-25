@@ -25,12 +25,16 @@ CREATE TABLE IF NOT EXISTS notes_cartes (
     jeu TEXT NOT NULL, numero INTEGER NOT NULL, texte TEXT NOT NULL, PRIMARY KEY (jeu, numero));
 CREATE TABLE IF NOT EXISTS personnes (
     id INTEGER PRIMARY KEY, nom TEXT NOT NULL, naissance TEXT NOT NULL, pays TEXT NOT NULL, cree_le TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS cartes_du_jour (
+    jour TEXT NOT NULL, personne INTEGER NOT NULL, jeu TEXT NOT NULL, numero INTEGER NOT NULL, envers INTEGER NOT NULL,
+    note TEXT NOT NULL DEFAULT '', PRIMARY KEY (jour, personne));
 CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
 """
 REGLAGES = {
     "animations": True, "historique": True, "transparence": 0.86, "jeu": "oracle61", "niveau": "standard",
     "orientation": "documentee", "utiliser_ia": True, "modele": "", "materiel": "auto", "port_ollama": 11434,
-    "temperature": 0.7, "contexte": 8192, "conserver_modele": "5m", "accueil_vu": False, "taille_texte": 1.0, "personne": 0,
+    "temperature": 0.7, "contexte": 8192, "conserver_modele": "5m", "accueil_vu": False, "taille_texte": 1.0, "personne": 0, "style": "equilibre",
+    "effets_sonores": True, "ambiance": "aucune", "volume": 0.5, "decor": "auto", "rappel": False, "heure_rappel": "08:30",
 }
 _JSON = ("methode", "tirees", "analyse", "echanges")
 _MODIFIABLES = {"interpretation", "niveau", "moteur", "notes", "favori", "tirees", "analyse", "echanges"}
@@ -58,8 +62,20 @@ class Base:
         self.cx.execute("PRAGMA secure_delete = ON")
         self.cx.execute("PRAGMA foreign_keys = ON")
         self.cx.executescript(SCHEMA)
+        self._ajouter_colonne("personnes", "fiche", "TEXT NOT NULL DEFAULT '{}'")
+        self._ajouter_colonne("consultations", "suite_de", "INTEGER")
+        if self._ajouter_colonne("consultations", "personne_id", "INTEGER"):
+            # Rattache les consultations de la version 1.1 aux profils encore présents.
+            self.cx.execute("UPDATE consultations SET personne_id = json_extract(analyse, '$.personne.id') "
+                            "WHERE json_extract(analyse, '$.personne.id') IN (SELECT id FROM personnes)")
         self.cx.execute(f"PRAGMA user_version = {VERSION}")
         self.cx.commit()
+
+    def _ajouter_colonne(self, table: str, nom: str, genre: str) -> bool:
+        if nom in {x["name"] for x in self.cx.execute(f"PRAGMA table_info({table})")}:
+            return False
+        self.cx.execute(f"ALTER TABLE {table} ADD COLUMN {nom} {genre}")
+        return True
 
     def fermer(self) -> None:
         self.cx.close()
@@ -67,11 +83,11 @@ class Base:
     # Consultations
     def ajouter(self, c: dict) -> int:
         valeurs = {"cree_le": maintenant(), "interpretation": "", "notes": "", "echanges": [], "moteur": "",
-                   "favori": 0, **c}
+                   "favori": 0, "personne_id": None, "suite_de": None, **c}
         for champ in _JSON:
             valeurs[champ] = json.dumps(valeurs[champ], ensure_ascii=False)
         colonnes = ("cree_le", "question", "domaine", "methode_id", "methode_nom", "jeu", "mode", "methode", "tirees",
-                    "analyse", "interpretation", "niveau", "moteur", "echanges", "notes", "favori")
+                    "analyse", "interpretation", "niveau", "moteur", "echanges", "notes", "favori", "personne_id", "suite_de")
         with self.cx:
             curseur = self.cx.execute(
                 f"INSERT INTO consultations ({','.join(colonnes)}) VALUES ({','.join('?' * len(colonnes))})",
@@ -95,14 +111,15 @@ class Base:
             resultat[champ] = json.loads(resultat[champ])
         return resultat
 
-    def lister(self, recherche: str = "", favoris: bool = False, limite: int = 500) -> list[dict]:
+    def lister(self, recherche: str = "", favoris: bool = False, limite: int = 500, personne: int = 0) -> list[dict]:
         motif = _echapper(recherche.strip())
         lignes = self.cx.execute(
-            "SELECT id, cree_le, question, methode_nom, domaine, favori, moteur, tirees, analyse, notes "
+            "SELECT id, cree_le, question, methode_nom, suite_de, personne_id, domaine, favori, moteur, tirees, analyse, notes "
             "FROM consultations WHERE (question LIKE ? ESCAPE '\\' OR methode_nom LIKE ? ESCAPE '\\' "
             "OR interpretation LIKE ? ESCAPE '\\' OR notes LIKE ? ESCAPE '\\' "
             "OR json_extract(analyse, '$.personne.nom') LIKE ? ESCAPE '\\') AND (? = 0 OR favori = 1) "
-            "ORDER BY cree_le DESC, id DESC LIMIT ?", (*[motif] * 5, int(favoris), limite)).fetchall()
+            "AND (? = 0 OR personne_id = ?) "
+            "ORDER BY cree_le DESC, id DESC LIMIT ?", (*[motif] * 5, int(favoris), personne, personne, limite)).fetchall()
         resultat = []
         for ligne in lignes:
             element = dict(ligne)
@@ -115,6 +132,7 @@ class Base:
 
     def supprimer(self, identifiant: int) -> None:
         with self.cx:
+            self.cx.execute("UPDATE consultations SET suite_de = NULL WHERE suite_de = ?", (identifiant,))
             self.cx.execute("DELETE FROM consultations WHERE id = ?", (identifiant,))
         self.cx.execute("VACUUM")
 
@@ -125,21 +143,57 @@ class Base:
 
     # Personnes qui consultent
     def personnes(self) -> list[dict]:
-        return [dict(x) for x in self.cx.execute("SELECT id, nom, naissance, pays FROM personnes ORDER BY nom COLLATE NOCASE, id")]
+        return [{**dict(x), "fiche": json.loads(x["fiche"])} for x in self.cx.execute(
+            "SELECT id, nom, naissance, pays, fiche, cree_le FROM personnes ORDER BY nom COLLATE NOCASE, id")]
+
+    def personne(self, identifiant: int) -> dict:
+        return next((p for p in self.personnes() if p["id"] == identifiant), {})
 
     def enregistrer_personne(self, p: dict, identifiant: int = 0) -> int:
+        fiche = json.dumps(p.get("fiche") or {}, ensure_ascii=False)
         with self.cx:
             if identifiant > 0:
-                self.cx.execute("UPDATE personnes SET nom = ?, naissance = ?, pays = ? WHERE id = ?",
-                                (p["nom"], p["naissance"], p["pays"], identifiant))
+                self.cx.execute("UPDATE personnes SET nom = ?, naissance = ?, pays = ?, fiche = ? WHERE id = ?",
+                                (p["nom"], p["naissance"], p["pays"], fiche, identifiant))
                 return identifiant
-            return self.cx.execute("INSERT INTO personnes (nom, naissance, pays, cree_le) VALUES (?, ?, ?, ?)",
-                                   (p["nom"], p["naissance"], p["pays"], maintenant())).lastrowid
+            return self.cx.execute("INSERT INTO personnes (nom, naissance, pays, fiche, cree_le) VALUES (?, ?, ?, ?, ?)",
+                                   (p["nom"], p["naissance"], p["pays"], fiche, maintenant())).lastrowid
 
-    def supprimer_personne(self, identifiant: int) -> None:
+    def supprimer_personne(self, identifiant: int, avec_consultations: bool = False) -> None:
         with self.cx:
+            if avec_consultations:
+                self.cx.execute("DELETE FROM consultations WHERE personne_id = ?", (identifiant,))
+                self.cx.execute("UPDATE consultations SET suite_de = NULL WHERE suite_de NOT IN (SELECT id FROM consultations)")
+            self.cx.execute("UPDATE consultations SET personne_id = NULL WHERE personne_id = ?", (identifiant,))
+            self.cx.execute("DELETE FROM cartes_du_jour WHERE personne = ?", (identifiant,))
             self.cx.execute("DELETE FROM personnes WHERE id = ?", (identifiant,))
         self.cx.execute("VACUUM")
+
+    def analyses_de(self, personne: int, limite: int = 12, sauf: int = 0) -> list[dict]:
+        """Analyses les plus récentes d'une personne, de la plus récente à la plus ancienne."""
+        return [json.loads(x["analyse"]) for x in self.cx.execute(
+            "SELECT analyse FROM consultations WHERE personne_id = ? AND id != ? ORDER BY cree_le DESC, id DESC LIMIT ?", (personne, sauf, limite))]
+
+    # Carte du jour
+    def carte_du_jour(self, jour: str, personne: int) -> dict | None:
+        x = self.cx.execute("SELECT * FROM cartes_du_jour WHERE jour = ? AND personne = ?", (jour, personne)).fetchone()
+        return dict(x) if x else None
+
+    def noter_carte_du_jour(self, jour: str, personne: int, jeu: str, numero: int, envers: bool) -> None:
+        with self.cx:  # la première carte tirée est la bonne : on ne la remplace pas
+            self.cx.execute("INSERT OR IGNORE INTO cartes_du_jour (jour, personne, jeu, numero, envers) VALUES (?, ?, ?, ?, ?)",
+                            (jour, personne, jeu, numero, int(envers)))
+
+    def annoter_carte_du_jour(self, jour: str, personne: int, note: str) -> None:
+        with self.cx:
+            self.cx.execute("UPDATE cartes_du_jour SET note = ? WHERE jour = ? AND personne = ?", (note, jour, personne))
+
+    def toutes_cartes_du_jour(self, personne: int) -> list[dict]:
+        return [dict(x) for x in self.cx.execute("SELECT * FROM cartes_du_jour WHERE personne = ? ORDER BY jour", (personne,))]
+
+    def cartes_du_mois(self, mois: str, personne: int) -> list[dict]:
+        return [dict(x) for x in self.cx.execute(
+            "SELECT * FROM cartes_du_jour WHERE personne = ? AND jour LIKE ? ORDER BY jour", (personne, f"{mois}-%"))]
 
     # Journal
     def ecrire_journal(self, titre: str, texte: str, humeur: str = "", identifiant: int | None = None,

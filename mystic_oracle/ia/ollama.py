@@ -65,8 +65,10 @@ class ClientOllama:
     def _requete(self, methode: str, chemin: str, corps: dict | None = None, delai: float = 5,
                  annulation: Annulation | None = None) -> tuple[http.client.HTTPConnection, http.client.HTTPResponse]:
         connexion = http.client.HTTPConnection(self.hote, self.port, timeout=delai)
+        etabli = False
         try:
             connexion.connect()
+            etabli = True
             if annulation:
                 annulation.suivre(connexion.sock)
             donnees = json.dumps(corps).encode() if corps is not None else None
@@ -76,7 +78,8 @@ class ClientOllama:
             connexion.close()
             if annulation and annulation.active:
                 raise Annulee from err
-            if isinstance(err, TimeoutError):
+            # Sous Windows, un port local fermé fait expirer la connexion au lieu de la refuser.
+            if etabli and isinstance(err, TimeoutError):
                 raise ErreurIA("Ollama n'a pas répondu à temps.") from err
             raise ErreurIA("Ollama n'est pas démarré sur cet ordinateur.") from err
         if reponse.status >= 400:

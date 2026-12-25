@@ -1,0 +1,65 @@
+# Guide utilisateur
+
+## Faire un tirage
+
+1. Dans **Nouveau tirage**, écrivez votre question. Le logiciel reconnaît le domaine et propose une méthode.
+2. Gardez la méthode proposée ou choisissez-en une dans la liste. Un point doré signale une méthode documentée, un point
+   violet une méthode créée pour le logiciel.
+3. **Mélangez** et **coupez** si vous le souhaitez : le paquet est déjà mélangé au départ.
+4. Choisissez vos cartes dans l'éventail (clic, ou flèches puis Entrée). La molette fait défiler l'éventail.
+   **Automatique** tire au hasard les cartes manquantes.
+5. **Retournez** les cartes, puis cliquez sur **Interpréter**. Le bouton devient **Arrêter** pendant la rédaction.
+
+Certaines méthodes demandent une information : date de naissance (numérologique), prénom et nom (chiffre cosmique),
+prénom, ou nombre de cartes (tirage libre). Dans la méthode des six, la carte placée au centre dépend du domaine.
+
+### Avec un vrai jeu de cartes
+
+Choisissez **Jeu réel**, puis saisissez vos cartes dans l'ordre des emplacements. Une carte déjà posée disparaît de la liste.
+
+## Lire le résultat
+
+- **Interprétation** : la lecture, en quatre niveaux (rapide, standard, approfondie, expert).
+- **Détails du tirage** : tonalités, associations, contradictions et règles. Un clic sur une association l'éclaire sur le plateau.
+- **Discussion** : posez vos questions complémentaires. Les nouvelles cartes tirées y sont signalées.
+- **Carte complémentaire** et **Recouvrir** ajoutent une carte sur l'emplacement sélectionné. Cliquez ensuite sur
+  **Actualiser** pour en tenir compte.
+
+Un clic sur une carte retournée l'agrandit.
+
+## Installer l'IA locale
+
+1. **Paramètres > IA locale > Télécharger Ollama**, puis installez-le.
+2. De retour dans le logiciel, choisissez un modèle. Sa taille, sa licence et la mémoire nécessaire sont affichées avant
+   le téléchargement, qui peut être interrompu puis repris.
+3. Internet n'est plus nécessaire ensuite.
+
+| Problème | Solution |
+|---|---|
+| « Mémoire insuffisante » | Choisissez un modèle plus léger, ou le mode *Processeur*. |
+| Première réponse lente | Le modèle se charge. Augmentez la durée de maintien en mémoire. |
+| Voyant gris « Règles locales » | Ollama est arrêté ou aucun modèle n'est installé : ouvrez *Paramètres > IA locale*. |
+
+Les règles de vérification retirent toute phrase citant une carte absente du tirage, et vous en avertissent. Une IA peut
+malgré tout se tromper : ses textes restent des pistes de réflexion.
+
+## Vos données
+
+Elles se trouvent dans `%LOCALAPPDATA%\MysticOracleAI`. **Paramètres > Données et vie privée** permet de désactiver
+l'historique, de sauvegarder, de restaurer ou de tout supprimer. Les fichiers ne sont pas chiffrés : toute personne ayant
+accès à votre session Windows peut les lire. La désinstallation demande si vous souhaitez aussi les effacer.
+
+## Personnaliser
+
+- **Bibliothèque > Modifier** : réécrivez les textes d'une carte. L'original reste récupérable.
+- **Paramètres > Mes méthodes** : créez une disposition en faisant glisser les emplacements.
+- **Bibliothèque > Importer** : ajoutez un jeu. Le format est décrit dans `BASE-DE-CONNAISSANCES.md`.
+
+## Raccourcis
+
+`F11` : plein écran. `Ctrl+N` : nouveau tirage. `Tab` : passer d'une commande à l'autre.
+
+## À savoir
+
+Les cartes n'annoncent rien de certain et ne remplacent ni un médecin, ni un juriste, ni un conseiller financier. Si une
+question exprime une détresse, le logiciel n'interprète pas le tirage et indique des numéros d'aide.

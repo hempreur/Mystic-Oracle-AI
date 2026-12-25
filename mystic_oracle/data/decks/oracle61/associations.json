@@ -1,0 +1,960 @@
+{
+ "paires": [
+  {
+   "cartes": [
+    27,
+    6
+   ],
+   "tonalite": "favorable",
+   "texte": "Un message ou un appel qui touche le cœur : la parole relance le lien.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    20
+   ],
+   "tonalite": "favorable",
+   "texte": "Une relation qui se concrétise et se fête : la joie rejoint l'engagement.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    23,
+    40
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Des démarches liées au travail : dossier, examen ou concours à préparer.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    19,
+    61
+   ],
+   "tonalite": "favorable",
+   "texte": "De l'argent lié à un écrit important : contrat, vente ou transmission.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    34,
+    21
+   ],
+   "tonalite": "favorable",
+   "texte": "Une petite rentrée d'argent à court terme.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    10,
+    37
+   ],
+   "tonalite": "favorable",
+   "texte": "Un voyage de détente, tourné vers la mer et le repos.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    42,
+    22
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un choix à faire, que l'intuition peut éclairer.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    53,
+    60
+   ],
+   "tonalite": "favorable",
+   "texte": "Une dispute suivie d'un apaisement : la réconciliation reste possible.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    32,
+    5
+   ],
+   "tonalite": "defavorable",
+   "texte": "Des rumeurs qui circulent dans l'entourage ou la vie sociale.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    13,
+    18
+   ],
+   "tonalite": "favorable",
+   "texte": "Un changement heureux : un projet voit le jour.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    26,
+    19
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une période de manque matériel, à traverser avec prudence.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    58,
+    13
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une page se tourne et laisse place au renouveau.",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    2
+   ],
+   "tonalite": "favorable",
+   "texte": "Un attachement intense et sincère, qui a de quoi durer.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    3
+   ],
+   "tonalite": "favorable",
+   "texte": "Un sentiment qui renaît, une rencontre prometteuse.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    1
+   ],
+   "tonalite": "favorable",
+   "texte": "Un amour heureux, qui s'affirme au grand jour.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    4
+   ],
+   "tonalite": "favorable",
+   "texte": "Une passion partagée qui cherche à fonder un foyer.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    8
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un amour qui évolue lentement et demande de la patience.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    14
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une personne du passé ou à distance occupe les pensées.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    15
+   ],
+   "tonalite": "contextuelle",
+   "texte": "L'affection et l'attirance physique se répondent.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    24
+   ],
+   "tonalite": "favorable",
+   "texte": "Un amour qui s'épanouit.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    25
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un sentiment qui s'affirme avec certitude.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    28
+   ],
+   "tonalite": "favorable",
+   "texte": "Un geste d'amour sincère.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    29
+   ],
+   "tonalite": "favorable",
+   "texte": "Un engagement ou une réconciliation fondés sur l'entraide.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    30
+   ],
+   "tonalite": "favorable",
+   "texte": "Une relation équilibrée entre donner et recevoir.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    31
+   ],
+   "tonalite": "favorable",
+   "texte": "Un amour fidèle et constant.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    32
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une jalousie ou une parole extérieure vient troubler le lien.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    34
+   ],
+   "tonalite": "favorable",
+   "texte": "Un couple qui prépare un projet par de petits efforts.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    36
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une hésitation du cœur, un attachement divisé.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    37
+   ],
+   "tonalite": "favorable",
+   "texte": "Une parenthèse amoureuse ou des retrouvailles.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    38
+   ],
+   "tonalite": "favorable",
+   "texte": "Un amour solide, appelé à durer.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    39
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une relation usée par la méfiance.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    40
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une union qui passe par des formalités.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    41
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une étape affective à situer en hiver.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    43
+   ],
+   "tonalite": "favorable",
+   "texte": "Une entente harmonieuse et délicate.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    44
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une union qui prend un cadre officiel, ou un besoin d'équité.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    53
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une dispute amoureuse, un froid à dissiper.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    57
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une relation sincère si la liberté de chacun est respectée.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    58
+   ],
+   "tonalite": "defavorable",
+   "texte": "La fin d'une étape amoureuse.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    59
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une confiance à vérifier avant de s'engager.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    60
+   ],
+   "tonalite": "favorable",
+   "texte": "Une réconciliation, un amour apaisé.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    6,
+    61
+   ],
+   "tonalite": "favorable",
+   "texte": "Un engagement mis par écrit ou officialisé.",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "cartes": [
+    1,
+    56
+   ],
+   "tonalite": "favorable",
+   "texte": "La réussite s'inscrit dans la durée : l'éclat repose sur des bases solides.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    1,
+    23
+   ],
+   "tonalite": "favorable",
+   "texte": "Le travail accompli devient visible et peut être reconnu.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    23,
+    29
+   ],
+   "tonalite": "favorable",
+   "texte": "Une collaboration utile : les compétences se complètent.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    23,
+    56
+   ],
+   "tonalite": "favorable",
+   "texte": "Une progression professionnelle, étape par étape.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    23,
+    9
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un effort réel dont les résultats tardent à se voir.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    23,
+    53
+   ],
+   "tonalite": "defavorable",
+   "texte": "Un désaccord dans le cadre du travail.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    23,
+    18
+   ],
+   "tonalite": "favorable",
+   "texte": "Un projet professionnel prend naissance.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    19,
+    30
+   ],
+   "tonalite": "favorable",
+   "texte": "Une transaction ou une vente à conclure avec mesure.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    19,
+    59
+   ],
+   "tonalite": "defavorable",
+   "texte": "Un risque de perte : vérifiez les accès, les offres et les signatures.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    19,
+    32
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une offre à vérifier : tout n'est pas dit sur l'aspect financier.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    19,
+    23
+   ],
+   "tonalite": "favorable",
+   "texte": "Un revenu lié au travail, une rémunération à faire valoir.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    44,
+    40
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une procédure à documenter avec soin.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    44,
+    61
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un écrit fait foi : l'accord se règle dans les formes.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    27,
+    61
+   ],
+   "tonalite": "favorable",
+   "texte": "Une nouvelle officielle, par écrit.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    27,
+    9
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Une réponse attendue, mais retardée.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    4,
+    54
+   ],
+   "tonalite": "favorable",
+   "texte": "Un foyer au calme, une vie familiale apaisée.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    4,
+    53
+   ],
+   "tonalite": "defavorable",
+   "texte": "Une tension au sein du foyer.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    36,
+    60
+   ],
+   "tonalite": "favorable",
+   "texte": "Une peine qui s'apaise.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    36,
+    17
+   ],
+   "tonalite": "favorable",
+   "texte": "Une solitude accompagnée : un soutien discret existe.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    12,
+    32
+   ],
+   "tonalite": "defavorable",
+   "texte": "Hostilité et paroles trompeuses se renforcent : la distance protège.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    8,
+    17
+   ],
+   "tonalite": "favorable",
+   "texte": "La peine est réelle, mais une protection l'adoucit.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    8,
+    1
+   ],
+   "tonalite": "favorable",
+   "texte": "La clarté revient progressivement après un chagrin.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    42,
+    57
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un choix qui engage votre indépendance.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    42,
+    11
+   ],
+   "tonalite": "favorable",
+   "texte": "Le courage de trancher.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    31,
+    59
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Il faut distinguer l'ami fidèle de celui qui profite.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    31,
+    29
+   ],
+   "tonalite": "favorable",
+   "texte": "Une solidarité à toute épreuve.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    13,
+    10
+   ],
+   "tonalite": "favorable",
+   "texte": "Un changement profond, accompagné d'un nouveau cap.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    26,
+    60
+   ],
+   "tonalite": "favorable",
+   "texte": "Après le manque, un apaisement.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    35,
+    54
+   ],
+   "tonalite": "favorable",
+   "texte": "Un repos au calme favorise le retour de l'équilibre.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    38,
+    7
+   ],
+   "tonalite": "favorable",
+   "texte": "Un hasard heureux qui peut devenir une occasion durable.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    2,
+    60
+   ],
+   "tonalite": "favorable",
+   "texte": "La douceur et la paix se confirment l'une l'autre.",
+   "statut": "personnalisee",
+   "sources": []
+  },
+  {
+   "cartes": [
+    16,
+    10
+   ],
+   "tonalite": "contextuelle",
+   "texte": "Un déplacement à préparer avec soin.",
+   "statut": "personnalisee",
+   "sources": []
+  }
+ ],
+ "modificateurs": [
+  {
+   "carte": 25,
+   "effet": "amplifie",
+   "texte": "renforce ce que disent ses voisines, dans un sens comme dans l'autre",
+   "statut": "documentee",
+   "sources": [
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "carte": 1,
+   "effet": "adoucit",
+   "texte": "éclaire et adoucit les cartes difficiles qui l’entourent",
+   "statut": "documentee",
+   "sources": [
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "carte": 17,
+   "effet": "adoucit",
+   "texte": "protège et adoucit les cartes difficiles qui l’entourent",
+   "statut": "documentee",
+   "sources": [
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "carte": 12,
+   "effet": "assombrit",
+   "texte": "durcit le climat des cartes voisines",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "carte": 32,
+   "effet": "assombrit",
+   "texte": "jette un doute sur les cartes voisines",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "carte": 9,
+   "effet": "ralentit",
+   "texte": "ralentit ce qu’annoncent ses voisines, sans l’annuler",
+   "statut": "documentee",
+   "sources": [
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "carte": 16,
+   "effet": "ralentit",
+   "texte": "invite à la prudence sur ce qu’annoncent ses voisines",
+   "statut": "documentee",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "carte": 21,
+   "effet": "date",
+   "texte": "situe ses voisines dans le mois qui vient",
+   "statut": "documentee",
+   "sources": [
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "carte": 3,
+   "effet": "date",
+   "texte": "situe ses voisines au printemps, ou sur environ trois mois",
+   "statut": "documentee",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  },
+  {
+   "carte": 24,
+   "effet": "date",
+   "texte": "situe ses voisines en été, ou sur environ trois mois",
+   "statut": "documentee",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  },
+  {
+   "carte": 55,
+   "effet": "date",
+   "texte": "situe ses voisines en automne, ou sur environ trois mois",
+   "statut": "documentee",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  },
+  {
+   "carte": 41,
+   "effet": "date",
+   "texte": "situe ses voisines en hiver, ou sur environ trois mois",
+   "statut": "documentee",
+   "sources": [
+    "S1",
+    "S2"
+   ]
+  }
+ ],
+ "saisons": {
+  "cartes": [
+   3,
+   24,
+   55,
+   41
+  ],
+  "regle": "Selon S1, des saisons qui se suivent cumulent leur durée : une saison vaut environ trois mois, deux saisons six mois, trois saisons neuf mois, quatre un an au moins.",
+  "sources": [
+   "S1"
+  ]
+ },
+ "cartes_theme": {
+  "travail": 23,
+  "sentiments": 6,
+  "famille": 4,
+  "finances": 19,
+  "examens": 40,
+  "justice": 44,
+  "sante": 33,
+  "sources": [
+   "S8",
+   "S9"
+  ]
+ }
+}

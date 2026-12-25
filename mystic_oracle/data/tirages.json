@@ -1,0 +1,2142 @@
+{
+ "format": 1,
+ "tirages": [
+  {
+   "id": "carte_du_jour",
+   "nom": "Carte du jour",
+   "categorie": "rapide",
+   "statut": "variante",
+   "sources": [
+    "S4"
+   ],
+   "description": "Une seule lame pour donner une couleur à la journée.",
+   "regle": "La carte se lit comme un thème de réflexion pour la journée, pas comme un événement annoncé.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": false,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Le thème du jour",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "une_carte",
+   "nom": "Tirage à une carte",
+   "categorie": "rapide",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Une réponse brève à une question simple.",
+   "regle": "La carte répond directement à la question posée.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Réponse",
+     "role": "synthese",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "oui_non",
+   "nom": "Oui / Non / Incertain (3 cartes)",
+   "categorie": "rapide",
+   "statut": "variante",
+   "sources": [
+    "S4"
+   ],
+   "description": "Trois lames dont on compare la tonalité.",
+   "regle": "Majorité favorable : plutôt oui. Majorité défavorable : plutôt non. Sinon, la réponse reste incertaine.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Premier indice",
+     "role": "indice",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Deuxième indice",
+     "role": "indice",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Troisième indice",
+     "role": "indice",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    }
+   ],
+   "mode": "oui_non"
+  },
+  {
+   "id": "oui_non_7",
+   "nom": "Méthode de la question (7 cartes)",
+   "categorie": "rapide",
+   "statut": "documentee",
+   "sources": [
+    "S1",
+    "S5",
+    "S8"
+   ],
+   "description": "La réponse oui ou non en sept lames alignées.",
+   "regle": "Majorité de cartes positives : oui. Majorité négative : non. Majorité neutre : question à reformuler. Égalité : stagnation.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Indice 1",
+     "role": "indice",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Indice 2",
+     "role": "indice",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Indice 3",
+     "role": "indice",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Indice 4",
+     "role": "indice",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Indice 5",
+     "role": "indice",
+     "x": 4,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Indice 6",
+     "role": "indice",
+     "x": 5,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Indice 7",
+     "role": "indice",
+     "x": 6,
+     "y": 0,
+     "description": ""
+    }
+   ],
+   "mode": "oui_non"
+  },
+  {
+   "id": "trois_cartes",
+   "nom": "Tirage à trois cartes",
+   "categorie": "rapide",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "La situation, ce qui agit, la direction.",
+   "regle": "Lecture de gauche à droite.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "La situation",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Ce qui agit",
+     "role": "dominante",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "La direction conseillée",
+     "role": "conseil",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "passe_present_futur",
+   "nom": "Passé / Présent / Futur",
+   "categorie": "rapide",
+   "statut": "documentee",
+   "sources": [
+    "S4"
+   ],
+   "description": "Trois lames pour suivre une évolution.",
+   "regle": "Lecture chronologique, de gauche à droite.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Passé",
+     "role": "passe",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Présent",
+     "role": "situation",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Futur proche",
+     "role": "futur",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "croix",
+   "nom": "Tirage en croix",
+   "categorie": "traditionnel",
+   "statut": "variante",
+   "sources": [
+    "S4",
+    "S11"
+   ],
+   "description": "Cinq lames en croix autour de la situation actuelle.",
+   "regle": "Le centre donne le thème ; les branches montrent l'origine, l'évolution, la tendance et le conseil. Les rôles des branches varient selon les sources : cette disposition est celle retenue pour l'application.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Situation actuelle",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Passé / Influences",
+     "role": "passe",
+     "x": -1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Évolution",
+     "role": "evolution",
+     "x": 0,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Futur / Tendances",
+     "role": "futur",
+     "x": 1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Conseil",
+     "role": "conseil",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "croix_consultant",
+   "nom": "Méthode de la croix (portrait de vie)",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S5",
+    "S7"
+   ],
+   "description": "Une croix qui dresse un état des lieux de la personne plutôt qu'une aide à la décision.",
+   "regle": "Centre : le consultant. Haut : objectifs. Gauche : vie affective et familiale. Droite : vie professionnelle. Bas : conclusion.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Le consultant",
+     "role": "soi",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Objectifs et projets",
+     "role": "evolution",
+     "x": 0,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Vie affective et familiale",
+     "role": "situation",
+     "x": -1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Vie professionnelle",
+     "role": "situation",
+     "x": 1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Conclusion",
+     "role": "synthese",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    }
+   ],
+   "domaines_positions": {
+    "3": "sentiments",
+    "4": "travail"
+   }
+  },
+  {
+   "id": "methode_six",
+   "nom": "Méthode des six",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "description": "Une carte thème au centre, puis six lames pour une question précise.",
+   "regle": "La carte thème est choisie selon le domaine et retirée du jeu. 1 : situation présente. 2 : situation future. 3 : ce qui est favorable ou non. 4, 5 et 6 : le résultat, lu comme un ensemble.",
+   "domaine": null,
+   "carte_theme": true,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Situation présente",
+     "role": "situation",
+     "x": -1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Situation future",
+     "role": "futur",
+     "x": 1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Aspect favorable ou non",
+     "role": "favorable",
+     "x": 0,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Résultat (1)",
+     "role": "synthese",
+     "x": -1.3,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Résultat (2)",
+     "role": "synthese",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Résultat (3)",
+     "role": "synthese",
+     "x": 1.3,
+     "y": 1,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "methode_seize",
+   "nom": "Méthode des seize",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S7",
+    "S9"
+   ],
+   "description": "Un carré de seize lames, pour une vue d'ensemble.",
+   "regle": "Lecture ligne par ligne, puis colonne par colonne. Les sources n'attribuent aucun rôle individuel aux seize emplacements : l'application n'en invente pas.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Ligne 1, colonne 1",
+     "role": "ligne",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Ligne 1, colonne 2",
+     "role": "ligne",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ligne 1, colonne 3",
+     "role": "ligne",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Ligne 1, colonne 4",
+     "role": "ligne",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Ligne 2, colonne 1",
+     "role": "ligne",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Ligne 2, colonne 2",
+     "role": "ligne",
+     "x": 1,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Ligne 2, colonne 3",
+     "role": "ligne",
+     "x": 2,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 8,
+     "titre": "Ligne 2, colonne 4",
+     "role": "ligne",
+     "x": 3,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 9,
+     "titre": "Ligne 3, colonne 1",
+     "role": "ligne",
+     "x": 0,
+     "y": 2,
+     "description": ""
+    },
+    {
+     "n": 10,
+     "titre": "Ligne 3, colonne 2",
+     "role": "ligne",
+     "x": 1,
+     "y": 2,
+     "description": ""
+    },
+    {
+     "n": 11,
+     "titre": "Ligne 3, colonne 3",
+     "role": "ligne",
+     "x": 2,
+     "y": 2,
+     "description": ""
+    },
+    {
+     "n": 12,
+     "titre": "Ligne 3, colonne 4",
+     "role": "ligne",
+     "x": 3,
+     "y": 2,
+     "description": ""
+    },
+    {
+     "n": 13,
+     "titre": "Ligne 4, colonne 1",
+     "role": "ligne",
+     "x": 0,
+     "y": 3,
+     "description": ""
+    },
+    {
+     "n": 14,
+     "titre": "Ligne 4, colonne 2",
+     "role": "ligne",
+     "x": 1,
+     "y": 3,
+     "description": ""
+    },
+    {
+     "n": 15,
+     "titre": "Ligne 4, colonne 3",
+     "role": "ligne",
+     "x": 2,
+     "y": 3,
+     "description": ""
+    },
+    {
+     "n": 16,
+     "titre": "Ligne 4, colonne 4",
+     "role": "ligne",
+     "x": 3,
+     "y": 3,
+     "description": ""
+    }
+   ],
+   "lecture": "grille"
+  },
+  {
+   "id": "astrologique",
+   "nom": "Tirage astrologique",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S7",
+    "S9"
+   ],
+   "description": "Une lame par maison astrologique, puis une treizième pour la surprise.",
+   "regle": "Chaque carte se lit dans le domaine de sa maison. La treizième carte, celle de la surprise, est mentionnée par S7. Les intitulés des maisons suivent l'usage astrologique courant.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Maison I : personnalité",
+     "role": "soi",
+     "x": -2.75,
+     "y": -0.0,
+     "description": "",
+     "court": "Personnalité"
+    },
+    {
+     "n": 2,
+     "titre": "Maison II : ressources",
+     "role": "situation",
+     "x": -2.382,
+     "y": -1.15,
+     "description": "",
+     "court": "Ressources"
+    },
+    {
+     "n": 3,
+     "titre": "Maison III : communication",
+     "role": "situation",
+     "x": -1.375,
+     "y": -1.992,
+     "description": "",
+     "court": "Communication"
+    },
+    {
+     "n": 4,
+     "titre": "Maison IV : foyer",
+     "role": "situation",
+     "x": 0.0,
+     "y": -2.3,
+     "description": "",
+     "court": "Foyer"
+    },
+    {
+     "n": 5,
+     "titre": "Maison V : amours et créativité",
+     "role": "situation",
+     "x": 1.375,
+     "y": -1.992,
+     "description": "",
+     "court": "Amours"
+    },
+    {
+     "n": 6,
+     "titre": "Maison VI : travail quotidien",
+     "role": "situation",
+     "x": 2.382,
+     "y": -1.15,
+     "description": "",
+     "court": "Travail quotidien"
+    },
+    {
+     "n": 7,
+     "titre": "Maison VII : unions et associations",
+     "role": "situation",
+     "x": 2.75,
+     "y": -0.0,
+     "description": "",
+     "court": "Unions"
+    },
+    {
+     "n": 8,
+     "titre": "Maison VIII : transformations",
+     "role": "situation",
+     "x": 2.382,
+     "y": 1.15,
+     "description": "",
+     "court": "Transformations"
+    },
+    {
+     "n": 9,
+     "titre": "Maison IX : horizons lointains",
+     "role": "situation",
+     "x": 1.375,
+     "y": 1.992,
+     "description": "",
+     "court": "Horizons lointains"
+    },
+    {
+     "n": 10,
+     "titre": "Maison X : carrière",
+     "role": "situation",
+     "x": 0.0,
+     "y": 2.3,
+     "description": "",
+     "court": "Carrière"
+    },
+    {
+     "n": 11,
+     "titre": "Maison XI : amitiés et projets",
+     "role": "situation",
+     "x": -1.375,
+     "y": 1.992,
+     "description": "",
+     "court": "Amitiés"
+    },
+    {
+     "n": 12,
+     "titre": "Maison XII : vie intérieure",
+     "role": "situation",
+     "x": -2.382,
+     "y": 1.15,
+     "description": "",
+     "court": "Vie intérieure"
+    },
+    {
+     "n": 13,
+     "titre": "La surprise",
+     "role": "dominante",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    }
+   ],
+   "domaines_positions": {
+    "1": "general",
+    "2": "finances",
+    "3": "relations",
+    "4": "famille",
+    "5": "sentiments",
+    "6": "travail",
+    "7": "sentiments",
+    "8": "spirituel",
+    "9": "spirituel",
+    "10": "travail",
+    "11": "relations",
+    "12": "spirituel"
+   }
+  },
+  {
+   "id": "numerologique",
+   "nom": "Tirage numérologique",
+   "categorie": "traditionnel",
+   "statut": "variante",
+   "sources": [
+    "S7",
+    "S9"
+   ],
+   "description": "Le nombre de lames dépend du chemin de vie, calculé sur la date de naissance.",
+   "regle": "Principe documenté : nombre de cartes issu du chemin de vie, sans rôle par emplacement. Le calcul exact du livret n'a pas pu être vérifié : l'application additionne les chiffres de la date et réduit entre 1 et 9, en conservant 11 et 22.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": "chemin_de_vie",
+   "recouvrement": true,
+   "complement": true,
+   "positions": []
+  },
+  {
+   "id": "chiffre_cosmique",
+   "nom": "Tirage du chiffre cosmique",
+   "categorie": "traditionnel",
+   "statut": "variante",
+   "sources": [
+    "S7",
+    "S9"
+   ],
+   "description": "Le nombre de lames dépend de la valeur des lettres du prénom et du nom.",
+   "regle": "Principe documenté, sans rôle par emplacement. Le calcul exact du livret n'a pas pu être vérifié : l'application utilise la table A=1 à I=9 (pythagoricienne) et réduit entre 1 et 9, en conservant 11 et 22.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": "chiffre_cosmique",
+   "recouvrement": true,
+   "complement": true,
+   "positions": []
+  },
+  {
+   "id": "lineaire_5",
+   "nom": "Tirage linéaire à cinq cartes",
+   "categorie": "traditionnel",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Cinq lames lues comme une phrase.",
+   "regle": "Lecture de gauche à droite ; chaque carte est colorée par ses voisines.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Origine",
+     "role": "passe",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Situation",
+     "role": "situation",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Point central",
+     "role": "dominante",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Évolution",
+     "role": "evolution",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Aboutissement",
+     "role": "synthese",
+     "x": 4,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "lineaire_7",
+   "nom": "Tirage linéaire à sept cartes",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S5"
+   ],
+   "description": "Sept lames pour explorer un domaine défini à l'avance.",
+   "regle": "1 à 3 : situation actuelle. 4 et 5 : évolution. 6 : élément dominant. 7 : conclusion.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Situation actuelle (1)",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Situation actuelle (2)",
+     "role": "situation",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Situation actuelle (3)",
+     "role": "situation",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Évolution (1)",
+     "role": "evolution",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Évolution (2)",
+     "role": "evolution",
+     "x": 4,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Élément dominant",
+     "role": "dominante",
+     "x": 5,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Conclusion",
+     "role": "synthese",
+     "x": 6,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "personnalite",
+   "nom": "Tirage de personnalité",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S1"
+   ],
+   "description": "Cinq lames alignées pour esquisser un tempérament.",
+   "regle": "Les cinq cartes se lisent ensemble. Les sources ne donnent pas de rôle aux emplacements. Il s'agit d'un portrait symbolique, pas d'une évaluation psychologique.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Trait 1",
+     "role": "trait",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Trait 2",
+     "role": "trait",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Trait 3",
+     "role": "trait",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Trait 4",
+     "role": "trait",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Trait 5",
+     "role": "trait",
+     "x": 4,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "prenom",
+   "nom": "Tirage du prénom",
+   "categorie": "traditionnel",
+   "statut": "documentee",
+   "sources": [
+    "S8"
+   ],
+   "description": "Autant de lames que de lettres dans le prénom.",
+   "regle": "Chaque carte correspond à une lettre. Ce tirage décrit symboliquement une personnalité et n'annonce pas d'événement.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": "prenom",
+   "recouvrement": true,
+   "complement": true,
+   "positions": []
+  },
+  {
+   "id": "pyramide_6",
+   "nom": "Pyramide à six cartes",
+   "categorie": "approfondi",
+   "statut": "documentee",
+   "sources": [
+    "S11"
+   ],
+   "description": "Trois niveaux : la situation, les contraintes, le résultat.",
+   "regle": "Base : situation actuelle. Deuxième niveau : contraintes et paramètres. Sommet : résultat.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Base 1 : situation actuelle",
+     "role": "situation",
+     "x": -1.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Base 2 : situation actuelle",
+     "role": "situation",
+     "x": 0.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Base 3 : situation actuelle",
+     "role": "situation",
+     "x": 1.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Contraintes et paramètres 1",
+     "role": "obstacle",
+     "x": -0.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Contraintes et paramètres 2",
+     "role": "obstacle",
+     "x": 0.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Sommet : conclusion",
+     "role": "synthese",
+     "x": 0.0,
+     "y": -2,
+     "description": ""
+    }
+   ],
+   "lecture": "pyramide"
+  },
+  {
+   "id": "pyramide_15",
+   "nom": "Pyramide à quinze cartes",
+   "categorie": "approfondi",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Cinq niveaux, sur le modèle de la grande pyramide.",
+   "regle": "Adaptation de la pyramide à 28 cartes : la base décrit le présent, les étages l'évolution, le sommet la conclusion.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Base 1 : situation actuelle",
+     "role": "situation",
+     "x": -2.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Base 2 : situation actuelle",
+     "role": "situation",
+     "x": -1.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Base 3 : situation actuelle",
+     "role": "situation",
+     "x": 0.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Base 4 : situation actuelle",
+     "role": "situation",
+     "x": 1.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Base 5 : situation actuelle",
+     "role": "situation",
+     "x": 2.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Étage 2, carte 1 : évolution",
+     "role": "evolution",
+     "x": -1.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Étage 2, carte 2 : évolution",
+     "role": "evolution",
+     "x": -0.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 8,
+     "titre": "Étage 2, carte 3 : évolution",
+     "role": "evolution",
+     "x": 0.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 9,
+     "titre": "Étage 2, carte 4 : évolution",
+     "role": "evolution",
+     "x": 1.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 10,
+     "titre": "Étage 3, carte 1 : évolution",
+     "role": "evolution",
+     "x": -1.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 11,
+     "titre": "Étage 3, carte 2 : évolution",
+     "role": "evolution",
+     "x": 0.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 12,
+     "titre": "Étage 3, carte 3 : évolution",
+     "role": "evolution",
+     "x": 1.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 13,
+     "titre": "Étage 4, carte 1 : évolution",
+     "role": "evolution",
+     "x": -0.5,
+     "y": -3,
+     "description": ""
+    },
+    {
+     "n": 14,
+     "titre": "Étage 4, carte 2 : évolution",
+     "role": "evolution",
+     "x": 0.5,
+     "y": -3,
+     "description": ""
+    },
+    {
+     "n": 15,
+     "titre": "Sommet : conclusion",
+     "role": "synthese",
+     "x": 0.0,
+     "y": -4,
+     "description": ""
+    }
+   ],
+   "lecture": "pyramide"
+  },
+  {
+   "id": "pyramide_28",
+   "nom": "Pyramide à vingt-huit cartes",
+   "categorie": "approfondi",
+   "statut": "documentee",
+   "sources": [
+    "S10",
+    "S11"
+   ],
+   "description": "La grande pyramide de sept étages.",
+   "regle": "Base de sept cartes : présent et événements proches. Étages : évolution. Sommet : conclusion.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Base 1 : situation actuelle",
+     "role": "situation",
+     "x": -3.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Base 2 : situation actuelle",
+     "role": "situation",
+     "x": -2.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Base 3 : situation actuelle",
+     "role": "situation",
+     "x": -1.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Base 4 : situation actuelle",
+     "role": "situation",
+     "x": 0.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Base 5 : situation actuelle",
+     "role": "situation",
+     "x": 1.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Base 6 : situation actuelle",
+     "role": "situation",
+     "x": 2.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Base 7 : situation actuelle",
+     "role": "situation",
+     "x": 3.0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 8,
+     "titre": "Étage 2, carte 1 : évolution",
+     "role": "evolution",
+     "x": -2.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 9,
+     "titre": "Étage 2, carte 2 : évolution",
+     "role": "evolution",
+     "x": -1.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 10,
+     "titre": "Étage 2, carte 3 : évolution",
+     "role": "evolution",
+     "x": -0.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 11,
+     "titre": "Étage 2, carte 4 : évolution",
+     "role": "evolution",
+     "x": 0.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 12,
+     "titre": "Étage 2, carte 5 : évolution",
+     "role": "evolution",
+     "x": 1.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 13,
+     "titre": "Étage 2, carte 6 : évolution",
+     "role": "evolution",
+     "x": 2.5,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 14,
+     "titre": "Étage 3, carte 1 : évolution",
+     "role": "evolution",
+     "x": -2.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 15,
+     "titre": "Étage 3, carte 2 : évolution",
+     "role": "evolution",
+     "x": -1.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 16,
+     "titre": "Étage 3, carte 3 : évolution",
+     "role": "evolution",
+     "x": 0.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 17,
+     "titre": "Étage 3, carte 4 : évolution",
+     "role": "evolution",
+     "x": 1.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 18,
+     "titre": "Étage 3, carte 5 : évolution",
+     "role": "evolution",
+     "x": 2.0,
+     "y": -2,
+     "description": ""
+    },
+    {
+     "n": 19,
+     "titre": "Étage 4, carte 1 : évolution",
+     "role": "evolution",
+     "x": -1.5,
+     "y": -3,
+     "description": ""
+    },
+    {
+     "n": 20,
+     "titre": "Étage 4, carte 2 : évolution",
+     "role": "evolution",
+     "x": -0.5,
+     "y": -3,
+     "description": ""
+    },
+    {
+     "n": 21,
+     "titre": "Étage 4, carte 3 : évolution",
+     "role": "evolution",
+     "x": 0.5,
+     "y": -3,
+     "description": ""
+    },
+    {
+     "n": 22,
+     "titre": "Étage 4, carte 4 : évolution",
+     "role": "evolution",
+     "x": 1.5,
+     "y": -3,
+     "description": ""
+    },
+    {
+     "n": 23,
+     "titre": "Étage 5, carte 1 : évolution",
+     "role": "evolution",
+     "x": -1.0,
+     "y": -4,
+     "description": ""
+    },
+    {
+     "n": 24,
+     "titre": "Étage 5, carte 2 : évolution",
+     "role": "evolution",
+     "x": 0.0,
+     "y": -4,
+     "description": ""
+    },
+    {
+     "n": 25,
+     "titre": "Étage 5, carte 3 : évolution",
+     "role": "evolution",
+     "x": 1.0,
+     "y": -4,
+     "description": ""
+    },
+    {
+     "n": 26,
+     "titre": "Étage 6, carte 1 : évolution",
+     "role": "evolution",
+     "x": -0.5,
+     "y": -5,
+     "description": ""
+    },
+    {
+     "n": 27,
+     "titre": "Étage 6, carte 2 : évolution",
+     "role": "evolution",
+     "x": 0.5,
+     "y": -5,
+     "description": ""
+    },
+    {
+     "n": 28,
+     "titre": "Sommet : conclusion",
+     "role": "synthese",
+     "x": 0.0,
+     "y": -6,
+     "description": ""
+    }
+   ],
+   "lecture": "pyramide"
+  },
+  {
+   "id": "libre",
+   "nom": "Tirage libre",
+   "categorie": "approfondi",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Vous choisissez le nombre de lames, sans rôle imposé.",
+   "regle": "Les cartes se lisent dans l'ordre et par voisinage.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": "libre",
+   "recouvrement": true,
+   "complement": true,
+   "positions": []
+  },
+  {
+   "id": "complementaires",
+   "nom": "Tirage avec cartes complémentaires",
+   "categorie": "approfondi",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Trois lames, puis autant de compléments que nécessaire.",
+   "regle": "Une carte complémentaire précise ou nuance la carte à laquelle elle est rattachée ; elle ne l'annule pas. La fonction est aussi disponible dans les autres tirages.",
+   "domaine": null,
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "La situation",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "La difficulté",
+     "role": "obstacle",
+     "x": 1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "La ressource",
+     "role": "favorable",
+     "x": 2.6,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "amour",
+   "nom": "Amour et sentiments",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Faire le point sur votre vie affective.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "sentiments",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Votre état affectif",
+     "role": "soi",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Ce qui nourrit votre cœur",
+     "role": "favorable",
+     "x": -1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ce qui le freine",
+     "role": "obstacle",
+     "x": 1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Ce qui évolue",
+     "role": "evolution",
+     "x": 0,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Conseil du cœur",
+     "role": "conseil",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "couple",
+   "nom": "Couple et relations",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Comprendre la dynamique entre deux personnes.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "sentiments",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Vous",
+     "role": "soi",
+     "x": -1.5,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "L’autre, tel que vous le percevez",
+     "role": "autre",
+     "x": 1.5,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ce qui vous relie",
+     "role": "favorable",
+     "x": 0,
+     "y": -0.6,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Ce qui vous éloigne",
+     "role": "obstacle",
+     "x": 0,
+     "y": 0.6,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Évolution possible",
+     "role": "evolution",
+     "x": -1.5,
+     "y": -1.1,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Conseil pour la relation",
+     "role": "conseil",
+     "x": 1.5,
+     "y": -1.1,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Synthèse",
+     "role": "synthese",
+     "x": 0,
+     "y": 1.75,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "rencontre",
+   "nom": "Rencontre amoureuse",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Explorer votre disponibilité à une rencontre.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "sentiments",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Votre disponibilité",
+     "role": "soi",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Ce qui vous ouvre",
+     "role": "favorable",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ce qui vous retient",
+     "role": "obstacle",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Le climat à venir",
+     "role": "futur",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Conseil",
+     "role": "conseil",
+     "x": 4,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "travail",
+   "nom": "Travail et carrière",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Situer votre parcours professionnel.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "travail",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Situation professionnelle",
+     "role": "situation",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Vos atouts",
+     "role": "favorable",
+     "x": -1.3,
+     "y": 0.5,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Les freins",
+     "role": "obstacle",
+     "x": 1.3,
+     "y": 0.5,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Évolution possible",
+     "role": "evolution",
+     "x": -1.3,
+     "y": -0.6,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Élément clé",
+     "role": "dominante",
+     "x": 1.3,
+     "y": -0.6,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Conseil",
+     "role": "conseil",
+     "x": 0,
+     "y": -1.1,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "finances",
+   "nom": "Finances",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Réfléchir à votre rapport aux ressources.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "finances",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Situation matérielle",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Ce qui soutient",
+     "role": "favorable",
+     "x": 1,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ce qui fragilise",
+     "role": "obstacle",
+     "x": 2,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Tendance",
+     "role": "evolution",
+     "x": 0.5,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Conseil de prudence",
+     "role": "conseil",
+     "x": 1.5,
+     "y": 1,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "famille",
+   "nom": "Famille",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Lire le climat du foyer.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "famille",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Le climat familial",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Votre place",
+     "role": "soi",
+     "x": -1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ce qui unit",
+     "role": "favorable",
+     "x": 0,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Ce qui divise",
+     "role": "obstacle",
+     "x": 1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Vers l’apaisement",
+     "role": "conseil",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "evolution",
+   "nom": "Évolution personnelle",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Éclairer un chemin intérieur.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "spirituel",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "D’où vous venez",
+     "role": "passe",
+     "x": 0,
+     "y": 1.2,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Où vous en êtes",
+     "role": "situation",
+     "x": 1,
+     "y": 0.8,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Ce qui vous freine",
+     "role": "obstacle",
+     "x": 2,
+     "y": 0.4,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Ce qui vous porte",
+     "role": "favorable",
+     "x": 3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Prochaine étape",
+     "role": "evolution",
+     "x": 4,
+     "y": -0.4,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Ce qui s’ouvre",
+     "role": "synthese",
+     "x": 5,
+     "y": -0.8,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "choix",
+   "nom": "Choix entre deux situations",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Comparer deux options.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "general",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Vous face au choix",
+     "role": "soi",
+     "x": 0,
+     "y": 1.1,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Option A : ses atouts",
+     "role": "option_a",
+     "x": -1.9,
+     "y": 0.55,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Option A : ses limites",
+     "role": "option_a_limite",
+     "x": -1.9,
+     "y": -0.5,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Option B : ses atouts",
+     "role": "option_b",
+     "x": 1.9,
+     "y": 0.55,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Option B : ses limites",
+     "role": "option_b_limite",
+     "x": 1.9,
+     "y": -0.5,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Critère décisif",
+     "role": "conseil",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "projet",
+   "nom": "Projet personnel",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Évaluer l'élan et les appuis d'un projet.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "general",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Le projet",
+     "role": "situation",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Ses fondations",
+     "role": "passe",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Vos ressources",
+     "role": "favorable",
+     "x": -1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Les obstacles",
+     "role": "obstacle",
+     "x": 1.3,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Prochaine étape",
+     "role": "conseil",
+     "x": -1.3,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Évolution possible",
+     "role": "evolution",
+     "x": 0,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Aboutissement",
+     "role": "synthese",
+     "x": 1.3,
+     "y": -1,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "id": "generale",
+   "nom": "Consultation générale",
+   "categorie": "thematique",
+   "statut": "personnalisee",
+   "sources": [],
+   "description": "Une vue d'ensemble des grands domaines de vie.",
+   "regle": "Méthode créée pour Mystic Oracle AI. Chaque carte se lit selon son emplacement.",
+   "domaine": "general",
+   "carte_theme": false,
+   "variable": null,
+   "recouvrement": true,
+   "complement": true,
+   "positions": [
+    {
+     "n": 1,
+     "titre": "Vous",
+     "role": "soi",
+     "x": 0,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 2,
+     "titre": "Vie affective",
+     "role": "situation",
+     "x": -1.3,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 3,
+     "titre": "Vie professionnelle",
+     "role": "situation",
+     "x": 1.3,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 4,
+     "titre": "Finances",
+     "role": "situation",
+     "x": -1.3,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 5,
+     "titre": "Famille",
+     "role": "situation",
+     "x": 1.3,
+     "y": 1,
+     "description": ""
+    },
+    {
+     "n": 6,
+     "titre": "Ce qui vous soutient",
+     "role": "favorable",
+     "x": -2.6,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 7,
+     "titre": "Point de vigilance",
+     "role": "obstacle",
+     "x": 2.6,
+     "y": 0,
+     "description": ""
+    },
+    {
+     "n": 8,
+     "titre": "Évolution",
+     "role": "evolution",
+     "x": 0,
+     "y": -1,
+     "description": ""
+    },
+    {
+     "n": 9,
+     "titre": "Synthèse",
+     "role": "synthese",
+     "x": 0,
+     "y": 1,
+     "description": ""
+    }
+   ],
+   "domaines_positions": {
+    "2": "sentiments",
+    "3": "travail",
+    "4": "finances",
+    "5": "famille"
+   }
+  }
+ ]
+}

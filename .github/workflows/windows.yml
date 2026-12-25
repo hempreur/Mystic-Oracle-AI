@@ -1,0 +1,133 @@
+name: Tests et installateur Windows
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  construire:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - name: Tests automatisés
+        run: python -m pytest -q
+      - name: Compilation de l'exécutable
+        run: pyinstaller installation/mystic_oracle.spec --noconfirm --log-level WARN
+      - name: Création de l'installateur
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y; if ($LASTEXITCODE) { exit 1 } }
+          $v = python -c "import mystic_oracle; print(mystic_oracle.__version__)"
+          & $iscc /Qp "/DVersion=$v" installation\installateur.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem dist\*.exe | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Tee-Object dist\SHA256.txt
+      - name: Installation, contrôle de l'application installée
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist\*-Installation.exe).FullName
+          $p = Start-Process $setup "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER","/LOG=$pwd\installation.log" -PassThru -Wait
+          if ($p.ExitCode) { Get-Content installation.log -Tail 40; exit 1 }
+          $exe = "$env:LOCALAPPDATA\Programs\Mystic Oracle AI\MysticOracleAI.exe"
+          "EXE=$exe" >> $env:GITHUB_ENV
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Mystic Oracle AI.lnk")) { throw "Raccourci absent" }
+          $p = Start-Process $exe "--autotest","$pwd\controle" -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); throw "Contrôle trop long" }
+          Get-Content controle\rapport.json -Encoding utf8
+          if ($p.ExitCode) { exit 1 }
+      - name: Fenêtre translucide sur le bureau
+        shell: pwsh
+        run: |
+          $p = Start-Process $env:EXE -PassThru
+          Start-Sleep 14
+          if ($p.HasExited) { throw "L'application s'est fermée" }
+          python -c "from PIL import ImageGrab; ImageGrab.grab().save('controle/00-bureau.png')"
+          $p.CloseMainWindow() | Out-Null
+          if (-not $p.WaitForExit(10000)) { $p.Kill(); throw "L'application ne se ferme pas" }
+          Get-Content "$env:LOCALAPPDATA\MysticOracleAI\journal-technique.log" -ErrorAction SilentlyContinue
+      - name: Désinstallation
+        shell: pwsh
+        run: |
+          $dossier = Split-Path $env:EXE
+          Start-Process "$dossier\unins000.exe" "/VERYSILENT","/SUPPRESSMSGBOXES" -Wait
+          Start-Sleep 4
+          if (Test-Path $env:EXE) { throw "L'exécutable est toujours présent" }
+          if (-not (Test-Path "$env:LOCALAPPDATA\MysticOracleAI")) { throw "Les données personnelles devaient être conservées" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MysticOracleAI-Installation
+          path: |
+            dist/*-Installation.exe
+            dist/SHA256.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controle
+          path: controle
+
+  ia-reelle:
+    needs: construire
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MysticOracleAI-Installation
+      - name: Installation d'Ollama et d'un modèle
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/ollama/ollama/releases/latest/download/ollama-windows-amd64.zip -OutFile o.zip
+          Expand-Archive o.zip ollama
+          "$pwd\ollama" >> $env:GITHUB_PATH
+          Start-Process ollama\ollama.exe serve -WindowStyle Hidden
+          Start-Sleep 6
+          & ollama\ollama.exe pull qwen3:4b
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Process ollama* | Stop-Process -Force
+      - name: Lecture générée par l'application installée
+        shell: pwsh
+        env:
+          MYSTIC_AUTOTEST_MODELE: qwen3:4b
+        run: |
+          Start-Process (Get-ChildItem *-Installation.exe).FullName "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER" -Wait
+          # Ollama est arrêté : l'application doit le démarrer elle-même.
+          $p = Start-Process "$env:LOCALAPPDATA\Programs\Mystic Oracle AI\MysticOracleAI.exe" "--autotest","$pwd\controle-ia" -PassThru
+          if (-not $p.WaitForExit(2700000)) { $p.Kill(); throw "Contrôle trop long" }
+          Get-Content controle-ia\rapport.json -Encoding utf8
+          if ($p.ExitCode) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controle-ia
+          path: controle-ia
+
+  publier:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [construire, ia-reelle]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MysticOracleAI-Installation
+      - run: gh release create "$GITHUB_REF_NAME" *-Installation.exe SHA256.txt --repo "$GITHUB_REPOSITORY" --title "Mystic Oracle AI $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "S1",
+  "titre": "Tout savoir sur l'Oracle Gé et ses prédictions",
+  "editeur": "mon-horoscope-du-jour.com",
+  "url": "https://www.mon-horoscope-du-jour.com/tarots/oracles/oracle-ge.htm",
+  "usage": "Mots-clés des 61 lames, orientation, saisons, liste des tirages"
+ },
+ {
+  "id": "S2",
+  "titre": "Oracle Gé : tirage et sens des 61 cartes",
+  "editeur": "tarot.fr",
+  "url": "https://www.tarot.fr/tarots/les-incontournables/l-oracle-ge",
+  "usage": "Noms des lames, mots-clés, orientation, tranches d’âge des personnages"
+ },
+ {
+  "id": "S3",
+  "titre": "Oracle Gé : comment lire les combinaisons de cartes",
+  "editeur": "tarot.fr",
+  "url": "https://www.tarot.fr/blog/oracle-ge-combinaisons-de-cartes",
+  "usage": "Douze associations, règles de voisinage"
+ },
+ {
+  "id": "S4",
+  "titre": "Tirage Oracle Gé : croix, 7 cartes, amour, prénom, Oui / Non",
+  "editeur": "infinita-corse-voyance.com",
+  "url": "https://infinita-corse-voyance.com/tirage-oracle-ge-gratuit/",
+  "usage": "Associations de la lame 6, positions de certains tirages"
+ },
+ {
+  "id": "S5",
+  "titre": "Origines, méthodes de tirages et signification des cartes de l’Oracle Gé",
+  "editeur": "horoscope.fr",
+  "url": "https://www.horoscope.fr/blog/loracle-ge",
+  "usage": "Méthodes de la croix, du domaine concerné et de la question"
+ },
+ {
+  "id": "S6",
+  "titre": "L’oracle Gé, voyance et oracle de Gérard Barbier",
+  "editeur": "spiritisme.e-monsite.com",
+  "url": "https://spiritisme.e-monsite.com/pages/divination/oracle-ge/",
+  "usage": "Recoupement des significations"
+ },
+ {
+  "id": "S7",
+  "titre": "Review : L’Oracle Gé de Gérard Barbier",
+  "editeur": "tarotquest.co",
+  "url": "https://www.tarotquest.co/fr/review-030-oracle-ge-gerard-barbier.html",
+  "usage": "Contenu du livret : six méthodes, rôle des positions"
+ },
+ {
+  "id": "S8",
+  "titre": "Tirage de l’Oracle de Gé",
+  "editeur": "tarot-ana.fr",
+  "url": "https://www.tarot-ana.fr/tarot-gratuit/oracle-de-belline/oracle-de-ge-gratuit/",
+  "usage": "Méthode des six, tirage du prénom, tirage oui-non en 7 cartes"
+ },
+ {
+  "id": "S9",
+  "titre": "Oracle Gé : les tirages",
+  "editeur": "kartomanta.com",
+  "url": "https://www.kartomanta.com/tirages-oracle-ge",
+  "usage": "Principe des méthodes numérologique, cosmique, astrologique, des seize"
+ },
+ {
+  "id": "S10",
+  "titre": "Tirage pyramide (forum)",
+  "editeur": "oracle-ge.com",
+  "url": "http://www.oracle-ge.com/forum/viewtopic.php?t=11532",
+  "usage": "Pyramide de 28 cartes : base, étages, sommet (extrait consulté)"
+ },
+ {
+  "id": "S11",
+  "titre": "Oracle : comment tirer les cartes ?",
+  "editeur": "imaginonsdemain.fr",
+  "url": "https://imaginonsdemain.fr/oracle-comment-tirer-cartes/",
+  "usage": "Petite et grande pyramide"
+ },
+ {
+  "id": "REF",
+  "titre": "Le Grand Livre de l’Oracle Gé",
+  "editeur": "Gérard Barbier, éditions Trajectoire",
+  "url": "",
+  "usage": "Ouvrage de référence. NON consulté directement : à acquérir pour vérifier ou compléter les règles. Aucun texte n'en est reproduit."
+ }
+]

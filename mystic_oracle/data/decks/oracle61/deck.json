@@ -1,0 +1,2481 @@
+{
+ "format": 1,
+ "id": "oracle61",
+ "nom": "Oracle des 61 lames",
+ "description": "Jeu original inspiré de la structure de l'Oracle Gé (61 lames). Illustrations et textes originaux ; numérotation, noms et mots-clés issus des sources citées.",
+ "version": "1.0",
+ "licence": "Textes et illustrations originaux du projet Mystic Oracle AI",
+ "dos": "dos.png",
+ "categories": {
+  "elements": "Astres et éléments",
+  "coeur": "Cœur et attachements",
+  "saisons": "Saisons",
+  "maison": "Foyer",
+  "lieux": "Lieux et déplacements",
+  "evenements": "Événements",
+  "epreuves": "Épreuves",
+  "rythme": "Rythme et mouvement",
+  "forces": "Forces et réussite",
+  "esprit": "Esprit et intuition",
+  "matiere": "Travail et matière",
+  "messages": "Écrits et formalités",
+  "sante": "Soin et équilibre",
+  "personnages": "Personnages"
+ },
+ "cartes": [
+  {
+   "id": "carte-01",
+   "numero": 1,
+   "nom": "Le Soleil",
+   "categorie": "elements",
+   "illustration": "cartes/01.png",
+   "polarite": 2,
+   "mots_cles": [
+    "réussite",
+    "joie",
+    "ambition",
+    "clarté"
+   ],
+   "symbolique": "Un grand astre doré au-dessus de l'eau : la lumière qui rend les choses visibles et fait mûrir ce qui a été semé.",
+   "significations": {
+    "positif": "Réussite, vitalité et reconnaissance ; ce qui était confus s'éclaire.",
+    "defavorable": "Un éclat trop vif peut aveugler : orgueil, impatience ou besoin d'être admiré.",
+    "neutre": "Une mise en lumière : la situation se voit telle qu'elle est."
+   },
+   "interpretations": {
+    "sentiments": "Un lien chaleureux qui ose se montrer, où la joie d'être ensemble se dit sans détour.",
+    "travail": "Des compétences reconnues, un projet qui prend de la visibilité et récompense l'ambition.",
+    "finances": "Une période porteuse, où un effort passé peut commencer à rapporter.",
+    "famille": "Un foyer rayonnant, un moment heureux qui rassemble les proches.",
+    "relations": "Des échanges francs et généreux, une présence qui réchauffe le groupe.",
+    "spirituel": "Une conscience plus claire de soi, l'envie d'agir en accord avec ce qui compte.",
+    "general": "Un élan positif et lisible, qui favorise ce qui est mené au grand jour."
+   },
+   "conseil": "Montrez ce que vous faites et ce que vous ressentez, sans chercher à éblouir.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-02",
+   "numero": 2,
+   "nom": "La Rose",
+   "categorie": "coeur",
+   "illustration": "cartes/02.png",
+   "polarite": 2,
+   "mots_cles": [
+    "bonheur",
+    "harmonie",
+    "confiance",
+    "épanouissement"
+   ],
+   "symbolique": "Une rose ouverte, dont la beauté demande du soin et n'exclut pas les épines.",
+   "significations": {
+    "positif": "Bonheur partagé, confiance et douceur de vivre.",
+    "defavorable": "Une harmonie de façade, ou la peur de froisser qui empêche de parler vrai.",
+    "neutre": "Un climat affectif paisible, à entretenir jour après jour."
+   },
+   "interpretations": {
+    "sentiments": "Des sentiments sincères qui s'épanouissent dans la confiance et l'attention mutuelle.",
+    "travail": "Une ambiance agréable et un travail qui a du sens, plus précieux que la seule performance.",
+    "finances": "Un confort suffisant, avec l'envie de dépenser pour le plaisir ou la beauté.",
+    "famille": "De la tendresse au quotidien, un proche dont la présence apaise.",
+    "relations": "Des relations courtoises et confiantes, où chacun se sent accueilli.",
+    "spirituel": "Une ouverture du cœur, la gratitude pour ce qui est déjà là.",
+    "general": "Une période d'harmonie qui grandit si l'on en prend soin."
+   },
+   "conseil": "Entretenez ce qui est beau par de petits gestes réguliers.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-03",
+   "numero": 3,
+   "nom": "Le Printemps",
+   "categorie": "saisons",
+   "illustration": "cartes/03.png",
+   "polarite": 1,
+   "mots_cles": [
+    "renouveau",
+    "commencement",
+    "trimestre"
+   ],
+   "symbolique": "Des branches en fleurs et une lumière neuve : la sève remonte, rien n'est encore figé.",
+   "significations": {
+    "positif": "Renouveau, fraîcheur et envie de commencer.",
+    "defavorable": "Un enthousiasme encore fragile, des promesses qui n'ont pas eu le temps de mûrir.",
+    "neutre": "Un repère de temps : le printemps, ou une durée d'environ trois mois."
+   },
+   "interpretations": {
+    "sentiments": "Un sentiment naissant ou une relation qui retrouve sa fraîcheur.",
+    "travail": "Un projet à lancer, une étape de démarrage plus que de récolte.",
+    "finances": "Un temps pour semer : les résultats viendront plus tard.",
+    "famille": "Un nouvel équilibre qui se met en place à la maison.",
+    "relations": "Des liens nouveaux, ou une ancienne relation qui reverdit.",
+    "spirituel": "Un renouvellement intérieur, le goût de recommencer autrement.",
+    "general": "Un commencement, à situer au printemps ou sur un trimestre."
+   },
+   "conseil": "Semez maintenant et laissez aux choses le temps de pousser.",
+   "temporel": "Printemps, ou une période d'environ trois mois.",
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-04",
+   "numero": 4,
+   "nom": "Le Feu",
+   "categorie": "maison",
+   "illustration": "cartes/04.png",
+   "polarite": 1,
+   "mots_cles": [
+    "foyer",
+    "chaleur",
+    "famille",
+    "maison"
+   ],
+   "symbolique": "Un âtre allumé : la flamme rassemble, éclaire et demande à être nourrie.",
+   "significations": {
+    "positif": "Chaleur du foyer, sécurité et sentiment d'appartenance.",
+    "defavorable": "Un feu mal surveillé : des tensions qui couvent sous le toit familial.",
+    "neutre": "La maison et la famille sont au cœur du sujet."
+   },
+   "interpretations": {
+    "sentiments": "L'envie de bâtir un nid, une passion qui cherche à devenir quotidienne.",
+    "travail": "Une équipe soudée ou une activité liée à la maison ; l'ardeur demande à être canalisée.",
+    "finances": "Des dépenses liées au logement et au bien-être des proches.",
+    "famille": "Le foyer comme centre de gravité, avec sa chaleur et ses habitudes.",
+    "relations": "Un cercle intime où l'on se sent chez soi.",
+    "spirituel": "Une flamme intérieure à entretenir, une fidélité à ses racines.",
+    "general": "Un retour vers ce qui réchauffe et rassemble."
+   },
+   "conseil": "Prenez soin de votre foyer avant de vous disperser au dehors.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-05",
+   "numero": 5,
+   "nom": "Les Tours",
+   "categorie": "lieux",
+   "illustration": "cartes/05.png",
+   "polarite": 0,
+   "mots_cles": [
+    "ville",
+    "foule",
+    "monde extérieur",
+    "contacts"
+   ],
+   "symbolique": "Deux hautes tours éclairées sur l'horizon : la ville, ses rencontres et son agitation.",
+   "significations": {
+    "positif": "Ouverture sur le monde, contacts utiles et occasions nouvelles.",
+    "defavorable": "Dispersion, bruit et anonymat ; on se perd à force d'être partout.",
+    "neutre": "Le monde extérieur entre en scène ; parfois une question d'immobilier."
+   },
+   "interpretations": {
+    "sentiments": "L'amour se joue aussi au dehors : sortir, rencontrer, présenter l'autre à son monde.",
+    "travail": "Un réseau à activer, une grande structure ou un poste en contact avec le public.",
+    "finances": "Une affaire liée à un logement, ou des frais de vie à surveiller.",
+    "famille": "L'extérieur sollicite beaucoup ; un déménagement peut être évoqué.",
+    "relations": "Un cercle social qui s'élargit, des rencontres multiples et inégales.",
+    "spirituel": "Trouver son silence au milieu de la foule.",
+    "general": "La réponse passe par le monde extérieur plus que par le repli."
+   },
+   "conseil": "Allez vers les autres, mais choisissez où porter votre attention.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "S1 y voit surtout la ville et l'agitation ; S2 ajoute l'immobilier."
+  },
+  {
+   "id": "carte-06",
+   "numero": 6,
+   "nom": "Les Deux Cœurs",
+   "categorie": "coeur",
+   "illustration": "cartes/06.png",
+   "polarite": 2,
+   "mots_cles": [
+    "amour",
+    "rencontre",
+    "lien",
+    "réciprocité"
+   ],
+   "symbolique": "Deux cœurs reliés par un ruban d'or : deux volontés qui se répondent sans se confondre.",
+   "significations": {
+    "positif": "Amour réciproque, rencontre et accord des sentiments.",
+    "defavorable": "Une fusion qui étouffe, ou une attente de réciprocité encore sans réponse.",
+    "neutre": "Une relation à deux occupe le centre de la question."
+   },
+   "interpretations": {
+    "sentiments": "Un lien affectif fort : rencontre pour une personne seule, réciprocité ravivée dans un couple.",
+    "travail": "Une alliance à deux, ou un métier choisi par amour plus que par calcul.",
+    "finances": "Des décisions d'argent qui gagnent à être prises à deux.",
+    "famille": "L'affection du couple irrigue l'ensemble de la famille.",
+    "relations": "Une affinité évidente, une relation privilégiée.",
+    "spirituel": "L'union de deux parts de soi, longtemps séparées.",
+    "general": "Le cœur a son mot à dire dans la situation."
+   },
+   "conseil": "Dites ce que vous ressentez et écoutez ce que l'autre répond vraiment.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-07",
+   "numero": 7,
+   "nom": "Les Chiffres",
+   "categorie": "evenements",
+   "illustration": "cartes/07.png",
+   "polarite": 0,
+   "mots_cles": [
+    "imprévu",
+    "hasard",
+    "coïncidence"
+   ],
+   "symbolique": "Des nombres qui tourbillonnent comme des dés lancés : ce que le calcul ne prévoit pas.",
+   "significations": {
+    "positif": "Une heureuse coïncidence, un coup de chance qui débloque.",
+    "defavorable": "Une surprise qui dérange les plans ou une confiance excessive dans le hasard.",
+    "neutre": "Un élément inattendu entre dans l'équation."
+   },
+   "interpretations": {
+    "sentiments": "Une rencontre fortuite ou un rebondissement que personne n'avait prévu.",
+    "travail": "Une proposition soudaine, un changement de programme de dernière minute.",
+    "finances": "Une rentrée ou une dépense imprévue ; mieux vaut garder une marge.",
+    "famille": "Une nouvelle surprenante bouscule les habitudes.",
+    "relations": "Un croisement de chemins dû au hasard.",
+    "spirituel": "Accepter de ne pas tout maîtriser, lire les coïncidences sans s'y soumettre.",
+    "general": "L'imprévu a sa part : la situation n'est pas entièrement calculable."
+   },
+   "conseil": "Gardez une marge de manœuvre et restez disponible à l'inattendu.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-08",
+   "numero": 8,
+   "nom": "L'Araignée",
+   "categorie": "epreuves",
+   "illustration": "cartes/08.png",
+   "polarite": -2,
+   "mots_cles": [
+    "chagrin",
+    "tristesse",
+    "toile",
+    "attente"
+   ],
+   "symbolique": "Une araignée dans sa toile perlée de rosée : ce qui retient, mais aussi ce qui se tisse patiemment.",
+   "significations": {
+    "positif": "Une patience qui permet de défaire, fil après fil, ce qui faisait souffrir.",
+    "defavorable": "Chagrin et rumination, impression d'être pris dans une situation collante.",
+    "neutre": "Un nœud émotionnel à regarder avec calme."
+   },
+   "interpretations": {
+    "sentiments": "Une peine de cœur ou une attente qui pèse et appelle de la douceur.",
+    "travail": "Un climat pesant, une charge morale dont il est difficile de se dégager.",
+    "finances": "Une situation emmêlée, à démêler poste par poste.",
+    "famille": "Une tristesse partagée, ou un non-dit qui s'étire entre proches.",
+    "relations": "Un lien qui retient plus qu'il ne porte.",
+    "spirituel": "Reconnaître sa peine pour cesser de la nourrir.",
+    "general": "Un passage émotionnellement lourd, qui demande du temps."
+   },
+   "conseil": "Nommez ce qui vous attriste et confiez-le à une personne de confiance.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": 1,
+    "envers": "Les fils se relâchent : la peine s'allège et l'espoir revient."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-09",
+   "numero": 9,
+   "nom": "L'Escargot",
+   "categorie": "rythme",
+   "illustration": "cartes/09.png",
+   "polarite": -1,
+   "mots_cles": [
+    "lenteur",
+    "retard",
+    "patience"
+   ],
+   "symbolique": "Un escargot sur une feuille humide : il avance peu, mais il avance.",
+   "significations": {
+    "positif": "Une progression lente et sûre, qui évite les faux pas.",
+    "defavorable": "Retards, lourdeurs et découragement devant l'attente.",
+    "neutre": "Le rythme est plus lent que prévu ; rien n'est annulé pour autant."
+   },
+   "interpretations": {
+    "sentiments": "Une relation qui prend son temps, ou une déclaration qui tarde.",
+    "travail": "Une décision ou un dossier qui traîne, malgré un travail régulier.",
+    "finances": "Un versement retardé, une épargne qui grossit par petites touches.",
+    "famille": "Des changements qui demandent à chacun de s'adapter à son rythme.",
+    "relations": "Une confiance qui se construit pas à pas.",
+    "spirituel": "L'apprentissage de la patience, un retour dans sa coquille pour se retrouver.",
+    "general": "La situation évolue, mais plus lentement que souhaité."
+   },
+   "conseil": "Avancez à petits pas et cessez de mesurer chaque jour la distance.",
+   "temporel": "Un délai s'allonge ; les échéances voisines sont à repousser.",
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-10",
+   "numero": 10,
+   "nom": "Le Bateau",
+   "categorie": "lieux",
+   "illustration": "cartes/10.png",
+   "polarite": 1,
+   "mots_cles": [
+    "voyage",
+    "déplacement",
+    "changement de cap"
+   ],
+   "symbolique": "Un voilier quittant le port sous une lumière dorée : partir, c'est accepter de perdre la rive de vue.",
+   "significations": {
+    "positif": "Voyage, élargissement de l'horizon et nouveau cap.",
+    "defavorable": "Une fuite en avant, ou une distance qui s'installe.",
+    "neutre": "Un mouvement : déplacement réel ou changement de direction."
+   },
+   "interpretations": {
+    "sentiments": "Un amour lié à un voyage ou à la distance, une relation qui change de cap.",
+    "travail": "Une mobilité, un marché lointain ou une réorientation qui prend forme.",
+    "finances": "Des frais de déplacement, ou un investissement tourné vers le large.",
+    "famille": "Un proche s'éloigne ou revient ; un départ se prépare.",
+    "relations": "Des liens avec des personnes venues d'ailleurs.",
+    "spirituel": "Une traversée intérieure, la confiance dans le chemin.",
+    "general": "La situation se remet en mouvement et change de cap."
+   },
+   "conseil": "Fixez une direction, puis larguez vraiment les amarres.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-11",
+   "numero": 11,
+   "nom": "Le Lion",
+   "categorie": "forces",
+   "illustration": "cartes/11.png",
+   "polarite": 1,
+   "mots_cles": [
+    "courage",
+    "énergie",
+    "force",
+    "influence"
+   ],
+   "symbolique": "Un lion au repos, la crinière dans la lumière : une force qui n'a pas besoin de rugir.",
+   "significations": {
+    "positif": "Courage, assurance et capacité à défendre sa place.",
+    "defavorable": "Orgueil, autoritarisme ou rapport de force inutile.",
+    "neutre": "Une personne influente ou une énergie de combat est en jeu."
+   },
+   "interpretations": {
+    "sentiments": "Un attachement protecteur et ardent, qui doit laisser respirer l'autre.",
+    "travail": "Une position de force, du leadership, une négociation à mener avec aplomb.",
+    "finances": "L'énergie nécessaire pour défendre ses intérêts.",
+    "famille": "Une figure forte protège le clan et parfois le domine.",
+    "relations": "Une personnalité marquante qui impose le respect.",
+    "spirituel": "La maîtrise de sa propre puissance.",
+    "general": "Les ressources pour faire face sont présentes."
+   },
+   "conseil": "Affirmez-vous avec calme : la fermeté suffit, la dureté dessert.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "S2 mentionne aussi les affaires et les procès."
+  },
+  {
+   "id": "carte-12",
+   "numero": 12,
+   "nom": "Le Poignard",
+   "categorie": "epreuves",
+   "illustration": "cartes/12.png",
+   "polarite": -2,
+   "mots_cles": [
+    "agression",
+    "dureté",
+    "conflit",
+    "blessure"
+   ],
+   "symbolique": "Une lame dans la pénombre : ce qui tranche, blesse ou protège selon la main qui la tient.",
+   "significations": {
+    "positif": "Le courage de trancher net une situation devenue nuisible.",
+    "defavorable": "Agressivité, paroles blessantes ou hostilité.",
+    "neutre": "Une tension vive, qui oblige à poser des limites."
+   },
+   "interpretations": {
+    "sentiments": "Des mots qui font mal ; le respect mutuel doit revenir avant toute chose.",
+    "travail": "Une rivalité ou une critique acerbe, face à laquelle il faut garder des traces écrites.",
+    "finances": "Une perte sèche ou une négociation dure.",
+    "famille": "Une querelle vive entre proches, qui laisse des marques.",
+    "relations": "De l'animosité ou de la jalousie dans l'entourage.",
+    "spirituel": "Regarder sa colère sans la retourner contre soi ni contre autrui.",
+    "general": "Un climat conflictuel qui appelle prudence et limites claires."
+   },
+   "conseil": "Posez une limite nette et ne répondez pas à chaud.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": -2,
+    "envers": "La dureté est plus marquée : la prudence et l'éloignement priment sur la confrontation."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "L'accentuation à l'envers est mentionnée par S2, pas par S1."
+  },
+  {
+   "id": "carte-13",
+   "numero": 13,
+   "nom": "Le Papillon",
+   "categorie": "rythme",
+   "illustration": "cartes/13.png",
+   "polarite": 1,
+   "mots_cles": [
+    "changement",
+    "métamorphose",
+    "légèreté"
+   ],
+   "symbolique": "Un papillon sorti de sa chrysalide : le changement a déjà eu lieu en silence.",
+   "significations": {
+    "positif": "Transformation, renouveau et légèreté retrouvée.",
+    "defavorable": "Instabilité, inconstance ou difficulté à se poser.",
+    "neutre": "Un changement est en cours."
+   },
+   "interpretations": {
+    "sentiments": "Une relation qui se transforme ; l'ancien équilibre laisse place à un autre.",
+    "travail": "Une évolution de poste, de méthode ou de vocation.",
+    "finances": "Des revenus variables ; mieux vaut accompagner le changement d'un budget souple.",
+    "famille": "Un proche mûrit et prend son envol.",
+    "relations": "Des liens qui se renouvellent, d'autres qui se détachent naturellement.",
+    "spirituel": "Une métamorphose intérieure, l'adieu à une ancienne image de soi.",
+    "general": "Une mutation importante, déjà amorcée."
+   },
+   "conseil": "Laissez derrière vous ce qui est devenu trop étroit.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-14",
+   "numero": 14,
+   "nom": "La Pensée",
+   "categorie": "esprit",
+   "illustration": "cartes/14.png",
+   "polarite": 0,
+   "mots_cles": [
+    "réflexion",
+    "mental",
+    "souvenir"
+   ],
+   "symbolique": "La fleur nommée pensée, violette et or : une idée qui revient, une personne que l'on n'oublie pas.",
+   "significations": {
+    "positif": "Réflexion féconde, lucidité et pensées affectueuses.",
+    "defavorable": "Rumination, scénarios imaginaires et mental envahissant.",
+    "neutre": "Le sujet occupe beaucoup l'esprit ; quelqu'un peut penser à vous."
+   },
+   "interpretations": {
+    "sentiments": "Une personne présente dans les pensées, sans que ses intentions puissent être tenues pour acquises.",
+    "travail": "Un travail de réflexion et de conception avant l'action.",
+    "finances": "Un calcul à poser par écrit plutôt qu'à retourner dans sa tête.",
+    "famille": "Le souvenir d'un proche, une attention à distance.",
+    "relations": "Un lien entretenu par la mémoire, qui mériterait un signe.",
+    "spirituel": "L'observation de ses propres pensées, la méditation.",
+    "general": "Le temps de la réflexion précède celui de la décision."
+   },
+   "conseil": "Écrivez ce qui tourne en boucle, puis choisissez une seule action.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "S2 ajoute l'idée d'une personne qui pense au consultant."
+  },
+  {
+   "id": "carte-15",
+   "numero": 15,
+   "nom": "Les Symboles Sexuels",
+   "categorie": "coeur",
+   "illustration": "cartes/15.png",
+   "polarite": 0,
+   "mots_cles": [
+    "attirance",
+    "désir",
+    "union physique"
+   ],
+   "symbolique": "Deux signes entrelacés, solaire et lunaire : l'attraction des contraires.",
+   "significations": {
+    "positif": "Désir, magnétisme et complicité des corps.",
+    "defavorable": "Dépendance, confusion entre attirance et attachement.",
+    "neutre": "Une attraction physique, sans promesse d'engagement."
+   },
+   "interpretations": {
+    "sentiments": "Une forte attirance ; reste à savoir si le cœur suit le même chemin.",
+    "travail": "Une énergie créatrice, ou une ambiguïté à clarifier entre collègues.",
+    "finances": "Des dépenses dictées par l'envie plus que par le besoin.",
+    "famille": "L'intimité du couple, distincte de la vie de famille.",
+    "relations": "Une relation magnétique, à définir honnêtement.",
+    "spirituel": "La réconciliation des polarités en soi.",
+    "general": "Une attraction puissante oriente la situation."
+   },
+   "conseil": "Distinguez ce que vous désirez de ce dont vous avez besoin.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-16",
+   "numero": 16,
+   "nom": "La Route",
+   "categorie": "lieux",
+   "illustration": "cartes/16.png",
+   "polarite": -1,
+   "mots_cles": [
+    "contretemps",
+    "prudence",
+    "trajet"
+   ],
+   "symbolique": "Une route sinueuse au crépuscule : le but existe, mais les virages imposent de ralentir.",
+   "significations": {
+    "positif": "Un chemin praticable à condition d'être attentif.",
+    "defavorable": "Contretemps, détours et petits soucis à répétition.",
+    "neutre": "Un trajet ou un projet qui demande de la vigilance."
+   },
+   "interpretations": {
+    "sentiments": "Un parcours amoureux avec des détours ; la communication évite les sorties de route.",
+    "travail": "Un projet ralenti par des obstacles mineurs, à anticiper.",
+    "finances": "Des frais imprévus sur le parcours, à provisionner.",
+    "famille": "Des allers-retours, une organisation familiale compliquée.",
+    "relations": "Des malentendus de passage, faciles à dissiper si on les traite vite.",
+    "spirituel": "Le chemin compte autant que la destination.",
+    "general": "Un léger contretemps invite à lever le pied."
+   },
+   "conseil": "Ralentissez et vérifiez chaque étape avant de poursuivre.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": -2,
+    "envers": "Les difficultés sont plus sérieuses : il vaut mieux différer que forcer le passage."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Les sources divergent sur le nom : « La Route » dans S2, « Roue » dans S1. Le sens (souci, plus marqué à l'envers) concorde."
+  },
+  {
+   "id": "carte-17",
+   "numero": 17,
+   "nom": "L'Étoile",
+   "categorie": "esprit",
+   "illustration": "cartes/17.png",
+   "polarite": 2,
+   "mots_cles": [
+    "protection",
+    "espoir",
+    "guidance"
+   ],
+   "symbolique": "Une étoile unique au-dessus des collines : un point fixe quand tout bouge.",
+   "significations": {
+    "positif": "Protection, espoir et bonne orientation.",
+    "defavorable": "Une attente passive d'un signe ou d'un sauveur.",
+    "neutre": "Un soutien discret accompagne la situation."
+   },
+   "interpretations": {
+    "sentiments": "Une relation placée sous un climat de confiance, un espoir raisonnable.",
+    "travail": "Un appui bienveillant, une vocation qui se confirme.",
+    "finances": "Un filet de sécurité, une aide qui arrive au bon moment.",
+    "famille": "Une présence protectrice veille sur les proches.",
+    "relations": "Une personne inspirante, sur laquelle on peut compter.",
+    "spirituel": "La confiance en sa propre étoile, une inspiration juste.",
+    "general": "Une protection adoucit les difficultés."
+   },
+   "conseil": "Gardez votre cap et acceptez l'aide qui se présente.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-18",
+   "numero": 18,
+   "nom": "La Cigogne",
+   "categorie": "evenements",
+   "illustration": "cartes/18.png",
+   "polarite": 2,
+   "mots_cles": [
+    "naissance",
+    "projet",
+    "heureux événement"
+   ],
+   "symbolique": "Une cigogne en vol, portant un linge blanc : quelque chose de neuf arrive et devra grandir.",
+   "significations": {
+    "positif": "Naissance d'un projet, bonne nouvelle ou heureux événement.",
+    "defavorable": "Une arrivée qui bouscule, ou une attente difficile à vivre.",
+    "neutre": "Quelque chose de nouveau est en gestation."
+   },
+   "interpretations": {
+    "sentiments": "Un projet commun qui voit le jour, une étape nouvelle dans la relation.",
+    "travail": "Le lancement d'une idée longtemps préparée.",
+    "finances": "Un investissement de départ, qui portera plus tard.",
+    "famille": "Un agrandissement symbolique du cercle familial, un nouvel arrivant ou un nouveau rôle.",
+    "relations": "Une relation naissante à protéger.",
+    "spirituel": "Donner naissance à une nouvelle part de soi.",
+    "general": "Un projet prend vie et demande de l'attention."
+   },
+   "conseil": "Protégez ce qui vient de naître avant de l'exposer.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": -1,
+    "envers": "Un passage plus délicat : le projet demande du soin et ne doit pas être précipité."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "S1 et S2 évoquent naissance et grossesse. L'application l'interprète comme une naissance symbolique et n'annonce aucune grossesse."
+  },
+  {
+   "id": "carte-19",
+   "numero": 19,
+   "nom": "L'Argent",
+   "categorie": "matiere",
+   "illustration": "cartes/19.png",
+   "polarite": 1,
+   "mots_cles": [
+    "richesse",
+    "gain",
+    "acquisition"
+   ],
+   "symbolique": "Des pièces dorées et un coffret ouvert : la valeur, celle que l'on possède et celle que l'on donne.",
+   "significations": {
+    "positif": "Rentrée d'argent, acquisition et sécurité matérielle.",
+    "defavorable": "Un attachement excessif au matériel, ou l'argent comme source de tension.",
+    "neutre": "La dimension financière est centrale."
+   },
+   "interpretations": {
+    "sentiments": "La question matérielle influe sur le lien ; en parler clairement évite les rancœurs.",
+    "travail": "Une rémunération, une valeur à faire reconnaître.",
+    "finances": "Des ressources en hausse, une acquisition envisageable avec méthode.",
+    "famille": "Un patrimoine ou des dépenses communes à organiser.",
+    "relations": "Des intérêts partagés, à formaliser.",
+    "spirituel": "S'interroger sur ce qui a réellement de la valeur.",
+    "general": "Le facteur matériel pèse dans la situation, plutôt favorablement."
+   },
+   "conseil": "Chiffrez précisément avant de décider.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-20",
+   "numero": 20,
+   "nom": "Les Deux Flûtes",
+   "categorie": "evenements",
+   "illustration": "cartes/20.png",
+   "polarite": 2,
+   "mots_cles": [
+    "fête",
+    "joie",
+    "célébration",
+    "union"
+   ],
+   "symbolique": "Deux coupes qui se touchent dans une pluie de bulles : le plaisir de marquer un moment.",
+   "significations": {
+    "positif": "Célébration, joie partagée et union officialisée.",
+    "defavorable": "Une euphorie passagère, ou la fête qui masque un malaise.",
+    "neutre": "Une occasion de se réunir."
+   },
+   "interpretations": {
+    "sentiments": "Une complicité joyeuse, un engagement que l'on a envie de célébrer.",
+    "travail": "Un succès à fêter, une signature conclue dans la bonne humeur.",
+    "finances": "Des dépenses festives, agréables mais à encadrer.",
+    "famille": "Une réunion de famille, un mariage ou un anniversaire.",
+    "relations": "Des moments conviviaux qui resserrent les liens.",
+    "spirituel": "Savoir honorer les étapes franchies.",
+    "general": "Un motif de réjouissance à partager."
+   },
+   "conseil": "Prenez le temps de célébrer, même une petite avancée.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-21",
+   "numero": 21,
+   "nom": "Les Trois Lunes",
+   "categorie": "rythme",
+   "illustration": "cartes/21.png",
+   "polarite": 1,
+   "mots_cles": [
+    "avenir proche",
+    "rapidité",
+    "événement marquant"
+   ],
+   "symbolique": "Trois phases de lune au-dessus d'un lac : le temps court, celui que l'on voit passer.",
+   "significations": {
+    "positif": "Une évolution rapide, un événement marquant tout proche.",
+    "defavorable": "Précipitation, humeurs changeantes ou décision prise trop vite.",
+    "neutre": "Un repère de temps : le mois qui vient."
+   },
+   "interpretations": {
+    "sentiments": "Un signe ou une avancée qui pourrait se manifester à court terme.",
+    "travail": "Une échéance proche, à préparer sans tarder.",
+    "finances": "Un mouvement financier attendu prochainement.",
+    "famille": "Un événement familial qui approche.",
+    "relations": "Un contact imminent, une réponse qui ne tarde pas.",
+    "spirituel": "Vivre avec les cycles, écouter ses rythmes.",
+    "general": "Les choses s'accélèrent."
+   },
+   "conseil": "Préparez-vous dès maintenant, le délai est court.",
+   "temporel": "Le mois qui vient.",
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-22",
+   "numero": 22,
+   "nom": "La Bougie",
+   "categorie": "esprit",
+   "illustration": "cartes/22.png",
+   "polarite": 1,
+   "mots_cles": [
+    "intuition",
+    "clairvoyance",
+    "vie intérieure"
+   ],
+   "symbolique": "Une flamme seule dans la nuit : elle n'éclaire pas loin, mais assez pour le pas suivant.",
+   "significations": {
+    "positif": "Intuition fine, lumière intérieure et recueillement.",
+    "defavorable": "Une intuition ignorée, ou un isolement dans ses croyances.",
+    "neutre": "La réponse se cherche à l'intérieur."
+   },
+   "interpretations": {
+    "sentiments": "Une sensibilité qui perçoit les non-dits, sans dispenser de poser la question.",
+    "travail": "Un flair juste, à confirmer par des faits.",
+    "finances": "Une petite voix qui invite à la prudence ; vérifiez les chiffres.",
+    "famille": "Un climat de confidence, la mémoire d'un proche.",
+    "relations": "Une personne de bon conseil, discrète et attentive.",
+    "spirituel": "Une période propice au silence et à l'écoute de soi.",
+    "general": "L'intuition éclaire la situation, pas à pas."
+   },
+   "conseil": "Accordez-vous un moment de silence avant de trancher.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-23",
+   "numero": 23,
+   "nom": "Les Outils",
+   "categorie": "matiere",
+   "illustration": "cartes/23.png",
+   "polarite": 1,
+   "mots_cles": [
+    "travail",
+    "effort",
+    "savoir-faire"
+   ],
+   "symbolique": "Un établi, un marteau, une équerre : ce qui se construit avec les mains et la durée.",
+   "significations": {
+    "positif": "Travail utile, compétence et construction solide.",
+    "defavorable": "Surcharge, routine ou perfectionnisme épuisant.",
+    "neutre": "La sphère professionnelle est concernée."
+   },
+   "interpretations": {
+    "sentiments": "Une relation qui se travaille, avec des efforts partagés et des gestes concrets.",
+    "travail": "L'activité professionnelle est au premier plan : on construit, on répare, on améliore.",
+    "finances": "Un revenu obtenu par l'effort, sans raccourci.",
+    "famille": "Des tâches à répartir équitablement, des travaux à la maison.",
+    "relations": "Des liens forgés dans l'action commune.",
+    "spirituel": "Le travail sur soi, patient et concret.",
+    "general": "La solution passe par l'effort et la méthode."
+   },
+   "conseil": "Découpez la tâche et commencez par ce qui dépend de vous.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-24",
+   "numero": 24,
+   "nom": "L'Été",
+   "categorie": "saisons",
+   "illustration": "cartes/24.png",
+   "polarite": 1,
+   "mots_cles": [
+    "plénitude",
+    "chaleur",
+    "trimestre"
+   ],
+   "symbolique": "Un champ doré sous un ciel haut : le moment où ce qui a été semé se montre.",
+   "significations": {
+    "positif": "Plénitude, vitalité et épanouissement.",
+    "defavorable": "Excès, insouciance ou relâchement trop précoce.",
+    "neutre": "Un repère de temps : l'été, ou une durée d'environ trois mois."
+   },
+   "interpretations": {
+    "sentiments": "Un amour qui s'épanouit au grand jour.",
+    "travail": "Un projet à pleine maturité, une activité soutenue.",
+    "finances": "Une période plus aisée, propice à constituer une réserve.",
+    "famille": "Des retrouvailles, du temps passé ensemble.",
+    "relations": "Une sociabilité joyeuse et ouverte.",
+    "spirituel": "Goûter pleinement le présent.",
+    "general": "Une phase d'épanouissement, à situer en été ou sur un trimestre."
+   },
+   "conseil": "Profitez de l'élan et mettez de côté pour la suite.",
+   "temporel": "Été, ou une période d'environ trois mois.",
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "S1 indique une durée de trois mois au maximum pour cette lame."
+  },
+  {
+   "id": "carte-25",
+   "numero": 25,
+   "nom": "Le Point d'Exclamation",
+   "categorie": "rythme",
+   "illustration": "cartes/25.png",
+   "polarite": 0,
+   "mots_cles": [
+    "certitude",
+    "confirmation",
+    "insistance"
+   ],
+   "symbolique": "Un signe d'or qui jaillit : le jeu hausse la voix sur ce qui l'entoure.",
+   "significations": {
+    "positif": "Confirmation et évidence soudaine.",
+    "defavorable": "Une réaction excessive, ou une certitude qui n'écoute plus.",
+    "neutre": "Cette carte amplifie ses voisines, dans un sens comme dans l'autre."
+   },
+   "interpretations": {
+    "sentiments": "Un sentiment qui s'affirme avec force.",
+    "travail": "Un point décisif, sur lequel l'attention doit se porter.",
+    "finances": "Une alerte ou une confirmation, à lire avec les cartes voisines.",
+    "famille": "Un sujet qui ne peut plus être remis à plus tard.",
+    "relations": "Une déclaration nette, un avis tranché.",
+    "spirituel": "Un éveil, une prise de conscience.",
+    "general": "Le message des cartes voisines est souligné."
+   },
+   "conseil": "Regardez en priorité ce que montrent les cartes voisines.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-26",
+   "numero": 26,
+   "nom": "Le Désert",
+   "categorie": "epreuves",
+   "illustration": "cartes/26.png",
+   "polarite": -2,
+   "mots_cles": [
+    "manque",
+    "vide",
+    "sécheresse"
+   ],
+   "symbolique": "Des dunes à perte de vue sous un ciel pâle : ce qui manque dessine aussi ce que l'on cherche.",
+   "significations": {
+    "positif": "Un dépouillement qui aide à distinguer l'essentiel.",
+    "defavorable": "Manque affectif ou matériel, effort qui ne porte pas de fruit pour le moment.",
+    "neutre": "Une période creuse."
+   },
+   "interpretations": {
+    "sentiments": "Un sentiment de vide ou de distance, un besoin d'affection peu nourri.",
+    "travail": "Un terrain peu fertile : il faut peut-être semer ailleurs.",
+    "finances": "Une période de restriction, à traverser avec un budget serré.",
+    "famille": "Un manque de dialogue ou d'attention entre proches.",
+    "relations": "Un isolement ressenti, même au milieu des autres.",
+    "spirituel": "Une traversée intérieure, où le silence finit par enseigner.",
+    "general": "Les ressources paraissent rares ; il convient de les ménager."
+   },
+   "conseil": "Économisez vos forces et cherchez une oasis plutôt que l'horizon entier.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "S1 parle de « stérilité ». L'application retient le manque et la période creuse (S2) et n'en tire aucun avis médical."
+  },
+  {
+   "id": "carte-27",
+   "numero": 27,
+   "nom": "L'Oiseau",
+   "categorie": "messages",
+   "illustration": "cartes/27.png",
+   "polarite": 1,
+   "mots_cles": [
+    "nouvelle",
+    "message",
+    "contact"
+   ],
+   "symbolique": "Un oiseau tenant un brin d'olivier au-dessus des toits : la parole qui voyage.",
+   "significations": {
+    "positif": "Bonne nouvelle, message attendu et nouveau contact.",
+    "defavorable": "Une information incomplète ou un bavardage léger.",
+    "neutre": "Une communication arrive ou doit être envoyée."
+   },
+   "interpretations": {
+    "sentiments": "Un message ou un appel qui touche le cœur.",
+    "travail": "Une réponse, une proposition ou un entretien.",
+    "finances": "Une information utile sur une rentrée d'argent.",
+    "famille": "Des nouvelles d'un proche.",
+    "relations": "Un contact qui se noue ou se renoue.",
+    "spirituel": "Une inspiration légère, venue sans effort.",
+    "general": "Une nouvelle fait avancer la situation."
+   },
+   "conseil": "Prenez l'initiative du message que vous attendez.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-28",
+   "numero": 28,
+   "nom": "Le Cadeau",
+   "categorie": "evenements",
+   "illustration": "cartes/28.png",
+   "polarite": 1,
+   "mots_cles": [
+    "présent",
+    "générosité",
+    "surprise"
+   ],
+   "symbolique": "Une boîte nouée d'un ruban : le plaisir de recevoir et celui de ne pas encore savoir.",
+   "significations": {
+    "positif": "Surprise agréable, générosité et reconnaissance.",
+    "defavorable": "Un cadeau intéressé, ou la difficulté à recevoir.",
+    "neutre": "Un échange entre donner et recevoir."
+   },
+   "interpretations": {
+    "sentiments": "Un geste d'affection sincère.",
+    "travail": "Un avantage, une prime ou une reconnaissance inattendue.",
+    "finances": "Un petit bénéfice offert par les circonstances.",
+    "famille": "Une attention d'un proche.",
+    "relations": "Une générosité qui crée du lien.",
+    "spirituel": "La gratitude, et la valeur d'un don sans attente.",
+    "general": "Quelque chose d'agréable vous est présenté."
+   },
+   "conseil": "Recevez simplement, sans vous sentir en dette.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": 1,
+    "envers": "C'est à vous d'offrir : un geste de votre part peut débloquer la situation."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-29",
+   "numero": 29,
+   "nom": "La Poignée de Main",
+   "categorie": "coeur",
+   "illustration": "cartes/29.png",
+   "polarite": 1,
+   "mots_cles": [
+    "entraide",
+    "accord",
+    "fraternité"
+   ],
+   "symbolique": "Deux mains qui se serrent : un accord fondé sur la confiance donnée.",
+   "significations": {
+    "positif": "Entraide, partenariat et accord équitable.",
+    "defavorable": "Un accord flou, ou une aide qui crée une dépendance.",
+    "neutre": "Une alliance est possible ou nécessaire."
+   },
+   "interpretations": {
+    "sentiments": "Une complicité amicale, un engagement qui se construit à deux.",
+    "travail": "Une association, une embauche ou une coopération fructueuse.",
+    "finances": "Un arrangement équilibré, à mettre par écrit.",
+    "famille": "La solidarité familiale fonctionne.",
+    "relations": "Une amitié loyale, une main tendue.",
+    "spirituel": "Reconnaître que l'on avance mieux accompagné.",
+    "general": "Une aide est à portée de main."
+   },
+   "conseil": "Demandez de l'aide clairement et précisez ce que chacun apporte.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-30",
+   "numero": 30,
+   "nom": "La Balance",
+   "categorie": "matiere",
+   "illustration": "cartes/30.png",
+   "polarite": 1,
+   "mots_cles": [
+    "commerce",
+    "échange",
+    "équilibre"
+   ],
+   "symbolique": "Deux plateaux d'or sur un comptoir : peser, comparer, trouver le juste prix.",
+   "significations": {
+    "positif": "Transaction équitable, équilibre et bon sens commercial.",
+    "defavorable": "Marchandage, calcul froid ou déséquilibre dans les échanges.",
+    "neutre": "Une affaire de vente, d'achat ou de comparaison."
+   },
+   "interpretations": {
+    "sentiments": "Une relation qui cherche l'équilibre entre donner et recevoir.",
+    "travail": "Une activité commerciale, une négociation de conditions.",
+    "finances": "Un achat ou une vente à évaluer soigneusement.",
+    "famille": "Une répartition à revoir pour que chacun s'y retrouve.",
+    "relations": "Une réciprocité à vérifier.",
+    "spirituel": "La recherche de la juste mesure.",
+    "general": "Il s'agit de peser le pour et le contre."
+   },
+   "conseil": "Comparez avant de conclure et vérifiez que l'échange est équitable.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-31",
+   "numero": 31,
+   "nom": "Le Chien",
+   "categorie": "coeur",
+   "illustration": "cartes/31.png",
+   "polarite": 2,
+   "mots_cles": [
+    "fidélité",
+    "amitié",
+    "loyauté"
+   ],
+   "symbolique": "Un chien assis près d'une porte : celui qui reste quand les autres sont partis.",
+   "significations": {
+    "positif": "Loyauté, amitié sincère et constance.",
+    "defavorable": "Une fidélité par habitude, ou une soumission qui s'oublie.",
+    "neutre": "Un allié fiable est présent."
+   },
+   "interpretations": {
+    "sentiments": "Un attachement fidèle, fondé sur la confiance plus que sur l'éclat.",
+    "travail": "Un collègue ou un partenaire sur qui compter.",
+    "finances": "Une gestion prudente et régulière.",
+    "famille": "Un proche dévoué, un soutien de tous les jours.",
+    "relations": "Une amitié solide, éprouvée par le temps.",
+    "spirituel": "La fidélité à soi-même et à ses valeurs.",
+    "general": "Un soutien loyal stabilise la situation."
+   },
+   "conseil": "Appuyez-vous sur ceux qui ont déjà prouvé leur constance.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-32",
+   "numero": 32,
+   "nom": "Le Serpent",
+   "categorie": "epreuves",
+   "illustration": "cartes/32.png",
+   "polarite": -2,
+   "mots_cles": [
+    "mensonge",
+    "commérages",
+    "hypocrisie"
+   ],
+   "symbolique": "Un serpent enroulé dans l'herbe : ce qui se dit à voix basse.",
+   "significations": {
+    "positif": "Une prudence avisée, l'art de ne pas tout révéler.",
+    "defavorable": "Paroles trompeuses, commérages ou hypocrisie.",
+    "neutre": "Une information à vérifier."
+   },
+   "interpretations": {
+    "sentiments": "Un doute ou une jalousie, à éclaircir par une conversation et non par des suppositions.",
+    "travail": "Des bruits de couloir, une information déformée.",
+    "finances": "Une offre trop belle : lisez les petites lignes.",
+    "famille": "Des propos rapportés qui sèment le trouble.",
+    "relations": "Une parole peu fiable dans l'entourage.",
+    "spirituel": "Repérer ses propres faux-semblants.",
+    "general": "Tout n'est pas dit ; la vérification s'impose."
+   },
+   "conseil": "Vérifiez à la source et limitez vos confidences.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-33",
+   "numero": 33,
+   "nom": "Le Stéthoscope",
+   "categorie": "sante",
+   "illustration": "cartes/33.png",
+   "polarite": 0,
+   "mots_cles": [
+    "soin",
+    "médecine",
+    "écoute"
+   ],
+   "symbolique": "Un instrument d'écoute posé sur un carnet : prêter l'oreille à ce qui bat.",
+   "significations": {
+    "positif": "Écoute attentive, soin et prise en charge.",
+    "defavorable": "Un signal négligé, ou une inquiétude qui tourne en boucle.",
+    "neutre": "Le thème du soin ou d'un professionnel de santé ; aucun diagnostic n'est possible par les cartes."
+   },
+   "interpretations": {
+    "sentiments": "Prendre soin du lien, écouter ce que l'autre ne dit pas facilement.",
+    "travail": "Un métier de soin, ou un rythme de travail à ausculter.",
+    "finances": "Un état des lieux précis de vos comptes.",
+    "famille": "Un proche a besoin d'attention et d'écoute.",
+    "relations": "Une oreille attentive vous est offerte ou demandée.",
+    "spirituel": "L'écoute du corps et du cœur.",
+    "general": "Le soin et l'attention sont au centre."
+   },
+   "conseil": "Pour toute question de santé, consultez un professionnel ; les cartes ne la remplacent pas.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-34",
+   "numero": 34,
+   "nom": "L'Écureuil",
+   "categorie": "matiere",
+   "illustration": "cartes/34.png",
+   "polarite": 1,
+   "mots_cles": [
+    "épargne",
+    "petites économies",
+    "prévoyance"
+   ],
+   "symbolique": "Un écureuil et ses noisettes : la richesse discrète de ce que l'on met de côté.",
+   "significations": {
+    "positif": "Prévoyance, petite rentrée d'argent et sens de l'organisation.",
+    "defavorable": "Une prudence excessive, la peur de manquer.",
+    "neutre": "Une question de réserves et de petites sommes."
+   },
+   "interpretations": {
+    "sentiments": "Un couple qui prépare l'avenir par de petits gestes, ou un cœur qui se ménage trop.",
+    "travail": "Des progrès modestes mais cumulés.",
+    "finances": "Une petite rentrée ou une épargne à constituer régulièrement.",
+    "famille": "Des économies en vue d'un projet commun.",
+    "relations": "Des attentions discrètes qui comptent avec le temps.",
+    "spirituel": "Accumuler des ressources intérieures.",
+    "general": "De petits acquis préparent la suite."
+   },
+   "conseil": "Mettez de côté un peu, mais souvent.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-35",
+   "numero": 35,
+   "nom": "L'Hôpital",
+   "categorie": "sante",
+   "illustration": "cartes/35.png",
+   "polarite": -1,
+   "mots_cles": [
+    "convalescence",
+    "prendre soin de soi",
+    "pause"
+   ],
+   "symbolique": "Une maison claire aux fenêtres allumées dans la nuit : un lieu où l'on accepte d'être aidé.",
+   "significations": {
+    "positif": "Repos réparateur et aide compétente.",
+    "defavorable": "Fatigue accumulée, besoin de s'arrêter.",
+    "neutre": "Une invitation à prendre soin de soi, sans aucune valeur médicale."
+   },
+   "interpretations": {
+    "sentiments": "Une relation convalescente, qui demande du repos et de la délicatesse.",
+    "travail": "Un rythme à réduire avant l'épuisement.",
+    "finances": "Des finances à remettre sur pied avec un accompagnement.",
+    "famille": "Un proche à entourer.",
+    "relations": "Des liens blessés qui peuvent se réparer.",
+    "spirituel": "Accepter sa vulnérabilité.",
+    "general": "Une pause réparatrice est nécessaire."
+   },
+   "conseil": "Reposez-vous, et tournez-vous vers un professionnel si votre santé vous préoccupe.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": -2,
+    "envers": "Le besoin de repos est plus pressant : ne remettez pas à plus tard ce qui touche à votre équilibre."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Les sources divergent sur le nom : « L'Hôpital » dans S2, « Clé du destin » dans S1. Le sens touche aux examens et au soin ; l'application n'en tire aucun avis médical."
+  },
+  {
+   "id": "carte-36",
+   "numero": 36,
+   "nom": "Le Cœur Partagé",
+   "categorie": "epreuves",
+   "illustration": "cartes/36.png",
+   "polarite": -2,
+   "mots_cles": [
+    "solitude",
+    "tristesse",
+    "rupture"
+   ],
+   "symbolique": "Un cœur traversé d'une fissure dorée : la cassure se voit, la réparation aussi.",
+   "significations": {
+    "positif": "Une séparation d'avec ce qui faisait souffrir, un cœur qui se recoud.",
+    "defavorable": "Solitude, tristesse ou éloignement.",
+    "neutre": "Un cœur hésitant ou divisé."
+   },
+   "interpretations": {
+    "sentiments": "Une distance affective ou une hésitation du cœur ; la peine demande à être dite.",
+    "travail": "Un désengagement, un travail où l'on ne se retrouve plus.",
+    "finances": "Des intérêts à séparer, un partage délicat.",
+    "famille": "Un éloignement entre proches, une loyauté partagée entre deux camps.",
+    "relations": "Un lien distendu, un sentiment d'être seul.",
+    "spirituel": "Apprivoiser sa solitude pour en faire un refuge.",
+    "general": "Un manque affectif colore la situation."
+   },
+   "conseil": "Accordez du temps à votre peine et ne restez pas seul avec elle.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-37",
+   "numero": 37,
+   "nom": "Le Coquillage",
+   "categorie": "lieux",
+   "illustration": "cartes/37.png",
+   "polarite": 1,
+   "mots_cles": [
+    "mer",
+    "vacances",
+    "repos"
+   ],
+   "symbolique": "Un coquillage sur le sable : le bruit de la mer, même loin de la mer.",
+   "significations": {
+    "positif": "Détente, vacances et ressourcement.",
+    "defavorable": "Un repli dans sa coquille, une fuite dans le rêve.",
+    "neutre": "Un temps de pause, ou un lien avec le bord de mer."
+   },
+   "interpretations": {
+    "sentiments": "Une parenthèse tendre, un moment à deux loin du quotidien.",
+    "travail": "Un besoin de congé, une prise de recul utile.",
+    "finances": "Un budget de loisirs à prévoir.",
+    "famille": "Des vacances ou un souvenir d'enfance partagé.",
+    "relations": "Des rencontres légères, en dehors du cadre habituel.",
+    "spirituel": "L'écoute de la voix intérieure.",
+    "general": "Le recul et le repos apportent la réponse."
+   },
+   "conseil": "Offrez-vous une vraie coupure avant de décider.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-38",
+   "numero": 38,
+   "nom": "L'Éléphant",
+   "categorie": "forces",
+   "illustration": "cartes/38.png",
+   "polarite": 2,
+   "mots_cles": [
+    "chance",
+    "solidité",
+    "opportunité"
+   ],
+   "symbolique": "Un éléphant paré d'or qui avance sans hâte : la chance qui a du poids et de la mémoire.",
+   "significations": {
+    "positif": "Chance durable, stabilité et occasion à saisir.",
+    "defavorable": "Une lourdeur, un entêtement, une occasion manquée par lenteur.",
+    "neutre": "Une force tranquille soutient la situation."
+   },
+   "interpretations": {
+    "sentiments": "Un amour solide, capable de durer.",
+    "travail": "Une occasion sérieuse, un appui de poids.",
+    "finances": "Une base stable, une chance à concrétiser.",
+    "famille": "Une mémoire familiale, un pilier du clan.",
+    "relations": "Des amitiés anciennes et fiables.",
+    "spirituel": "Une sagesse patiente, la mémoire des leçons apprises.",
+    "general": "La chance est présente et s'inscrit dans la durée."
+   },
+   "conseil": "Saisissez l'occasion, puis avancez d'un pas régulier.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-39",
+   "numero": 39,
+   "nom": "Le Rat",
+   "categorie": "sante",
+   "illustration": "cartes/39.png",
+   "polarite": -1,
+   "mots_cles": [
+    "fatigue",
+    "souci",
+    "usure"
+   ],
+   "symbolique": "Un rat furtif près d'un grenier : ce qui grignote l'énergie sans bruit.",
+   "significations": {
+    "positif": "Débrouillardise et capacité à repérer une fuite d'énergie.",
+    "defavorable": "Fatigue, soucis qui rongent ou petites pertes répétées.",
+    "neutre": "Une baisse de forme à prendre en compte ; aucune valeur médicale."
+   },
+   "interpretations": {
+    "sentiments": "Une méfiance qui use la relation petit à petit.",
+    "travail": "Une fatigue professionnelle, un détail qui mine l'efficacité.",
+    "finances": "De petites dépenses qui s'additionnent.",
+    "famille": "Une inquiétude diffuse à la maison.",
+    "relations": "Une personne qui prend plus qu'elle ne donne.",
+    "spirituel": "Identifier ce qui vous épuise.",
+    "general": "Quelque chose grignote discrètement vos forces."
+   },
+   "conseil": "Repérez la petite fuite et ménagez-vous.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": -2,
+    "envers": "L'usure est plus marquée : il devient important de vous ménager et de demander de l'aide."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-40",
+   "numero": 40,
+   "nom": "Les Papiers",
+   "categorie": "messages",
+   "illustration": "cartes/40.png",
+   "polarite": 0,
+   "mots_cles": [
+    "démarches",
+    "formalités",
+    "examen",
+    "dossier"
+   ],
+   "symbolique": "Une pile de feuillets scellés : ce qui doit être rempli, signé et classé.",
+   "significations": {
+    "positif": "Dossier complet, examen préparé et démarche qui aboutit.",
+    "defavorable": "Lourdeur administrative, oubli ou papier manquant.",
+    "neutre": "Des formalités jalonnent le parcours."
+   },
+   "interpretations": {
+    "sentiments": "Une étape officielle possible ; parler des modalités n'enlève rien au sentiment.",
+    "travail": "Un contrat, un concours ou un dossier à soigner.",
+    "finances": "Des justificatifs à réunir, une déclaration à vérifier.",
+    "famille": "Des démarches concernant le foyer.",
+    "relations": "Un accord à formaliser.",
+    "spirituel": "Mettre de l'ordre pour se libérer l'esprit.",
+    "general": "La situation passe par des démarches concrètes."
+   },
+   "conseil": "Listez les documents manquants et fixez-vous une date.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-41",
+   "numero": 41,
+   "nom": "L'Hiver",
+   "categorie": "saisons",
+   "illustration": "cartes/41.png",
+   "polarite": -1,
+   "mots_cles": [
+    "repli",
+    "attente",
+    "trimestre"
+   ],
+   "symbolique": "Une forêt sous la neige et une fenêtre éclairée : la vie continue sous la surface.",
+   "significations": {
+    "positif": "Repos, maturation et retour à l'essentiel.",
+    "defavorable": "Froideur, isolement ou immobilité.",
+    "neutre": "Un repère de temps : l'hiver, ou une durée d'environ trois mois."
+   },
+   "interpretations": {
+    "sentiments": "Un refroidissement passager, ou un attachement discret qui hiverne.",
+    "travail": "Une activité ralentie, propice à la préparation.",
+    "finances": "Une période où préserver ses réserves.",
+    "famille": "Un temps de repli au sein du foyer.",
+    "relations": "Des liens moins fréquents, mais pas perdus.",
+    "spirituel": "Le silence fécond, l'introspection.",
+    "general": "Une phase de latence, à situer en hiver ou sur un trimestre."
+   },
+   "conseil": "Préparez sans précipiter : le terrain se repose.",
+   "temporel": "Hiver, ou une période d'environ trois mois.",
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-42",
+   "numero": 42,
+   "nom": "Les Flèches",
+   "categorie": "rythme",
+   "illustration": "cartes/42.png",
+   "polarite": 0,
+   "mots_cles": [
+    "choix",
+    "doute",
+    "carrefour"
+   ],
+   "symbolique": "Des flèches pointant vers plusieurs horizons : choisir, c'est renoncer à une partie de la carte.",
+   "significations": {
+    "positif": "Plusieurs possibilités et la liberté de choisir.",
+    "defavorable": "Hésitation, dispersion et peur de se tromper.",
+    "neutre": "Un carrefour : un choix doit être fait."
+   },
+   "interpretations": {
+    "sentiments": "Un cœur indécis, ou une décision à prendre sur la suite de la relation.",
+    "travail": "Plusieurs pistes professionnelles à comparer.",
+    "finances": "Un arbitrage entre plusieurs dépenses ou placements.",
+    "famille": "Une décision qui engage les proches.",
+    "relations": "Une position à clarifier entre plusieurs personnes.",
+    "spirituel": "Reconnaître sa propre direction.",
+    "general": "La situation dépend d'un choix encore ouvert."
+   },
+   "conseil": "Fixez vos critères avant de comparer les options.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-43",
+   "numero": 43,
+   "nom": "La Harpe",
+   "categorie": "esprit",
+   "illustration": "cartes/43.png",
+   "polarite": 1,
+   "mots_cles": [
+    "arts",
+    "musique",
+    "harmonie",
+    "sensibilité"
+   ],
+   "symbolique": "Une harpe d'or aux cordes de lumière : l'accord naît de la tension juste.",
+   "significations": {
+    "positif": "Créativité, talent et harmonie.",
+    "defavorable": "Une rêverie improductive, un don laissé en jachère.",
+    "neutre": "Le domaine artistique ou la sensibilité est évoqué."
+   },
+   "interpretations": {
+    "sentiments": "Une relation accordée, faite de délicatesse et de goûts communs.",
+    "travail": "Un talent créatif à mettre en valeur.",
+    "finances": "Un revenu ou une dépense liés à la culture.",
+    "famille": "Une ambiance apaisée, un proche artiste.",
+    "relations": "Une entente fine, des affinités culturelles.",
+    "spirituel": "L'expression de l'âme par la beauté.",
+    "general": "L'harmonie s'obtient par ajustements délicats."
+   },
+   "conseil": "Laissez une place à la création, même quelques minutes par jour.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-44",
+   "numero": 44,
+   "nom": "La Justice",
+   "categorie": "messages",
+   "illustration": "cartes/44.png",
+   "polarite": 0,
+   "mots_cles": [
+    "loi",
+    "équité",
+    "différend",
+    "décision"
+   ],
+   "symbolique": "Un glaive et un livre ouvert sous une arche : la règle commune au-dessus des humeurs.",
+   "significations": {
+    "positif": "Décision équitable, droit reconnu et cadre clair.",
+    "defavorable": "Litige, rigidité ou jugement sévère.",
+    "neutre": "Une question de droit ou d'équité est posée."
+   },
+   "interpretations": {
+    "sentiments": "Un besoin d'équité dans le couple, ou un cadre officiel à envisager.",
+    "travail": "Un cadre juridique ou réglementaire à respecter.",
+    "finances": "Un différend ou un partage à régler dans les règles.",
+    "famille": "Un arbitrage nécessaire entre proches.",
+    "relations": "Une clarification loyale des torts et des droits.",
+    "spirituel": "L'examen honnête de ses responsabilités.",
+    "general": "Un jugement équilibré est attendu."
+   },
+   "conseil": "Rassemblez les faits et, si l'enjeu est juridique, consultez un professionnel du droit.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": true,
+    "polarite_envers": -1,
+    "envers": "Le différend est plus lourd et demande davantage de préparation."
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-45",
+   "numero": 45,
+   "nom": "La Jeune Fille",
+   "categorie": "personnages",
+   "illustration": "cartes/45.png",
+   "polarite": 0,
+   "mots_cles": [
+    "jeune femme",
+    "fraîcheur",
+    "curiosité"
+   ],
+   "symbolique": "Une jeune silhouette tournée vers le matin : l'élan de ce qui commence.",
+   "significations": {
+    "positif": "Fraîcheur, curiosité et spontanéité.",
+    "defavorable": "Immaturité, caprice ou naïveté.",
+    "neutre": "Une personne féminine jeune, ou une part juvénile de soi."
+   },
+   "interpretations": {
+    "sentiments": "Une jeune femme de l'entourage, ou une manière neuve d'aborder l'amour.",
+    "travail": "Une collègue débutante, une stagiaire ou une idée encore jeune.",
+    "finances": "Un rapport à l'argent qui manque d'expérience.",
+    "famille": "Une fille, une sœur ou une nièce concernée par la question.",
+    "relations": "Une présence vive et curieuse.",
+    "spirituel": "Retrouver son regard d'enfant.",
+    "general": "Une jeune femme ou un esprit neuf influence la situation."
+   },
+   "conseil": "Restez curieux sans brûler les étapes.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Selon S1 et S2, l'endroit désignerait une chevelure brune et l'envers une chevelure blonde. L'information est conservée ici mais n'est pas utilisée pour l'interprétation."
+  },
+  {
+   "id": "carte-46",
+   "numero": 46,
+   "nom": "Le Jeune Homme",
+   "categorie": "personnages",
+   "illustration": "cartes/46.png",
+   "polarite": 0,
+   "mots_cles": [
+    "jeune homme",
+    "élan",
+    "initiative"
+   ],
+   "symbolique": "Un jeune marcheur au bord d'un chemin : l'envie de partir avant de savoir où.",
+   "significations": {
+    "positif": "Élan, initiative et franchise.",
+    "defavorable": "Impulsivité ou manque de constance.",
+    "neutre": "Une personne masculine jeune, ou un élan juvénile."
+   },
+   "interpretations": {
+    "sentiments": "Un jeune homme de l'entourage, ou un sentiment vif encore peu posé.",
+    "travail": "Un collaborateur dynamique, une initiative à encadrer.",
+    "finances": "Une prise de risque à tempérer.",
+    "famille": "Un fils, un frère ou un neveu concerné par la question.",
+    "relations": "Un contact enthousiaste, parfois brouillon.",
+    "spirituel": "Oser le premier pas.",
+    "general": "Un jeune homme ou une énergie nouvelle influence la situation."
+   },
+   "conseil": "Gardez l'élan, ajoutez-y un plan.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Selon S1 et S2, l'endroit désignerait une chevelure brune et l'envers une chevelure blonde. L'information est conservée ici mais n'est pas utilisée pour l'interprétation."
+  },
+  {
+   "id": "carte-47",
+   "numero": 47,
+   "nom": "La Femme",
+   "categorie": "personnages",
+   "illustration": "cartes/47.png",
+   "polarite": 0,
+   "mots_cles": [
+    "femme",
+    "maturité",
+    "présence"
+   ],
+   "symbolique": "Une femme debout devant une fenêtre étoilée : une présence qui sait ce qu'elle vaut.",
+   "significations": {
+    "positif": "Maturité, soutien et discernement.",
+    "defavorable": "Une exigence ou une influence pesante.",
+    "neutre": "Une femme adulte joue un rôle."
+   },
+   "interpretations": {
+    "sentiments": "Une femme de l'entourage a une influence sur la vie affective.",
+    "travail": "Une responsable, une cliente ou une collègue expérimentée.",
+    "finances": "L'avis d'une femme avisée peut être utile.",
+    "famille": "Une mère, une sœur ou une parente au cœur du sujet.",
+    "relations": "Une présence féminine mature et influente.",
+    "spirituel": "L'accueil et le discernement.",
+    "general": "Une femme adulte est impliquée dans la situation."
+   },
+   "conseil": "Sollicitez son avis, puis gardez votre propre jugement.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Selon S1 et S2, l'endroit désignerait une chevelure brune et l'envers une chevelure blonde. L'information est conservée ici mais n'est pas utilisée pour l'interprétation."
+  },
+  {
+   "id": "carte-48",
+   "numero": 48,
+   "nom": "L'Homme",
+   "categorie": "personnages",
+   "illustration": "cartes/48.png",
+   "polarite": 0,
+   "mots_cles": [
+    "homme",
+    "maturité",
+    "engagement"
+   ],
+   "symbolique": "Un homme de dos face à l'horizon : une présence dont le regard dit la direction.",
+   "significations": {
+    "positif": "Solidité, engagement et expérience.",
+    "defavorable": "Une distance ou une autorité trop marquée.",
+    "neutre": "Un homme adulte joue un rôle."
+   },
+   "interpretations": {
+    "sentiments": "Un homme de l'entourage a une influence sur la vie affective.",
+    "travail": "Un responsable, un client ou un collègue expérimenté.",
+    "finances": "L'avis d'un homme expérimenté peut être utile.",
+    "famille": "Un père, un frère ou un parent au cœur du sujet.",
+    "relations": "Une présence masculine mature et influente.",
+    "spirituel": "L'action mesurée et la responsabilité.",
+    "general": "Un homme adulte est impliqué dans la situation."
+   },
+   "conseil": "Clarifiez ce que vous attendez de lui.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Selon S1 et S2, l'endroit désignerait une chevelure brune et l'envers une chevelure blonde. L'information est conservée ici mais n'est pas utilisée pour l'interprétation."
+  },
+  {
+   "id": "carte-49",
+   "numero": 49,
+   "nom": "La Consultante",
+   "categorie": "personnages",
+   "illustration": "cartes/49.png",
+   "polarite": 0,
+   "mots_cles": [
+    "consultante",
+    "soi",
+    "point central"
+   ],
+   "symbolique": "Une femme tenant une lanterne devant un miroir : celle qui pose la question fait partie de la réponse.",
+   "significations": {
+    "positif": "Une place pleinement assumée, un rôle actif dans sa propre histoire.",
+    "defavorable": "Une tendance à s'effacer ou à trop porter.",
+    "neutre": "La consultante, ou une femme très proche."
+   },
+   "interpretations": {
+    "sentiments": "La place de la consultante dans la relation est la clé du sujet.",
+    "travail": "Ses choix et ses compétences pèsent sur la suite.",
+    "finances": "La gestion dépend d'abord de ses décisions.",
+    "famille": "Son rôle au sein de la famille est en question.",
+    "relations": "La manière dont elle se situe parmi les autres.",
+    "spirituel": "Un retour à soi.",
+    "general": "La consultante est au centre et garde la main sur ses choix."
+   },
+   "conseil": "Demandez-vous ce que vous voulez vraiment, avant ce que l'on attend de vous.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-50",
+   "numero": 50,
+   "nom": "Le Consultant",
+   "categorie": "personnages",
+   "illustration": "cartes/50.png",
+   "polarite": 0,
+   "mots_cles": [
+    "consultant",
+    "soi",
+    "point central"
+   ],
+   "symbolique": "Un homme tenant une lanterne devant un miroir : celui qui pose la question fait partie de la réponse.",
+   "significations": {
+    "positif": "Une place pleinement assumée, un rôle actif dans sa propre histoire.",
+    "defavorable": "Une tendance à se fermer ou à tout contrôler.",
+    "neutre": "Le consultant, ou un homme très proche."
+   },
+   "interpretations": {
+    "sentiments": "La place du consultant dans la relation est la clé du sujet.",
+    "travail": "Ses choix et ses compétences pèsent sur la suite.",
+    "finances": "La gestion dépend d'abord de ses décisions.",
+    "famille": "Son rôle au sein de la famille est en question.",
+    "relations": "La manière dont il se situe parmi les autres.",
+    "spirituel": "Un retour à soi.",
+    "general": "Le consultant est au centre et garde la main sur ses choix."
+   },
+   "conseil": "Demandez-vous ce que vous voulez vraiment, avant ce que l'on attend de vous.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-51",
+   "numero": 51,
+   "nom": "La Femme Âgée",
+   "categorie": "personnages",
+   "illustration": "cartes/51.png",
+   "polarite": 1,
+   "mots_cles": [
+    "femme âgée",
+    "expérience",
+    "protection"
+   ],
+   "symbolique": "Une aïeule près d'une lampe : la mémoire qui veille.",
+   "significations": {
+    "positif": "Protection discrète, sagesse et transmission.",
+    "defavorable": "Des habitudes figées, un regard critique.",
+    "neutre": "Une femme plus âgée intervient."
+   },
+   "interpretations": {
+    "sentiments": "Le conseil d'une femme d'expérience peut éclairer la relation.",
+    "travail": "Une aînée du métier, un savoir à recueillir.",
+    "finances": "Une prudence héritée, un soutien possible.",
+    "famille": "Une grand-mère ou une aînée au rôle protecteur.",
+    "relations": "Une confidente expérimentée.",
+    "spirituel": "La sagesse des lignées.",
+    "general": "Une femme âgée protège ou conseille."
+   },
+   "conseil": "Écoutez l'expérience, sans vous y enfermer.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-52",
+   "numero": 52,
+   "nom": "L'Homme Âgé",
+   "categorie": "personnages",
+   "illustration": "cartes/52.png",
+   "polarite": 1,
+   "mots_cles": [
+    "homme âgé",
+    "expérience",
+    "protection"
+   ],
+   "symbolique": "Un vieil homme et son bâton sous un grand arbre : le temps comme appui.",
+   "significations": {
+    "positif": "Protection discrète, recul et transmission.",
+    "defavorable": "De la rigidité, une vision dépassée.",
+    "neutre": "Un homme plus âgé intervient."
+   },
+   "interpretations": {
+    "sentiments": "Le conseil d'un homme d'expérience peut éclairer la relation.",
+    "travail": "Un mentor, un ancien du métier.",
+    "finances": "Un avis prudent, une aide possible.",
+    "famille": "Un grand-père ou un aîné au rôle protecteur.",
+    "relations": "Un conseiller de confiance.",
+    "spirituel": "Le détachement acquis avec les années.",
+    "general": "Un homme âgé protège ou conseille."
+   },
+   "conseil": "Prenez le recul des années avant de juger l'instant.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-53",
+   "numero": 53,
+   "nom": "La Flûte Brisée",
+   "categorie": "epreuves",
+   "illustration": "cartes/53.png",
+   "polarite": -2,
+   "mots_cles": [
+    "dispute",
+    "désaccord",
+    "séparation"
+   ],
+   "symbolique": "Une coupe de cristal fêlée, une goutte suspendue : l'instant où la fête s'est interrompue.",
+   "significations": {
+    "positif": "Une vérité enfin dite, qui permet de repartir autrement.",
+    "defavorable": "Dispute, désaccord ou séparation.",
+    "neutre": "Un différend a rompu l'harmonie."
+   },
+   "interpretations": {
+    "sentiments": "Un désaccord amoureux ; le ton employé compte autant que le fond.",
+    "travail": "Un différend professionnel, une collaboration fragilisée.",
+    "finances": "Un désaccord sur l'argent.",
+    "famille": "Une querelle de famille, une réunion tendue.",
+    "relations": "Une brouille à apaiser.",
+    "spirituel": "Accepter la fin d'une illusion d'harmonie.",
+    "general": "Une entente est ébranlée."
+   },
+   "conseil": "Laissez retomber la tension avant de reprendre le dialogue.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-54",
+   "numero": 54,
+   "nom": "La Campagne",
+   "categorie": "lieux",
+   "illustration": "cartes/54.png",
+   "polarite": 1,
+   "mots_cles": [
+    "calme",
+    "repos",
+    "nature",
+    "sérénité"
+   ],
+   "symbolique": "Une vallée verte, un toit parmi les arbres : le monde à hauteur de pas.",
+   "significations": {
+    "positif": "Calme, simplicité et sérénité.",
+    "defavorable": "Ennui, isolement ou retrait excessif.",
+    "neutre": "Un cadre paisible, ou un éloignement de l'agitation."
+   },
+   "interpretations": {
+    "sentiments": "Un amour tranquille, loin des regards.",
+    "travail": "Un rythme plus humain, un travail au vert ou à distance.",
+    "finances": "Un mode de vie sobre qui allège les charges.",
+    "famille": "Une vie de famille apaisée, une maison au calme.",
+    "relations": "Des relations simples et authentiques.",
+    "spirituel": "Un ressourcement au contact de la nature.",
+    "general": "L'apaisement est possible en ralentissant."
+   },
+   "conseil": "Simplifiez votre emploi du temps et respirez.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-55",
+   "numero": 55,
+   "nom": "L'Automne",
+   "categorie": "saisons",
+   "illustration": "cartes/55.png",
+   "polarite": 0,
+   "mots_cles": [
+    "récolte",
+    "bilan",
+    "trimestre"
+   ],
+   "symbolique": "Un arbre roux et des feuilles qui tombent : ce que l'on récolte et ce que l'on laisse aller.",
+   "significations": {
+    "positif": "Récolte, maturité et bilan utile.",
+    "defavorable": "Nostalgie ou déclin d'un élan.",
+    "neutre": "Un repère de temps : l'automne, ou une durée d'environ trois mois."
+   },
+   "interpretations": {
+    "sentiments": "Un bilan de la relation : garder l'essentiel, laisser tomber le reste.",
+    "travail": "Le moment de récolter les fruits du travail et d'évaluer.",
+    "finances": "Des comptes à arrêter, une récolte à engranger.",
+    "famille": "Une étape de maturité dans la famille.",
+    "relations": "Un tri naturel dans les relations.",
+    "spirituel": "Le détachement, la gratitude pour le chemin parcouru.",
+    "general": "Une phase de bilan, à situer en automne ou sur un trimestre."
+   },
+   "conseil": "Faites le tri : gardez la graine, lâchez la feuille.",
+   "temporel": "Automne, ou une période d'environ trois mois.",
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-56",
+   "numero": 56,
+   "nom": "La Pyramide",
+   "categorie": "forces",
+   "illustration": "cartes/56.png",
+   "polarite": 2,
+   "mots_cles": [
+    "élévation",
+    "réussite sociale",
+    "stabilité"
+   ],
+   "symbolique": "Une pyramide sous les étoiles, marche après marche : la hauteur obtenue par la base.",
+   "significations": {
+    "positif": "Élévation, stabilité et reconnaissance durable.",
+    "defavorable": "Une ambition isolante, une hiérarchie pesante.",
+    "neutre": "Une progression par étapes."
+   },
+   "interpretations": {
+    "sentiments": "Une relation qui se construit sur des bases solides.",
+    "travail": "Une promotion, une évolution durable du statut.",
+    "finances": "Une consolidation du patrimoine, étage par étage.",
+    "famille": "Une lignée, une construction commune sur plusieurs années.",
+    "relations": "Un réseau structuré, des appuis bien placés.",
+    "spirituel": "Une élévation patiente de la conscience.",
+    "general": "Une ascension progressive et stable."
+   },
+   "conseil": "Consolidez la marche où vous êtes avant de viser la suivante.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-57",
+   "numero": 57,
+   "nom": "Le Lynx",
+   "categorie": "esprit",
+   "illustration": "cartes/57.png",
+   "polarite": 0,
+   "mots_cles": [
+    "indépendance",
+    "perspicacité",
+    "vigilance"
+   ],
+   "symbolique": "Un lynx immobile dans la nuit bleue : il voit ce que les autres devinent à peine.",
+   "significations": {
+    "positif": "Autonomie, perspicacité et liberté.",
+    "defavorable": "Un secret, une infidélité symbolique ou un détachement froid.",
+    "neutre": "Un besoin d'indépendance se fait sentir."
+   },
+   "interpretations": {
+    "sentiments": "Un besoin de liberté dans le lien ; les soupçons ne sont pas des preuves et demandent un dialogue.",
+    "travail": "Une activité indépendante, un sens aigu de l'observation.",
+    "finances": "Une autonomie financière à construire, une vigilance sur les engagements.",
+    "famille": "Un membre de la famille prend son indépendance.",
+    "relations": "Une personne réservée, difficile à cerner.",
+    "spirituel": "Voir clair dans l'obscurité, se fier à son regard.",
+    "general": "L'autonomie et la lucidité sont nécessaires."
+   },
+   "conseil": "Observez avant de parler et préservez votre liberté sans rien cacher d'essentiel.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Les sources divergent : infidélité et trahison (S1), indépendance d'abord et infidélité seulement selon les voisines (S2, S6). Les deux facettes sont conservées."
+  },
+  {
+   "id": "carte-58",
+   "numero": 58,
+   "nom": "La Croix",
+   "categorie": "epreuves",
+   "illustration": "cartes/58.png",
+   "polarite": -2,
+   "mots_cles": [
+    "fin",
+    "page tournée",
+    "bouleversement"
+   ],
+   "symbolique": "Une croix de pierre couverte de lierre au lever du jour : une fin, et la lumière derrière.",
+   "significations": {
+    "positif": "Une page qui se tourne, une libération après l'épreuve.",
+    "defavorable": "Une fin difficile à accepter, un changement brutal.",
+    "neutre": "Un cycle s'achève. Cette application ne l'interprète jamais comme l'annonce d'un décès."
+   },
+   "interpretations": {
+    "sentiments": "La fin d'une manière d'aimer ou d'une étape de la relation.",
+    "travail": "La fin d'une mission ou d'un cycle professionnel.",
+    "finances": "Un poste à clore, une charge qui prend fin.",
+    "famille": "Un deuil symbolique : une organisation familiale qui n'existe plus.",
+    "relations": "Un lien qui se termine ou change de nature.",
+    "spirituel": "Le passage, l'acceptation de ce qui s'achève.",
+    "general": "Quelque chose touche à sa fin pour laisser place à autre chose."
+   },
+   "conseil": "Reconnaissez ce qui est terminé et faites-vous accompagner si c'est lourd.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": "Certaines sources (S1, S6) y lisent un décès ; S2 et S3 y voient une fin au sens large. L'application retient volontairement cette seconde lecture et n'annonce jamais un décès."
+  },
+  {
+   "id": "carte-59",
+   "numero": 59,
+   "nom": "La Chauve-Souris",
+   "categorie": "epreuves",
+   "illustration": "cartes/59.png",
+   "polarite": -2,
+   "mots_cles": [
+    "perte",
+    "abus de confiance",
+    "méfiance"
+   ],
+   "symbolique": "Une chauve-souris devant la lune : ce qui agit dans l'ombre.",
+   "significations": {
+    "positif": "Un sens de l'orientation dans l'obscurité, une ruse déjouée.",
+    "defavorable": "Perte, vol ou abus de confiance.",
+    "neutre": "Un point aveugle, à éclairer."
+   },
+   "interpretations": {
+    "sentiments": "Une confiance à vérifier avant de s'engager davantage.",
+    "travail": "Une idée empruntée, un accord à sécuriser.",
+    "finances": "Un risque de perte : protégez vos accès et vos signatures.",
+    "famille": "Un secret qui pèse, un objet ou un souvenir disputé.",
+    "relations": "Une personne qui profite de votre bonne foi.",
+    "spirituel": "Affronter ses peurs nocturnes.",
+    "general": "Quelque chose se joue dans l'ombre ; la vigilance s'impose."
+   },
+   "conseil": "Protégez ce qui compte et vérifiez à qui vous faites confiance.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-60",
+   "numero": 60,
+   "nom": "La Colombe",
+   "categorie": "esprit",
+   "illustration": "cartes/60.png",
+   "polarite": 2,
+   "mots_cles": [
+    "paix",
+    "sérénité",
+    "réconciliation"
+   ],
+   "symbolique": "Une colombe blanche dans un halo d'aube : la paix qui revient se poser.",
+   "significations": {
+    "positif": "Paix, réconciliation et soulagement.",
+    "defavorable": "Une paix achetée au prix du silence.",
+    "neutre": "Un apaisement est recherché."
+   },
+   "interpretations": {
+    "sentiments": "Une réconciliation tendre, un amour apaisé.",
+    "travail": "Un climat détendu, un conflit qui se résout.",
+    "finances": "Une tranquillité retrouvée après un souci.",
+    "famille": "Une entente rétablie entre proches.",
+    "relations": "Un pardon possible, un dialogue serein.",
+    "spirituel": "Une paix intérieure profonde.",
+    "general": "L'apaisement gagne la situation."
+   },
+   "conseil": "Faites le premier pas vers la paix, sans renier ce que vous ressentez.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  },
+  {
+   "id": "carte-61",
+   "numero": 61,
+   "nom": "Le Parchemin",
+   "categorie": "messages",
+   "illustration": "cartes/61.png",
+   "polarite": 1,
+   "mots_cles": [
+    "écrit",
+    "contrat",
+    "héritage",
+    "engagement"
+   ],
+   "symbolique": "Un parchemin scellé de cire : ce qui est écrit demeure.",
+   "significations": {
+    "positif": "Écrit favorable, contrat signé et transmission.",
+    "defavorable": "Une clause négligée, un engagement qui lie trop.",
+    "neutre": "Un document important intervient."
+   },
+   "interpretations": {
+    "sentiments": "Un engagement mis en mots ou officialisé.",
+    "travail": "Un contrat, un diplôme ou une lettre décisive.",
+    "finances": "Un acte, un contrat ou un héritage à examiner.",
+    "famille": "Une transmission, un document de famille.",
+    "relations": "Un accord écrit, une lettre qui compte.",
+    "spirituel": "Écrire pour comprendre, laisser une trace.",
+    "general": "Un écrit joue un rôle déterminant."
+   },
+   "conseil": "Lisez tout, puis signez en connaissance de cause.",
+   "temporel": null,
+   "orientation": {
+    "regle_documentee": false,
+    "polarite_envers": null,
+    "envers": null
+   },
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "note_documentaire": ""
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+"""Contrôle de bout en bout de l'application installée : « MysticOracleAI.exe --autotest dossier ».
+
+Il pilote la vraie interface dans un dossier de données temporaire, écrit un rapport JSON et des captures,
+et renvoie 0 si tout est correct. Avec MYSTIC_AUTOTEST_MODELE, il contrôle aussi l'IA locale.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import tempfile
+import time
+import traceback
+from pathlib import Path
+
+
+def executer(sortie: Path | None) -> int:
+    sortie = Path(sortie or tempfile.mkdtemp(prefix="mystic-autotest-"))
+    sortie.mkdir(parents=True, exist_ok=True)
+    donnees = Path(tempfile.mkdtemp(prefix="mystic-donnees-"))
+    os.environ["MYSTIC_ORACLE_HOME"] = str(donnees)
+    rapport: dict = {"etapes": {}, "reussi": False}
+    try:
+        _parcours(rapport, sortie, donnees)
+        rapport["reussi"] = all(v is True for v in rapport["etapes"].values())
+    except Exception:  # noqa: BLE001 - le rapport doit exister même en cas d'échec
+        rapport["erreur"] = traceback.format_exc()
+    (sortie / "rapport.json").write_text(json.dumps(rapport, ensure_ascii=False, indent=1), encoding="utf-8")
+    shutil.rmtree(donnees, ignore_errors=True)
+    return 0 if rapport["reussi"] else 1
+
+
+def _parcours(rapport: dict, sortie: Path, dossier: Path) -> None:
+    from PySide6.QtCore import QMetaObject, QUrl
+    from PySide6.QtQuick import QQuickItem
+
+    from . import __version__
+    from .application import AVERTISSEMENTS_QT, Application
+    from .ia.verification import cartes_absentes
+    from .interface.consultation_qt import SANS_IA
+
+    etapes = rapport["etapes"]
+    rapport["version"] = __version__
+    app = Application(["autotest"])
+    fenetre, c, d = app.fenetre, app.consultation, app.donnees
+
+    def attendre(condition, delai=10.0) -> bool:
+        fin = time.monotonic() + delai
+        while time.monotonic() < fin:
+            app.qt.processEvents()
+            if condition():
+                return True
+            time.sleep(0.01)
+        return False
+
+    def patienter(secondes):
+        attendre(lambda: False, secondes)
+
+    def trouver(nom: str) -> QQuickItem:
+        pile = [fenetre.contentItem()]
+        while pile:
+            element = pile.pop()
+            if element.metaObject().className().startswith(nom):
+                return element
+            pile.extend(element.childItems())
+        raise LookupError(nom)
+
+    def capturer(nom: str) -> bool:
+        patienter(0.6)
+        return fenetre.grabWindow().save(str(sortie / f"{nom}.png"))
+
+    patienter(0.8)
+    etapes["interface_chargee"] = capturer("01-accueil")
+    etapes["61_cartes_illustrees"] = len(d.cartes) == 61 and all(x["image"] for x in d.cartes)
+    etapes["base_vide_au_premier_lancement"] = d.consultations("", False) == []
+
+    d.regler("utiliser_ia", False)
+    fenetre.setProperty("pageActive", "tirage")
+    c.poserQuestion("Comment pourrait évoluer ma situation professionnelle dans les prochains mois ?")
+    etapes["domaine_reconnu"] = c.contexte["domaine"] == "Travail"
+    capturer("02-eventail")
+    c.melanger()
+    c.couper()
+    for rang in (12, 40, 3, 25, 8):
+        c.choisir(rang)
+    numeros = [x["numero"] for x in c.tirage["cartes"]]
+    etapes["cinq_cartes_sans_doublon"] = len(set(numeros)) == 5 and c.tirage["complet"]
+    plateau = trouver("Plateau")
+    patienter(0.8)
+    QMetaObject.invokeMethod(plateau, "retourner")
+    etapes["cartes_retournees"] = attendre(lambda: plateau.property("toutesVisibles"))
+    c.interpreter()
+    etapes["lecture_locale"] = attendre(lambda: c.etat == "repos" and c.aUneLecture) and c.moteur == SANS_IA
+    etapes["aucune_carte_inventee"] = not cartes_absentes(c._texte, d.jeu, set(numeros))
+    capturer("03-lecture")
+    c.ajouterCarte(3, "complementaire", 0, False)
+    c.demander("Quelle carte représente le principal obstacle ?")
+    etapes["discussion"] = len(c.echanges) == 3 and bool(c.echanges[-1]["texte"])
+    capturer("04-complement")
+
+    identifiant = c.identifiant
+    etapes["historique"] = len(d.consultations("professionnelle", False)) == 1
+    for genre in ("txt", "pdf"):
+        cible = sortie / f"consultation.{genre}"
+        d.exporter(identifiant, genre, QUrl.fromLocalFile(str(cible)).toString())
+        etapes[f"export_{genre}"] = cible.exists() and cible.stat().st_size > 1000
+    archive = sortie / "sauvegarde.zip"
+    d.sauvegarder(str(archive))
+    d.supprimerConsultation(identifiant)
+    vide = d.consultations("", False) == []
+    d.restaurer(str(archive))
+    etapes["suppression_puis_restauration"] = vide and len(d.consultations("", False)) == 1
+    etapes["reouverture"] = c.rouvrir(identifiant) and len(c.tirage["cartes"]) == 6
+
+    for page in ("bibliotheque", "historique", "journal", "statistiques", "parametres"):
+        fenetre.setProperty("pageActive", page)
+        capturer(f"05-{page}")
+
+    modele = os.environ.get("MYSTIC_AUTOTEST_MODELE")
+    if modele:
+        etapes.update(_avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes))
+    rapport["materiel"] = app.ia.infosMateriel
+    rapport["avertissements_qml"] = [a for a in AVERTISSEMENTS_QT if ".qml" in a]
+    etapes["aucune_erreur_qml"] = not rapport["avertissements_qml"]
+    app.fermer()
+    app.donnees.base.fermer()
+    app.moteur.deleteLater()
+    app.qt.processEvents()
+
+
+def _avec_ia(rapport, app, modele, attendre, capturer, cartes_absentes) -> dict:
+    c, d, etapes = app.consultation, app.donnees, {}
+    d.regler("utiliser_ia", True)
+    d.regler("niveau", "standard")
+    app.ia.actualiser()
+    if not attendre(lambda: app.ia.etat["disponible"], 40):
+        return {"ia_disponible": False}
+    d.regler("modele", modele)
+    etapes["ia_disponible"] = app.ia.prete
+    app.fenetre.setProperty("pageActive", "tirage")
+    c.poserQuestion("Comment va évoluer ma vie sentimentale dans les prochains mois ?")
+    c.choisirMethode("passe_present_futur")
+    c.nouveau()
+    c.session.completer()
+    c._analyser()
+    c.tirageChange.emit()
+    # Annulation immédiate d'une génération
+    c.interpreter()
+    attendre(lambda: bool(c._texte), 400)
+    debut = time.monotonic()
+    c.arreter()
+    etapes["ia_annulation"] = c.etat == "repos" and time.monotonic() - debut < 1
+    # Lecture complète, en mesurant la fluidité de l'interface
+    debut = dernier = time.monotonic()
+    blocage = 0.0
+    c.interpreter()
+    while c.etat != "repos" and time.monotonic() - debut < 900:
+        app.qt.processEvents()
+        blocage, dernier = max(blocage, time.monotonic() - dernier), time.monotonic()
+        time.sleep(0.005)
+    rapport["ia"] = {"modele": modele, "duree_s": round(time.monotonic() - debut, 1), "blocage_max_s": round(blocage, 3),
+                     "alertes": c.alertes, "cartes": [x["nom"] for x in c.tirage["cartes"]], "texte": c._texte}
+    presentes = {x["numero"] for x in c.tirage["cartes"]}
+    etapes["ia_lecture"] = "locale" in c.moteur and "règles" not in c.moteur and len(c._texte) > 400
+    etapes["ia_aucune_carte_inventee"] = not cartes_absentes(c._texte, d.jeu, presentes)
+    etapes["ia_cite_les_cartes"] = sum(x["nom"].split(" ", 1)[-1] in c._texte for x in c.tirage["cartes"]) >= 2
+    etapes["ia_interface_fluide"] = blocage < 1.0
+    c.demander("Quelle carte est la plus favorable, et pourquoi ?")
+    attendre(lambda: c.etat == "repos", 600)
+    rapport["ia"]["discussion"] = c._echanges[-1]["texte"]
+    etapes["ia_discussion"] = len(c._echanges[-1]["texte"]) > 60
+    from PySide6.QtCore import QMetaObject
+    pile = [app.fenetre.contentItem()]
+    while pile:
+        e = pile.pop()
+        if e.metaObject().className().startswith("Plateau"):
+            QMetaObject.invokeMethod(e, "retourner")
+        pile.extend(e.childItems())
+    attendre(lambda: False, 2)
+    capturer("06-lecture-ia")
+    return etapes

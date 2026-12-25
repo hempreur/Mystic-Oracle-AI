@@ -1,0 +1,72 @@
+[
+ {
+  "nom": "qwen3:1.7b",
+  "titre": "Qwen 3 (1,7B)",
+  "niveau": "Très léger",
+  "taille_go": 1.4,
+  "ram_go": 4,
+  "vram_go": 2,
+  "licence": "Apache 2.0",
+  "note": "Pour les ordinateurs modestes ; interprétations plus courtes et moins fines."
+ },
+ {
+  "nom": "qwen3:4b",
+  "titre": "Qwen 3 (4B)",
+  "niveau": "Léger",
+  "taille_go": 2.5,
+  "ram_go": 8,
+  "vram_go": 4,
+  "licence": "Apache 2.0",
+  "note": "Bon compromis sans carte graphique."
+ },
+ {
+  "nom": "ministral-3:3b",
+  "titre": "Ministral 3 (3B)",
+  "niveau": "Léger",
+  "taille_go": 3.0,
+  "ram_go": 8,
+  "vram_go": 4,
+  "licence": "Apache 2.0",
+  "note": "Modèle français de Mistral AI ; Ollama 0.13.1 ou plus récent."
+ },
+ {
+  "nom": "qwen3:8b",
+  "titre": "Qwen 3 (8B)",
+  "niveau": "Recommandé, 8 Go de VRAM",
+  "taille_go": 5.2,
+  "ram_go": 16,
+  "vram_go": 8,
+  "licence": "Apache 2.0",
+  "note": "Conseillé pour 16 Go de RAM et 8 Go de VRAM."
+ },
+ {
+  "nom": "ministral-3:8b",
+  "titre": "Ministral 3 (8B)",
+  "niveau": "Recommandé, 8 Go de VRAM",
+  "taille_go": 6.0,
+  "ram_go": 16,
+  "vram_go": 8,
+  "licence": "Apache 2.0",
+  "note": "Français très naturel ; Ollama 0.13.1 ou plus récent."
+ },
+ {
+  "nom": "llama3.1:8b",
+  "titre": "Llama 3.1 (8B)",
+  "niveau": "Avancé",
+  "taille_go": 4.9,
+  "ram_go": 16,
+  "vram_go": 8,
+  "licence": "Llama 3.1 Community License (Meta)",
+  "note": "Modèle de la maquette ; licence non libre, avec conditions d'usage."
+ },
+ {
+  "nom": "qwen3:14b",
+  "titre": "Qwen 3 (14B)",
+  "niveau": "Exigeant",
+  "taille_go": 9.3,
+  "ram_go": 24,
+  "vram_go": 12,
+  "licence": "Apache 2.0",
+  "note": "Meilleure finesse, à réserver aux machines puissantes."
+ }
+]

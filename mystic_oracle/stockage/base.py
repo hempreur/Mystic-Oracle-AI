@@ -1,0 +1,193 @@
+"""Base SQLite locale : consultations, journal, notes de cartes et réglages."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+VERSION = 1
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS consultations (
+    id INTEGER PRIMARY KEY, cree_le TEXT NOT NULL, question TEXT NOT NULL, domaine TEXT NOT NULL,
+    methode_id TEXT NOT NULL, methode_nom TEXT NOT NULL, jeu TEXT NOT NULL, mode TEXT NOT NULL,
+    methode TEXT NOT NULL, tirees TEXT NOT NULL, analyse TEXT NOT NULL, interpretation TEXT NOT NULL,
+    niveau TEXT NOT NULL, moteur TEXT NOT NULL, echanges TEXT NOT NULL, notes TEXT NOT NULL,
+    favori INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS idx_consultations_date ON consultations(cree_le);
+CREATE TABLE IF NOT EXISTS journal (
+    id INTEGER PRIMARY KEY, cree_le TEXT NOT NULL, modifie_le TEXT NOT NULL, titre TEXT NOT NULL,
+    texte TEXT NOT NULL, humeur TEXT NOT NULL DEFAULT '',
+    consultation INTEGER REFERENCES consultations(id) ON DELETE SET NULL);
+CREATE TABLE IF NOT EXISTS notes_cartes (
+    jeu TEXT NOT NULL, numero INTEGER NOT NULL, texte TEXT NOT NULL, PRIMARY KEY (jeu, numero));
+CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
+"""
+REGLAGES = {
+    "animations": True, "historique": True, "transparence": 0.86, "jeu": "oracle61", "niveau": "standard",
+    "orientation": "documentee", "utiliser_ia": True, "modele": "", "materiel": "auto", "port_ollama": 11434,
+    "temperature": 0.7, "contexte": 8192, "conserver_modele": "5m", "accueil_vu": False, "taille_texte": 1.0,
+}
+_JSON = ("methode", "tirees", "analyse", "echanges")
+_MODIFIABLES = {"interpretation", "niveau", "moteur", "notes", "favori", "tirees", "analyse", "echanges"}
+
+
+def maintenant() -> str:
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def _echapper(recherche: str) -> str:
+    propre = recherche.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{propre}%"
+
+
+class Base:
+    def __init__(self, chemin: Path):
+        self.chemin = Path(chemin)
+        self.cx = sqlite3.connect(self.chemin)
+        self.cx.row_factory = sqlite3.Row
+        version = self.cx.execute("PRAGMA user_version").fetchone()[0]
+        if version > VERSION:
+            self.cx.close()
+            raise RuntimeError("Ces données proviennent d'une version plus récente de Mystic Oracle AI.")
+        # Les données supprimées sont réécrites avec des zéros au lieu de rester lisibles dans le fichier.
+        self.cx.execute("PRAGMA secure_delete = ON")
+        self.cx.execute("PRAGMA foreign_keys = ON")
+        self.cx.executescript(SCHEMA)
+        self.cx.execute(f"PRAGMA user_version = {VERSION}")
+        self.cx.commit()
+
+    def fermer(self) -> None:
+        self.cx.close()
+
+    # Consultations
+    def ajouter(self, c: dict) -> int:
+        valeurs = {"cree_le": maintenant(), "interpretation": "", "notes": "", "echanges": [], "moteur": "",
+                   "favori": 0, **c}
+        for champ in _JSON:
+            valeurs[champ] = json.dumps(valeurs[champ], ensure_ascii=False)
+        colonnes = ("cree_le", "question", "domaine", "methode_id", "methode_nom", "jeu", "mode", "methode", "tirees",
+                    "analyse", "interpretation", "niveau", "moteur", "echanges", "notes", "favori")
+        with self.cx:
+            curseur = self.cx.execute(
+                f"INSERT INTO consultations ({','.join(colonnes)}) VALUES ({','.join('?' * len(colonnes))})",
+                [valeurs[k] for k in colonnes])
+        return curseur.lastrowid
+
+    def modifier(self, identifiant: int, **champs) -> None:
+        if inconnus := set(champs) - _MODIFIABLES:
+            raise ValueError(f"Champs inconnus : {inconnus}")
+        valeurs = [json.dumps(v, ensure_ascii=False) if k in _JSON else v for k, v in champs.items()]
+        with self.cx:
+            self.cx.execute(f"UPDATE consultations SET {', '.join(f'{k} = ?' for k in champs)} WHERE id = ?",
+                            [*valeurs, identifiant])
+
+    def lire(self, identifiant: int) -> dict | None:
+        ligne = self.cx.execute("SELECT * FROM consultations WHERE id = ?", (identifiant,)).fetchone()
+        if ligne is None:
+            return None
+        resultat = dict(ligne)
+        for champ in _JSON:
+            resultat[champ] = json.loads(resultat[champ])
+        return resultat
+
+    def lister(self, recherche: str = "", favoris: bool = False, limite: int = 500) -> list[dict]:
+        motif = _echapper(recherche.strip())
+        lignes = self.cx.execute(
+            "SELECT id, cree_le, question, methode_nom, domaine, favori, moteur, tirees, analyse, notes "
+            "FROM consultations WHERE (question LIKE ? ESCAPE '\\' OR methode_nom LIKE ? ESCAPE '\\' "
+            "OR interpretation LIKE ? ESCAPE '\\' OR notes LIKE ? ESCAPE '\\') AND (? = 0 OR favori = 1) "
+            "ORDER BY cree_le DESC, id DESC LIMIT ?", (*[motif] * 4, int(favoris), limite)).fetchall()
+        resultat = []
+        for ligne in lignes:
+            element = dict(ligne)
+            analyse = json.loads(element.pop("analyse"))
+            element["cartes"] = [c["nom"] for c in analyse.get("cartes", [])]
+            element["nombre"] = len(json.loads(element.pop("tirees")))
+            resultat.append(element)
+        return resultat
+
+    def supprimer(self, identifiant: int) -> None:
+        with self.cx:
+            self.cx.execute("DELETE FROM consultations WHERE id = ?", (identifiant,))
+        self.cx.execute("VACUUM")
+
+    def tout_supprimer(self) -> None:
+        with self.cx:
+            self.cx.execute("DELETE FROM consultations")
+        self.cx.execute("VACUUM")
+
+    # Journal
+    def ecrire_journal(self, titre: str, texte: str, humeur: str = "", identifiant: int | None = None,
+                       consultation: int | None = None) -> int:
+        date = maintenant()
+        with self.cx:
+            if identifiant:
+                self.cx.execute("UPDATE journal SET titre = ?, texte = ?, humeur = ?, modifie_le = ? WHERE id = ?",
+                                (titre, texte, humeur, date, identifiant))
+                return identifiant
+            return self.cx.execute(
+                "INSERT INTO journal (cree_le, modifie_le, titre, texte, humeur, consultation) VALUES (?,?,?,?,?,?)",
+                (date, date, titre, texte, humeur, consultation)).lastrowid
+
+    def lire_journal(self, recherche: str = "") -> list[dict]:
+        motif = _echapper(recherche.strip())
+        return [dict(x) for x in self.cx.execute(
+            "SELECT j.*, c.question AS question FROM journal j LEFT JOIN consultations c ON c.id = j.consultation "
+            "WHERE j.titre LIKE ? ESCAPE '\\' OR j.texte LIKE ? ESCAPE '\\' ORDER BY j.cree_le DESC, j.id DESC", (motif, motif))]
+
+    def supprimer_journal(self, identifiant: int) -> None:
+        with self.cx:
+            self.cx.execute("DELETE FROM journal WHERE id = ?", (identifiant,))
+        self.cx.execute("VACUUM")
+
+    # Notes personnelles sur les cartes
+    def note_carte(self, jeu: str, numero: int) -> str:
+        ligne = self.cx.execute("SELECT texte FROM notes_cartes WHERE jeu = ? AND numero = ?", (jeu, numero)).fetchone()
+        return ligne["texte"] if ligne else ""
+
+    def noter_carte(self, jeu: str, numero: int, texte: str) -> None:
+        with self.cx:
+            if texte.strip():
+                self.cx.execute("INSERT OR REPLACE INTO notes_cartes VALUES (?, ?, ?)", (jeu, numero, texte))
+            else:
+                self.cx.execute("DELETE FROM notes_cartes WHERE jeu = ? AND numero = ?", (jeu, numero))
+
+    # Réglages
+    def reglages(self) -> dict:
+        valeurs = dict(REGLAGES)
+        for cle, brut in self.cx.execute("SELECT cle, valeur FROM reglages"):
+            if cle in valeurs:
+                valeurs[cle] = json.loads(brut)
+        return valeurs
+
+    def regler(self, cle: str, valeur) -> None:
+        if cle not in REGLAGES:
+            raise KeyError(cle)
+        with self.cx:
+            self.cx.execute("INSERT OR REPLACE INTO reglages VALUES (?, ?)", (cle, json.dumps(valeur)))
+
+    # Statistiques descriptives
+    def statistiques(self) -> dict:
+        lignes = self.cx.execute("SELECT cree_le, domaine, methode_nom, analyse FROM consultations").fetchall()
+        methodes, domaines, cartes, mois, tons = Counter(), Counter(), Counter(), Counter(), Counter()
+        total = 0
+        for ligne in lignes:
+            methodes[ligne["methode_nom"]] += 1
+            domaines[ligne["domaine"]] += 1
+            mois[ligne["cree_le"][:7]] += 1
+            for c in json.loads(ligne["analyse"]).get("cartes", []):
+                if c["nature"] != "theme":
+                    cartes[(c["numero"], c["nom"])] += 1
+                    tons["favorable" if c["base"] > 0 else "defavorable" if c["base"] < 0 else "neutre"] += 1
+                    total += 1
+        return {"consultations": len(lignes), "cartes_tirees": total,
+                "favoris": self.cx.execute("SELECT COUNT(*) FROM consultations WHERE favori = 1").fetchone()[0],
+                "journal": self.cx.execute("SELECT COUNT(*) FROM journal").fetchone()[0],
+                "methodes": [{"nom": k, "nombre": v} for k, v in methodes.most_common(6)],
+                "domaines": [{"nom": k, "nombre": v} for k, v in domaines.most_common()],
+                "cartes": [{"numero": k[0], "nom": k[1], "nombre": v} for k, v in cartes.most_common(8)],
+                "mois": [{"nom": k, "nombre": v} for k, v in sorted(mois.items())[-12:]],
+                "tons": {k: tons[k] for k in ("favorable", "neutre", "defavorable")}}

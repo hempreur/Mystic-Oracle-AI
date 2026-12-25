@@ -113,10 +113,16 @@ class Application:
 
     def _recevoir(self) -> None:
         prise = self.serveur.nextPendingConnection()
-        if prise.bytesAvailable() or prise.waitForReadyRead(500):
-            self.montrer(bytes(prise.readAll()).decode("utf-8", "ignore"))
+
+        def lire():
+            demande = bytes(prise.readAll()).decode("utf-8", "ignore").strip()
+            if demande:
+                self.montrer(demande)
+                prise.disconnectFromServer()
+        # Sous Windows, le message arrive après la connexion : on l'attend sans bloquer l'interface.
+        prise.readyRead.connect(lire)
         prise.disconnected.connect(prise.deleteLater)
-        prise.disconnectFromServer()
+        lire()
 
     def montrer(self, page: str) -> None:
         QMetaObject.invokeMethod(self.fenetre, "activer", Q_ARG("QVariant", page if page in PAGES else ""))
@@ -155,10 +161,10 @@ def _appeler_instance(page: str) -> bool:
     if not prise.waitForConnected(1500):
         return False
     prise.write((page or "-").encode())
-    envoye = prise.waitForBytesWritten(1500)
-    if prise.state() == QLocalSocket.LocalSocketState.ConnectedState:
-        prise.waitForDisconnected(1500)
-    return envoye
+    prise.flush()
+    prise.waitForBytesWritten(1500)
+    # La fenêtre ouverte raccroche dès qu'elle a lu la demande.
+    return prise.state() == QLocalSocket.LocalSocketState.UnconnectedState or prise.waitForDisconnected(4000)
 
 
 def prioriser_interface() -> None:

@@ -171,10 +171,12 @@ def _services(rapport: dict, app, attendre) -> dict:
     etapes = {}
     app.ecouter()
     app.fenetre.setProperty("pageActive", "accueil")
-    appel = threading.Thread(target=_appeler_instance, args=("jour",), daemon=True)
+    reponses = []
+    appel = threading.Thread(target=lambda: reponses.append(_appeler_instance("jour")), daemon=True)
     appel.start()
     etapes["second_lancement"] = attendre(lambda: app.fenetre.property("pageActive") == "jour", 8)
-    appel.join(5)
+    attendre(lambda: not appel.is_alive(), 8)
+    rapport["canal_local"] = {"ecoute": app.serveur.isListening(), "erreur": app.serveur.errorString(), "reponse": reponses}
     if rappel.disponible():
         nom = "Mystic Oracle AI - controle"
         rappel.activer("05:45", nom)
